@@ -87,6 +87,7 @@ export const selectTargetProgramDirector = state => selectTargetProgram(state).d
 export const selectTargetProgramProductionCompany = state => selectTargetProgram(state).production_company
 export const selectTargetProgramScore = state => selectTargetProgram(state).score
 export const selectTargetProgramGenreIds = state => selectTargetProgram(state).genres
+export const selectTargetProgramClip = state => selectTargetProgram(state)?.clip
 
 export const selectSuggestedPrograms = state => state.ui.mediaOverlay.suggestedPrograms
 

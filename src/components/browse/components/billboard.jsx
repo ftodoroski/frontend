@@ -183,8 +183,8 @@ const Billboard = () => {
 
     const renderPlayerContainer = () => {
         return (
-            <div className='video-player-container'>
-                <div className='video-player-section'>
+            <div className='billboard-video-player-container'>
+                <div className='billboard-video-player-section'>
                     { isNotEmpty(showcaseProgram) &&
                         <video
                             ref={videoRef}

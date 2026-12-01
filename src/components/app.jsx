@@ -95,8 +95,10 @@ const App = (props) => {
             {/* Watch page for a single vid */} {/* Needs to be protected / Not Implemented */}
             {console.log(store)}
             <div className='app-layout-group' >
-                <Routes> 
-                    <Route path='/watch/:programId' element={<WatchPage />} />
+                <Routes>
+                    <Route element={<PrivateRoutes />}>
+                        <Route path='/watch/:programId' element={<WatchPage />} />
+                    </Route> 
                 </Routes>
 
                 {/* Navbar */}
