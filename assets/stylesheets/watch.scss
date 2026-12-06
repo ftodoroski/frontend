@@ -181,8 +181,243 @@
                 margin: 0;
                 padding: 0;
 
-                .vp-controls-container {
-                    
+                .layer-1 {
+                    align-items: normal;
+                    justify-content: flex-end;
+
+                    box-sizing: border-box;
+                    display: flex;
+                    flex-direction: column;
+                    height: 100%;
+                    position: relative;
+                    width: 100%;
+
+                    .layer-2 {
+                        align-items: flex-end;
+                        justify-content: center;
+
+                        box-sizing: border-box;
+                        display: flex;
+                        min-height: 0px;
+                        min-width: 0px;
+                        position: relative;
+                        
+                        .layer-3 {
+                            box-sizing: border-box;
+                            direction: ltr;
+                            height: 100%;
+                            margin: 0px;
+                            padding: 0px 20px;
+                            pointer-events: auto;
+                            position: relative;
+                            width: 100%;
+
+                            .vp-controls-container {
+                                box-sizing: border-box;
+                                position: relative;
+
+                                .progress-bar-container {
+                                    align-items: normal;
+                                    justify-content: normal;
+                                    
+                                    box-sizing: border-box;
+                                    display: flex;
+                                    height: 100%;
+                                    position: relative;
+                                    width: 100%;
+
+                                    .progress-bar-tracker-wrapper {
+                                        align-items: center;
+                                        flex-grow: 1;
+                                        justify-content: normal;
+
+                                        box-sizing: border-box;
+                                        display: flex;
+                                        min-height: 0px;
+                                        min-width: 0px;
+                                        position: relative;
+
+                                        .progress-bar-tracker-container {
+                                            height: 22.5px;
+                                            box-sizing: border-box;
+                                            cursor: pointer;
+                                            display: flex;
+                                            touch-action: none;
+                                            flex-direction: column;
+                                            -webkit-box-pack: center;
+                                            justify-content: center;
+                                            position: relative;
+                                            width: 100%;
+                                            will-change: height;
+
+                                            .progress-bar-tracker {
+                                                height: 3.75px;
+                                                position: relative;
+                                                box-sizing: border-box;
+                                                width: 100%;
+                                                display: flex;
+                                                -webkit-box-align: center;
+                                                align-items: center;
+                                                transition: height 0.2s;
+                                                will-change: height;
+
+                                                .timeline {
+                                                    position: absolute;
+                                                    top: 0px;
+                                                    left: 0px;
+                                                    width: 100%;
+                                                    height: 100%;
+                                                    background-color: gray;
+
+                                                    .progress-bar {
+                                                        // this should be inline
+                                                        // width: 6.54875px;
+                                                        width: 30px;
+
+                                                        background-color: red;
+                                                        box-sizing: border-box;
+                                                        height: 100%;
+                                                        left: 0px;
+                                                        position: absolute;
+                                                        top: 0px;
+                                                        will-change: transition, width;
+                                                    }
+                                                }
+
+                                                .playhead {
+                                                    // this should be inline
+                                                    left: calc(6.54875px - 7.5px);
+
+                                                    height: 15px;
+                                                    width: 15px;
+
+                                                    background-color: red;
+                                                    border-radius: 100%;
+                                                    border: none;
+                                                    padding: 0px;
+                                                    box-sizing: border-box;
+                                                    position: absolute;
+                                                    top: 50%;
+                                                    transform: translateY(-50%);
+                                                    transition: transform 0.2s;
+                                                    will-change: height, left, width, transform, transition;
+                                                    cursor: pointer;
+                                                }
+                                            }
+                                        }
+                                    }
+
+                                    .controls-time-remaining-container {
+                                        align-items: center;
+                                        justify-content: center;
+                                    
+                                        box-sizing: border-box;
+                                        display: flex;
+                                        min-height: 0px;
+                                        min-width: 0px;
+                                        position: relative;
+                                        padding-left: 10px;
+                                        width: 70px;
+
+                                        .time-remaining {
+                                            font-weight: 400;
+                                            color: rgb(255, 255, 255);
+                                            font-size: 16px;
+                                            line-height: 20px;
+                                        }
+                                    }
+                                }
+
+                                .vp-control-buttons-wrapper {
+                                    box-sizing: border-box;
+                                    position: relative;
+
+                                    .vp-control-buttons-container {
+                                        align-items: normal;
+                                        justify-content: normal;
+
+                                        box-sizing: border-box;
+                                        display: flex;
+                                        height: 100%;
+                                        position: relative;
+                                        width: 100%;
+
+                                        .control-bar {
+                                            align-items: normal;
+                                            justify-content: normal;
+
+                                            box-sizing: border-box;
+                                            display: flex;
+                                            min-height: 0px;
+                                            min-width: 0px;
+                                            position: relative;
+
+                                        }
+
+                                        .media-title-slot {
+                                            align-items: normal;
+                                            flex-grow: 1;
+                                            justify-content: normal;
+
+                                            box-sizing: border-box;
+                                            display: flex;
+                                            min-height: 0px;
+                                            min-width: 0px;
+                                            position: relative;
+                                            flex-basis: 140px;
+                                            margin-left: 5px;
+                                            margin-right: 5px;
+                                            padding-top: 5px;
+
+                                            .title-slot {
+                                                align-items: normal;
+                                                flex-grow: 1;
+                                                justify-content: normal;
+
+                                                box-sizing: border-box;
+                                                display: flex;
+                                                min-height: 0px;
+                                                min-width: 0px;
+                                                position: relative;
+                                                flex-direction: column;
+
+                                               .title-area {
+                                                    font-size: 20px;
+                                                    overflow: hidden;
+                                                    text-align: center;
+                                                    text-overflow: ellipsis;
+                                                    white-space: nowrap;
+                                                    width: 100%;
+                                               }
+                                            }
+                                        }
+
+                                        .utility-controls-bar {
+                                            align-items: normal;
+                                            justify-content: flex-end;
+
+                                            box-sizing: border-box;
+                                            display: flex;
+                                            min-height: 0px;
+                                            min-width: 0px;
+                                            position: relative;
+                                        }
+                                    }
+                                }
+
+                                .vp-controls-spacer {
+                                    height: 30px;
+                                    min-height: 30px;
+                                    min-width: 100%;
+                                    width: 100%;
+
+                                    box-sizing: border-box;
+                                    display: flex;
+                                    position: relative;
+                                }
+                            }
+                        }
+                    }
                 }
             }
         }
@@ -190,5 +425,98 @@
         // .rating-advisory-container {
 
         // }
+    }
+}
+
+
+.vp-controls-spacer {
+    height: 30px;
+    min-height: 30px;
+    min-width: 100%;
+    width: 100%;
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+}
+
+.control-spacer {
+    min-width: 30px;
+    width: 30px;
+
+    box-sizing: border-box;
+    display: flex;
+    height: 100%;
+    position: relative;
+}
+
+.control-item {
+    height: 52px;
+    width: 52px;
+
+    position: relative;
+    will-change: opacity;
+
+    .control-button {
+        background-color: transparent;
+        border-radius: 2px;
+        border: none;
+        box-sizing: border-box;
+        color: rgb(255, 255, 255);
+        cursor: pointer;
+        margin: 0px;
+        padding: 0px;
+        position: relative;
+        transition: transform 150ms;
+        will-change: height, width;
+
+        .control-icon {
+            height: 44px;
+            width: 44px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            img {
+                height: 100%;
+                width: 100%;
+            }
+        }
+    }
+}
+
+.utility-item {
+    height: 52px;
+    width: 52px;
+
+    position: relative;
+    will-change: opacity;
+
+    .utility-button {
+        background-color: transparent;
+        border-radius: 2px;
+        border: none;
+        box-sizing: border-box;
+        color: rgb(255, 255, 255);
+        cursor: pointer;
+        margin: 0px;
+        padding: 0px;
+        position: relative;
+        transition: transform 150ms;
+        will-change: height, width;
+
+        .utility-icon {
+            height: 44px;
+            width: 44px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            img {
+                height: 100%;
+                width: 100%;
+            }
+        }
     }
 }
