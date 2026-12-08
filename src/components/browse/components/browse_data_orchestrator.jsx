@@ -7,14 +7,22 @@ import { selectCurrentProfile, selectUser } from '../../../features/auth/auth_sl
 import { fetchWatchlistPrograms } from '../../../util/watchlist_api_util';
 
 
-const BrowseDataOrchestrator = () => {
+const BrowseDataOrchestrator = ({ onProgramsLoaded }) => {
     const dispatch = useDispatch()
     const currentProfile = useSelector(selectCurrentProfile)
     
     useEffect(() => {
         dispatch(fetchAllPrograms())
-        dispatch(fetchGenres())
-    }, [])
+            .unwrap()
+            .then((programsData) => {
+                onProgramsLoaded?.(programsData);
+            })
+            .catch((error) => {
+                console.error('Failed to fetch programs:', error);
+            });
+
+        dispatch(fetchGenres());
+    }, [dispatch, onProgramsLoaded]);
 
     useEffect(() => {
         if (currentProfile.id) {
