@@ -263,14 +263,12 @@
                                             display: flex;
                                             touch-action: none;
                                             flex-direction: column;
-                                            -webkit-box-pack: center;
                                             justify-content: center;
                                             position: relative;
                                             width: 100%;
                                             will-change: height;
 
                                             .progress-bar-tracker {
-                                                height: 3.75px;
                                                 position: relative;
                                                 box-sizing: border-box;
                                                 width: 100%;
@@ -279,6 +277,10 @@
                                                 align-items: center;
                                                 transition: height 0.2s;
                                                 will-change: height;
+
+                                                &:hover {
+                                                    height: 7.5px;
+                                                }
 
                                                 .timeline {
                                                     position: absolute;
@@ -301,6 +303,17 @@
                                                         top: 0px;
                                                         will-change: transition, width;
                                                     }
+
+                                                    .hover-progress-bar-indicator {
+                                                        width: 1.8px;
+                                                        background-color: white;
+                                                        box-sizing: border-box;
+                                                        height: 100%;
+                                                        left: 0px;
+                                                        position: absolute;
+                                                        top: 0px;
+                                                        will-change: left;
+                                                    }
                                                 }
 
                                                 .playhead {
@@ -321,6 +334,53 @@
                                                     transition: transform 0.2s;
                                                     will-change: height, left, width, transform, transition;
                                                     cursor: pointer;
+                                                }
+
+                                                .timeline-hover-preview {
+                                                    opacity: 1;
+                                                    pointer-events: auto;
+                                                    transition: opacity 200ms;
+                                                    visibility: visible;
+                                                    will-change: opacity, visibility;
+                                                    position: absolute;
+                                                    transform: translateX(-50%) translateY(-75%);
+
+                                                    @starting-style {
+            
+                                                        opacity: 0;
+                                                        visibility: hidden;
+                                                    }
+                                                    .timeline-hover-preview-wrapper {
+                                                        position: relative;
+                                                        overflow: hidden;
+
+                                                        .timeline-hover-preview-container {
+                                                            display: flex;
+                                                            flex-direction: column;
+                                                            align-items: center;
+                                                            pointer-events: none;
+
+                                                            .trick-play-time {
+                                                                gap: 8px;
+                                                                font-size: 14px;
+                                                                line-height: 21px;
+                                                                padding: 4px 14px;
+                                                                margin-bottom: 7.5px;
+                                                                display: flex;
+                                                                
+                                                                align-items: center;
+                                                                
+                                                                justify-content: center;
+                                                                white-space: nowrap;
+                                                                text-align: center;
+                                                                border-radius: 16px;
+                                                                background:#232323;
+                                                                color: rgb(255, 255, 255);
+                                                                font-weight: 500;
+                                                                pointer-events: none;
+                                                            }
+                                                        }
+                                                    }
                                                 }
                                             }
                                         }
@@ -789,7 +849,7 @@
     &.center {
         content: normal;
     }
-    
+
     &.right {
         left: auto;
         right: 40px;
