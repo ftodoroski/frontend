@@ -22,6 +22,8 @@ import PausedIdleOverlay from "./overlays/paused_idle_overlay.jsx";
 import RatingAdvisory from "./rating_advisory.jsx";
 import { useRatingAdvisory } from "../../hooks/useRatingAdvisory.js";
 import BezelIndicator from "./overlays/bezel_indicator.jsx";
+import { formatTimeRemaining } from "../../util/ui/format_media_time.js";
+import InteractiveStage from "./interactive_stage.jsx";
 
 const VideoPlayer = () => {
     const navigate = useNavigate();
@@ -154,8 +156,8 @@ const VideoPlayer = () => {
         }, 800);
     };
 
-    // Clean up timer if the user navigates away while it's visible
     useEffect(() => {
+        // Clear timer on unmount
         return () => {
             if (bezelTimerRef.current) clearTimeout(bezelTimerRef.current);
         };
@@ -377,24 +379,6 @@ const VideoPlayer = () => {
             window.removeEventListener("mouseup", handleWindowMouseUp);
         };
     }, [isScrubbing, duration]);
-
-    const formatTimeRemaining = (seconds) => {
-        if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
-
-        const totalSeconds = Math.floor(seconds);
-        const hours = Math.floor(totalSeconds / 3600);
-        const minutes = Math.floor((totalSeconds % 3600) / 60);
-        const secs = totalSeconds % 60;
-
-        const paddedSecs = String(secs).padStart(2, "0");
-
-        if (hours > 0) {
-            const paddedMins = String(minutes).padStart(2, "0");
-            return `${hours}:${paddedMins}:${paddedSecs}`;
-        }
-
-        return `${minutes}:${paddedSecs}`;
-    };
 
     const handleLoadedMetadata = () => {
         const video = videoRef.current;

@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import '../../../../assets/stylesheets/overlays.scss'
 import { useSelector } from "react-redux";
 import { selectSuggestedPrograms, selectTargetProgramDescription, selectTargetProgramDirector, selectTargetProgramGenreIds, selectTargetProgramProductionCompany, selectTargetProgramRating, selectTargetProgramReleaseYear, selectTargetProgramRuntime, selectTargetProgramScore, selectTargetProgramSeasons, selectTargetProgramTitle, selectTargetProgramType } from "../../../features/ui/media_overlay_slice";
-import { renderDuration } from '../../../util/ui/render_media_time'
+import { formatProgramLength } from '../../../util/ui/format_media_time'
 import ClosedCaptionsIcon from '../../../../assets/images/browse_icons/closed_captions_icon.svg'
 import SimilarCard from "./similar_card";
 import DownChevron from '../../../../assets/images/browse_icons/down_chevron.svg'
@@ -45,7 +45,7 @@ const DetailsContent = () => {
                         <div className="video-metadata-container">
                             <div className="video-metadata-line">
                                 <div>{releaseYear}</div>
-                                <span className="duration">{renderDuration(programRuntime, programType, programSeasons)}</span>
+                                <span className="duration">{formatProgramLength(programRuntime, programType, programSeasons)}</span>
                                 <span className="player-feature-badge">HD</span>
                                 <div className="closed-captions-icon">
                                     <img src={ClosedCaptionsIcon} alt='Closed captions available' />

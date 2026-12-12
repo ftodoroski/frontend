@@ -13,7 +13,7 @@ import {
 } from "../../../features/ui/media_overlay_slice";
 import { useTooltipOverlay } from "../../../features/ui/useTooltipOverlay";
 import { useEntityFocus } from "../../../hooks/useEntityFocus";
-import { renderDuration } from "../../../util/ui/render_media_time";
+import { formatProgramLength } from "../../../util/ui/format_media_time.js";
 import ThumbsRating from '../../buttons/thumbs_rating.jsx'
 import WatchlistButton from "../../buttons/watchlist_button.jsx";
 import { forceFreezeFrameOverlay } from "../../../util/dom/force_freeze_frame_overlay.js";
@@ -109,7 +109,7 @@ const InfoContainer = ({ parentRef }) => {
                         <div className="program-card-maturity-rating">
                             <span className="program-card-maturity-number">{programRating}</span>
                         </div>
-                        <span className="duration">{renderDuration(programRuntime, programType, programSeasons)}</span>
+                        <span className="duration">{formatProgramLength(programRuntime, programType, programSeasons)}</span>
                         <span className="player-quality-badge">HD</span>
                     </div>
                 </div>

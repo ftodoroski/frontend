@@ -1,6 +1,6 @@
 import React from "react";
 import '../../../../assets/stylesheets/watch.scss'
-import { renderRuntime } from "../../../util/ui/render_media_time";
+import { formatRuntime } from "../../../util/ui/format_media_time";
 
 const PausedIdleOverlay = ({ program }) => {
     return (
@@ -11,7 +11,7 @@ const PausedIdleOverlay = ({ program }) => {
                 <h3 className="paused-overlay-metadata">
                     <span>{program.yr}</span>
                     <span>{program.rating}</span>
-                    <span>{program.program_type === 'TvShow' ? '24 minutes' : renderRuntime(program.runtime)}</span>
+                    <span>{program.program_type === 'TvShow' ? '24 minutes' : formatRuntime(program.runtime)}</span>
                 </h3>
                 <p className="paused-overlay-description">{program.description}</p>
                 <span className="paused-overlay-indicator">Paused</span>

@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import TitleCardPlayIcon from '../../../../assets/images/browse_icons/title_card_play_icon.svg'
-import { renderDuration } from "../../../util/ui/render_media_time";
+import { formatProgramLength } from "../../../util/ui/format_media_time";
 import PlusIcon from '../../../../assets/images/browse_icons/plus_icon.svg'
 import CheckmarkIcon from '../../../../assets/images/browse_icons/checkmark_icon.svg'
 import truncateByWords from "../../../util/ui/truncate_by_words";
@@ -27,7 +27,7 @@ const SimilarCard = ( { program } ) => {
                 <div className="title-card-play-icon" style={playIconStyle}>
                     <img className="title-card-play-svg" src={TitleCardPlayIcon} alt="Play" />
                 </div>
-                <span className="title-card-duration">{renderDuration(program.runtime, program.program_type, program.seasons)}</span>
+                <span className="title-card-duration">{formatProgramLength(program.runtime, program.program_type, program.seasons)}</span>
             </div>
             <div className="title-card-metadata-wrapper">
                 <div className="title-card-video-metadata-wrapper">
