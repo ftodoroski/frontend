@@ -5,6 +5,7 @@ const WAKE_KEYS = new Set([" ", "ArrowLeft", "ArrowRight"]);
 
 export function useVideoPlayerIdle({
     isPlaying,
+    isScrubbing,
     cursorIdleDelay = 3000,
     pausedIdleDelay = 8000,
 }) {
@@ -22,6 +23,9 @@ export function useVideoPlayerIdle({
 
     const isPausedIdleRef = useRef(isPausedIdle);
     isPausedIdleRef.current = isPausedIdle;
+
+    const isScrubbingRef = useRef(isScrubbing);
+    isScrubbingRef.current = isScrubbing;
 
     // Track if current pointer click started while idle/overlayed
     const wasIdleOnPointerDownRef = useRef(false);
@@ -44,6 +48,8 @@ export function useVideoPlayerIdle({
         clearTimeout(cursorTimeoutRef.current);
         clearTimeout(pausedTimeoutRef.current);
 
+        if (isScrubbingRef.current) return;
+
         cursorTimeoutRef.current = setTimeout(() => {
             setIsCursorIdle(true);
 
@@ -52,6 +58,11 @@ export function useVideoPlayerIdle({
             }
         }, cursorIdleDelay);
     }, [cursorIdleDelay, startPausedIdleTimer]);
+
+    // React to user scrubbing
+    useEffect(() => {
+        resetIdleTimers();
+    }, [isScrubbing, resetIdleTimers]);
 
     // Track cursor movement, pointer clicks, and wake keys
     useEffect(() => {
