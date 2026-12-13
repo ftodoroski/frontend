@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useRef, useCallback, useLayoutEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useVideoPlayerIdle } from './useVideoPlayerIdle';
 
@@ -22,9 +22,18 @@ export function useVideoPlayer() {
     const [isScrubbing, setIsScrubbing] = useState(false);
     const wasPlayingBeforeScrubRef = useRef(false);
     
+    const [volume, setVolume] = useState(1);
+    const [isMuted, setIsMuted] = useState(true);
+    const [isVolumeHovered, setIsVolumeHovered] = useState(false);
+    const [isVolumeScrubbing, setIsVolumeScrubbing] = useState(false);
+
+    const effectiveVolumePercent = isMuted ? 0 : volume * 100;
+    const showVolumePopover = isVolumeHovered || isVolumeScrubbing;
+
     const [isPlaying, setIsPlaying] = useState(true);
     const { isCursorIdle, isPausedIdle, handleStageClick } = useVideoPlayerIdle({
-        isPlaying, isScrubbing
+        isPlaying, 
+        isScrubbing: isScrubbing || showVolumePopover,
     });
 
     const [bezelData, setBezelData] = useState(null);
@@ -35,6 +44,132 @@ export function useVideoPlayer() {
     const timeRemaining = Math.max(0, duration - currentTime);
     const progressPercent = duration > 0 ? (currentTime / duration) * 100 : 0;
     const hoverTime = hoverDistance !== null ? (hoverDistance / 100) * duration : null;
+
+    const volumeSliderRef = useRef(null);
+    const lastVolumeRef = useRef(1);
+
+    const volumeHoverTimerRef = useRef(null);
+
+    const volumeButtonRef = useRef(null);
+    const volumePopoverRef = useRef(null);
+    const [volumePopoverPos, setVolumePopoverPos] = useState({ top: 0, left: 0 });
+
+    useLayoutEffect(() => {
+        if (!showVolumePopover) return;
+
+        const updatePopoverPosition = () => {
+            const button = volumeButtonRef.current;
+            const popover = volumePopoverRef.current;
+            const container = playerViewRef.current;
+            if (!button || !popover || !container) return;
+
+            const buttonRect = button.getBoundingClientRect();
+            const popoverRect = popover.getBoundingClientRect();
+            const containerRect = container.getBoundingClientRect();
+
+            const GAP = 12; // pixels above the volume button
+
+            // Center horizontally over the volume button
+            const buttonCenterX = buttonRect.left - containerRect.left + buttonRect.width / 2;
+            const left = buttonCenterX - popoverRect.width / 2;
+
+            // Place GAP pixels above the top edge of the volume button
+            const buttonTopY = buttonRect.top - containerRect.top;
+            const top = buttonTopY - popoverRect.height - GAP;
+
+            setVolumePopoverPos({ top, left });
+        };
+
+        updatePopoverPosition();
+        window.addEventListener("resize", updatePopoverPosition);
+        return () => window.removeEventListener("resize", updatePopoverPosition);
+    }, [showVolumePopover, isFullscreen]);
+
+    const handleVolumeMouseEnter = () => {
+        clearTimeout(volumeHoverTimerRef.current);
+        setIsVolumeHovered(true);
+    };
+
+    const handleVolumeMouseLeave = () => {
+        volumeHoverTimerRef.current = setTimeout(() => {
+            setIsVolumeHovered(false);
+        }, 150);
+    };
+
+    const updateVolume = (newVolume, showBezel = false) => {
+        const video = videoRef.current;
+        if (!video) return;
+
+        const clamped = Math.min(1, Math.max(0, newVolume));
+        video.volume = clamped;
+        video.muted = clamped === 0;
+
+        setVolume(clamped);
+        setIsMuted(clamped === 0);
+
+        if (clamped > 0) {
+            lastVolumeRef.current = clamped;
+        }
+
+        if (showBezel) {
+            triggerBezel(clamped === 0 ? "volume_mute" : "volume_up", "center");
+        }
+    };
+
+    const toggleMute = (showBezel = false) => {
+        const video = videoRef.current;
+        if (!video) return;
+
+        if (video.muted || video.volume === 0) {
+            const restoreVolume = lastVolumeRef.current > 0 ? lastVolumeRef.current : 1;
+            video.muted = false;
+            video.volume = restoreVolume;
+            setIsMuted(false);
+            setVolume(restoreVolume);
+            if (showBezel) triggerBezel("volume_up", "center");
+        } else {
+            lastVolumeRef.current = video.volume;
+            video.muted = true;
+            setIsMuted(true);
+            if (showBezel) triggerBezel("volume_mute", "center");
+        }
+    };
+
+    const scrubVolumeToClientY = (clientY) => {
+        const slider = volumeSliderRef.current;
+        if (!slider) return;
+
+        const rect = slider.getBoundingClientRect();
+        const ratio = 1 - Math.min(1, Math.max(0, (clientY - rect.top) / rect.height));
+        updateVolume(ratio, false);
+    };
+
+    const handleVolumeMouseDown = (e) => {
+        if (e.button !== 0) return;
+        e.preventDefault();
+        e.stopPropagation();
+
+        setIsVolumeScrubbing(true);
+        scrubVolumeToClientY(e.clientY);
+    };
+
+    useEffect(() => {
+        if (!isVolumeScrubbing) return;
+
+        const handleWindowMouseMove = (e) => scrubVolumeToClientY(e.clientY);
+        const handleWindowMouseUp = () => setIsVolumeScrubbing(false);
+
+        window.addEventListener("mousemove", handleWindowMouseMove);
+        window.addEventListener("mouseup", handleWindowMouseUp);
+        window.addEventListener("blur", handleWindowMouseUp);
+
+        return () => {
+            window.removeEventListener("mousemove", handleWindowMouseMove);
+            window.removeEventListener("mouseup", handleWindowMouseUp);
+            window.removeEventListener("blur", handleWindowMouseUp);
+        };
+    }, [isVolumeScrubbing]);
+
     
     const handleBackButtonClick = () => {
         if (window.history.state && window.history.state.idx > 0) {
@@ -227,6 +362,19 @@ export function useVideoPlayer() {
                 e.preventDefault();
                 toggleFullscreen();
             }
+
+            if (e.code === "KeyM") {
+                e.preventDefault();
+                toggleMute(true);
+            } else if (e.code === "ArrowUp") {
+                e.preventDefault();
+                const currentVol = videoRef.current?.muted ? 0 : (videoRef.current?.volume ?? 1);
+                updateVolume(Math.round((currentVol + 0.1) * 10) / 10, true);
+            } else if (e.code === "ArrowDown") {
+                e.preventDefault();
+                const currentVol = videoRef.current?.muted ? 0 : (videoRef.current?.volume ?? 1);
+                updateVolume(Math.round((currentVol - 0.1) * 10) / 10, true);
+            }
         };
 
         window.addEventListener("keydown", handleKeyDown);
@@ -295,5 +443,22 @@ export function useVideoPlayer() {
         isFlagged,
         setIsFlagged,
         handleBackButtonClick,
+
+        // Volume State & Handlers
+        volumeSliderRef,
+        volume,
+        isMuted,
+        isVolumeHovered,
+        setIsVolumeHovered,
+        isVolumeScrubbing,
+        toggleMute,
+        handleVolumeMouseDown,
+        effectiveVolumePercent,
+        showVolumePopover, 
+        handleVolumeMouseEnter,
+        handleVolumeMouseLeave, 
+        volumeButtonRef, 
+        volumePopoverRef, 
+        volumePopoverPos,
     };
 }

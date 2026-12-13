@@ -8,7 +8,7 @@ import PauseIcon from '../../../assets/images/watch/vp_pause_button_icon.svg'
 import Back10Icon from '../../../assets/images/watch/vp_back_10_button_icon.svg'
 import Forward10Icon from '../../../assets/images/watch/vp_forward_10_button_icon.svg'
 import VolumeOnIcon from '../../../assets/images/watch/vp_volume_on_icon.svg'
-import VolumeoffIcon from '../../../assets/images/watch/vp_volume_off_icon.svg'
+import VolumeOffIcon from '../../../assets/images/watch/vp_volume_off_icon.svg'
 import AudioSubtitlesIcon from '../../../assets/images/watch/vp_audio_subtitles_button_icon.svg'
 import ControlsSpeedIcon from '../../../assets/images/watch/vp_controls_speed_button_icon.svg'
 import FullscreenEnterIcon from '../../../assets/images/watch/vp_fullscreen_enter_icon.svg'
@@ -18,6 +18,7 @@ import { formatTimeRemaining } from "../../util/ui/format_media_time.js";
 const InteractiveStage = ({ 
     playback,
     timeline,
+    audio,
     stage,
     program,
 }) => {
@@ -33,6 +34,22 @@ const InteractiveStage = ({
         handleTimelineMouseMove,
         handleTimelineMouseLeave,
     } = timeline
+
+    const {
+        volumeSliderRef,
+        volume,
+        isMuted,
+        isVolumeHovered,
+        setIsVolumeHovered,
+        isVolumeScrubbing,
+        toggleMute,
+        handleVolumeMouseDown,
+        effectiveVolumePercent,
+        showVolumePopover, 
+        handleVolumeMouseEnter,
+        handleVolumeMouseLeave,
+        volumeButtonRef,
+    } = audio;
 
     const { 
         isFullscreen,
@@ -161,13 +178,27 @@ const InteractiveStage = ({
 
                                             <div className="control-spacer"></div>
 
-                                            <div className="control-item vp-volume">
-                                                <button className="control-button">
+                                            <div
+                                                className="control-item vp-volume"
+                                                onMouseEnter={handleVolumeMouseEnter} 
+                                                onMouseLeave={handleVolumeMouseLeave}
+                                            >
+                                                <button
+                                                    ref={volumeButtonRef}
+                                                    type="button"
+                                                    className="control-button"
+                                                    onClick={() => toggleMute(false)}
+                                                    aria-label={isMuted ? "Unmute" : "Mute"}
+                                                >
                                                     <div className="control-icon">
-                                                        <img src={VolumeOnIcon} alt="volume toggle" />
+                                                        <img
+                                                            src={isMuted || volume === 0 ? VolumeOffIcon : VolumeOnIcon}
+                                                            alt="volume toggle"
+                                                        />
                                                     </div>
                                                 </button>
                                             </div>
+                                            {/*  */}
                                         </div>
 
                                         <div className="media-title-slot">

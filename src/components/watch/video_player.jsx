@@ -10,6 +10,7 @@ import { useRatingAdvisory } from "../../hooks/useRatingAdvisory.js";
 import BezelIndicator from "./overlays/bezel_indicator.jsx";
 import InteractiveStage from "./interactive_stage.jsx";
 import { useVideoPlayer } from "../../hooks/useVideoPlayer.js";
+import VolumePopover from "./volume_popover.jsx";
 
 const VideoPlayer = () => {
     const programs = useSelector(selectAllPrograms)
@@ -44,6 +45,21 @@ const VideoPlayer = () => {
         handleBackButtonClick,
         hoverTime,
         timeRemaining,
+        volumeSliderRef,
+        volume,
+        isMuted,
+        isVolumeHovered,
+        setIsVolumeHovered,
+        isVolumeScrubbing,
+        toggleMute,
+        handleVolumeMouseDown,
+        effectiveVolumePercent,
+        showVolumePopover, 
+        handleVolumeMouseEnter, 
+        handleVolumeMouseLeave,
+        volumeButtonRef,
+        volumePopoverRef,
+        volumePopoverPos,
     } = useVideoPlayer()
     
     const isRatingAdvisoryVisible = useRatingAdvisory({ isCursorIdle, isPausedIdle });
@@ -61,7 +77,7 @@ const VideoPlayer = () => {
         togglePlay,
         skipBy,
     }
-    
+
     const timeline = {
         hoverTime,
         timeRemaining,
@@ -80,6 +96,23 @@ const VideoPlayer = () => {
         setIsFlagged,
         handleBackButtonClick,
     }
+
+    const audio = {
+        volumeSliderRef,
+        volume,
+        isVolumeHovered,
+        setIsVolumeHovered,
+        isMuted,
+        isVolumeScrubbing,
+        toggleMute,
+        handleVolumeMouseDown,
+        handleVolumeMouseEnter,
+        handleVolumeMouseLeave,
+        volumeButtonRef,
+        volumePopoverRef,
+        volumePopoverPos,
+        effectiveVolumePercent,
+    };
 
     return (
         <div 
@@ -103,6 +136,7 @@ const VideoPlayer = () => {
                 {!isCursorIdle && <InteractiveStage
                     playback={playback}
                     timeline={timeline}
+                    audio={audio}
                     stage={stage}
                     program={program}
                 />}
@@ -111,7 +145,9 @@ const VideoPlayer = () => {
                     <RatingAdvisory programRating={program.rating} />
                 )}
             </div>
+
             {isPausedIdle && <PausedIdleOverlay program={program}/>}
+
             {bezelData && (
                 <BezelIndicator
                     key={bezelData.id}
@@ -119,6 +155,8 @@ const VideoPlayer = () => {
                     zone={bezelData.zone}
                 />
             )}
+
+            {showVolumePopover && <VolumePopover audio={audio} />}
         </div>
     )
 }

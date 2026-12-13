@@ -890,3 +890,68 @@
         opacity: 0;
     }
 }
+
+.volume-popover-wrapper {
+    opacity: 1;
+    pointer-events: auto;
+    transition: opacity 200ms;
+    visibility: visible;
+
+    background-color: rgb(38, 38, 38);
+    border-radius: 3px;
+    font-size: 8px;
+    padding: 0px;
+    position: absolute;
+    will-change: opacity;
+
+    .volume-popover-layer-1 {
+        position: relative;
+        overflow: hidden;
+
+        .volume-popover-layer-2 {
+            box-sizing: border-box;
+            height: 20vh;
+            max-height: 200px;
+            min-height: 100px;
+            padding-bottom: 10px;
+            padding-top: 10px;
+
+            .volume-popover-container {
+                height: 100%;
+                width: auto;
+                padding: 13.5px 11.25px;
+                box-sizing: border-box;
+                cursor: pointer;
+
+                .volume-popover {
+                    height: 100%;
+                    width: 11.25px;
+                    position: relative;
+                    display: flex;        
+                    align-items: center;
+                    background-color: gray;
+
+                    .scrubber-rail-filled {
+                        width: 100%;
+                        position: absolute;
+                        left: 0px;
+                        background-color: red;
+                    }
+
+                    .scrubber-knob {
+                        left: 50%;
+                        transform: translateX(-50%) scale(1);
+
+                        height: 22.5px;
+                        width: 22.5px;
+
+                        position: absolute;
+                        border-radius: 100%;
+                        background-color: red;
+                        transition: transform 0.2s;
+                    }
+                }
+            }
+        }
+    }
+}
