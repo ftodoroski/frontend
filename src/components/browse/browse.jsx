@@ -1,12 +1,12 @@
 import React, { useEffect, useRef } from 'react'
 import { useDispatch, useSelector } from 'react-redux';
-import { useLocation, useNavigate, Link, useSearchParams, useMatch } from 'react-router-dom';
+import { useLocation, useNavigate, useSearchParams, useMatch } from 'react-router-dom';
 import '../../../assets/stylesheets/browse.scss'
 import { selectWatchlist } from '../../features/entities/watchlist_slice'; 
 import { selectAreProgramsLoading } from '../../features/ui/loading_slice';
 import Billboard from './components/billboard';
 import MediaRow from './components/media_row';
-import BrowseDataOrchestrator from './components/browse_data_orchestrator';
+import AppDataOrchestrator from './components/app_data_orchestrator';
 import { useEntityFocus } from '../../hooks/useEntityFocus';
 import { selectAllPrograms } from '../../features/entities/programs_slice';
 import { selectCardAnchor, selectIsMediaOverlayOpen, selectModalType } from '../../features/ui/media_overlay_slice';
@@ -78,7 +78,7 @@ const Browse = () => {
     const browseRenderer = () => {
         return (
             <main className='browse'>
-                <BrowseDataOrchestrator />
+                <AppDataOrchestrator />
 
                 <Billboard />
 

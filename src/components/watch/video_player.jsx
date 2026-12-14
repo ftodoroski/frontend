@@ -13,7 +13,7 @@ import { useVideoPlayer } from "../../hooks/watch/useVideoPlayer.js";
 import VolumePopover from "./volume_popover.jsx";
 
 
-const VideoPlayer = () => {
+const VideoPlayer = ({ canPlay = true, onVideoReady }) => {
     const programs = useSelector(selectAllPrograms);
     const watchMatch = useMatch('/watch/:programId');
     const programId = watchMatch?.params?.programId;
@@ -23,12 +23,17 @@ const VideoPlayer = () => {
         return findProgram(Number(programId), programs);
     }, [programs, programId]);
 
-    const { refs, videoEvents, playback, timeline, audio, stage, overlays } = useVideoPlayer();
+    const { refs, videoEvents, playback, timeline, audio, stage, overlays } = useVideoPlayer({ canPlay })
 
     const isRatingAdvisoryVisible = useRatingAdvisory({
         isCursorIdle: overlays.isCursorIdle,
         isPausedIdle: overlays.isPausedIdle,
     });
+
+    const handleVideoCanPlay = () => {
+        onVideoReady?.();
+        playback.startPlayback();
+    };
 
     return (
         <div
@@ -41,9 +46,10 @@ const VideoPlayer = () => {
                         <video
                             ref={refs.videoRef}
                             src={program?.clip || undefined}
-                            autoPlay
                             muted
+                            preload="auto"
                             onLoadedMetadata={videoEvents.handleLoadedMetadata}
+                            onCanPlay={handleVideoCanPlay}
                             onTimeUpdate={videoEvents.handleTimeUpdate}
                         />
                     </div>

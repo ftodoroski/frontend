@@ -1,0 +1,23 @@
+.red-spinner {
+    // Make responsive
+    width: 55px;
+    height: 55px;
+
+    display: block;
+    user-select: none;
+    animation: load_spinner 0.9s linear infinite;
+}
+
+@keyframes load_spinner {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    50% {
+        transform: rotate(180deg);
+    }
+
+    100% {
+        transform: rotate(1turn);
+    }
+}

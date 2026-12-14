@@ -5,13 +5,13 @@ import { useBezel } from './useBezel';
 import { useTimeline } from './useTimeline';
 import { useVolume } from './useVolume';
 
-export function useVideoPlayer() {
+export function useVideoPlayer({ canPlay = true } = {}) {
     const navigate = useNavigate();
     const videoRef = useRef(null);
     const playerViewRef = useRef(null);
     const lastToggleTimeRef = useRef(0);
 
-    const [isPlaying, setIsPlaying] = useState(true);
+    const [isPlaying, setIsPlaying] = useState(canPlay);
     const [isFullscreen, setIsFullscreen] = useState(false);
     const [isFlagged, setIsFlagged] = useState(false);
 
@@ -21,8 +21,39 @@ export function useVideoPlayer() {
 
     const { isCursorIdle, isPausedIdle, handleStageClick } = useVideoPlayerIdle({
         isPlaying,
-        isScrubbing: timeline.isScrubbing || volume.isPopoverOpen,
+        isScrubbing: timeline.isScrubbing || volume.isPopoverOpen || !canPlay,
     });
+
+    const canPlayRef = useRef(canPlay);
+    canPlayRef.current = canPlay;
+
+    const startPlayback = useCallback(() => {
+        const video = videoRef.current;
+        if (!video || !canPlayRef.current || !video.src) return;
+
+        // Ensure muted is set on the DOM element for browser autoplay policy compliance
+        video.muted = volume.props.isMuted;
+
+        const playPromise = video.play();
+        if (playPromise !== undefined) {
+            playPromise
+                .then(() => {
+                    setIsPlaying(true);
+                })
+                .catch((err) => {
+                    if (err.name !== 'AbortError') {
+                        console.error('Playback failed:', err);
+                        setIsPlaying(false);
+                    }
+                });
+        }
+    }, [volume.props.isMuted]);
+
+    useEffect(() => {
+        if (canPlay) {
+            startPlayback();
+        }
+    }, [canPlay, startPlayback]);
 
     const togglePlay = useCallback(() => {
         const video = videoRef.current;
@@ -69,6 +100,7 @@ export function useVideoPlayer() {
     // Keep latest handlers in a ref so the keyboard listener never goes stale
     const keyHandlersRef = useRef({});
     keyHandlersRef.current = {
+        canPlay,
         togglePlay,
         skipBy: timeline.skipBy,
         toggleFullscreen,
@@ -78,6 +110,9 @@ export function useVideoPlayer() {
 
     useEffect(() => {
         const handleKeyDown = (e) => {
+            const handlers = keyHandlersRef.current;
+            if (!handlers.canPlay) return;
+
             const tag = e.target?.tagName;
             if (
                 tag === 'INPUT' ||
@@ -89,8 +124,6 @@ export function useVideoPlayer() {
             ) {
                 return;
             }
-
-            const handlers = keyHandlersRef.current;
 
             switch (e.code) {
                 case 'Space': {
@@ -133,7 +166,7 @@ export function useVideoPlayer() {
         window.addEventListener('keydown', handleKeyDown);
         return () => window.removeEventListener('keydown', handleKeyDown);
     }, []);
-
+    
     return {
         refs: { videoRef, playerViewRef },
         videoEvents: timeline.videoEvents,
@@ -141,6 +174,7 @@ export function useVideoPlayer() {
             isPlaying,
             togglePlay,
             skipBy: timeline.skipBy,
+            startPlayback,
         },
         timeline: timeline.props,
         audio: volume.props,

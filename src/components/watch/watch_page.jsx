@@ -1,41 +1,63 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import VideoPlayer from "./video_player";
 import '../../../assets/stylesheets/watch.scss'
-import BrowseDataOrchestrator from "../browse/components/browse_data_orchestrator";
+import AppDataOrchestrator from "../browse/components/app_data_orchestrator";
 import { useNavigate, useParams } from "react-router-dom";
 import findProgram from "../../util/search/find_program";
+import AnimeflixPreroll from "../../../assets/animations/AnimeflixPreroll";
+import { useSelector } from "react-redux";
+import { selectAllPrograms } from "../../features/entities/programs_slice";
 
 
 const WatchPage = () => {
     const { programId } = useParams();
     const navigate = useNavigate();
-    const [isValidProgram, setIsValidProgram] = useState(false);
+    const programs = useSelector(selectAllPrograms);
 
-    const handleProgramsLoaded = useCallback((programsData) => {
-        const exists = Array.isArray(programsData)
-            ? findProgram(Number(programId), programsData)
-            : Boolean(programsData?.[id]);
+    const [hasFinishedFetch, setHasFinishedFetch] = useState(
+        () => Object.keys(programs || {}).length > 0
+    );
+    const [isVideoReady, setIsVideoReady] = useState(false);
+    const [showPreroll, setShowPreroll] = useState(true);
 
-        if (!exists) {
-            navigate('/browse', { replace: true });
-        } else {
-            setIsValidProgram(true);
+    useEffect(() => {
+        // Reset video readiness if programId changes
+        setIsVideoReady(false);
+    }, [programId]);
+
+    const program = useMemo(() => {
+        if (!programId || Object.keys(programs || {}).length === 0) return null;
+        return findProgram(Number(programId), programs);
+    }, [programs, programId]);
+
+    useEffect(() => {
+        if (hasFinishedFetch && !program) {
+            navigate("/browse", { replace: true });
         }
-        
-    }, [programId, navigate]);
-
+    }, [hasFinishedFetch, program, navigate]);
 
     return (
         <>
-            {/* Rename this because it reusable across other components */}
-            <BrowseDataOrchestrator onProgramsLoaded={handleProgramsLoaded} />
+            <AppDataOrchestrator
+                includeBrowseMeta={false}
+                onProgramsLoaded={() => setHasFinishedFetch(true)}
+            />
+
+            {showPreroll && (
+                <AnimeflixPreroll
+                    isReady={Boolean(program) && isVideoReady}
+                    onComplete={() => setShowPreroll(false)}
+                />
+            )}
 
             <div className="watch-page">
-                <VideoPlayer />
+                <VideoPlayer
+                    canPlay={!showPreroll}
+                    onVideoReady={() => setIsVideoReady(true)}
+                />
             </div>
         </>
-    )
-}
+    );
+};
 
-
-export default WatchPage
+export default WatchPage;
