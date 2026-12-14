@@ -1,58 +1,58 @@
 import React from "react";
 import '../../../assets/stylesheets/watch.scss'
 
-const VolumePopover = ({ audio }) => {
-    const { 
-        volumeSliderRef, 
-        handleVolumeMouseDown,
-        effectiveVolumePercent,
-        showVolumePopover,
-        handleVolumeMouseEnter,
-        handleVolumeMouseLeave,
-        volumePopoverRef,
-        volumePopoverPos,
-    } = audio
 
+const VolumePopover = ({ audio }) => {
+    const {
+        sliderRef,
+        popoverRef,
+        effectivePercent,
+        popoverPos,
+        onMouseDown,
+        onMouseEnter,
+        onMouseLeave,
+    } = audio;
+
+    const topOffset = 100 - effectivePercent;
 
     return (
-        <div 
-            ref={volumePopoverRef}
+        <div
+            ref={popoverRef}
             className="volume-popover-wrapper"
-            onMouseEnter={handleVolumeMouseEnter} 
-            onMouseLeave={handleVolumeMouseLeave}
+            onMouseEnter={onMouseEnter}
+            onMouseLeave={onMouseLeave}
             style={{
-                top: `${volumePopoverPos.top}px`,
-                left: `${volumePopoverPos.left}px`,
+                top: `${popoverPos.top}px`,
+                left: `${popoverPos.left}px`,
             }}
         >
             <div className="volume-popover-layer-1">
                 <div className="volume-popover-layer-2">
                     <div className="volume-popover-container">
-                        <div 
+                        <div
                             className="volume-popover"
-                            ref={volumeSliderRef}
-                            onMouseDown={handleVolumeMouseDown}
+                            ref={sliderRef}
+                            onMouseDown={onMouseDown}
                         >
-                            <div 
+                            <div
                                 className="scrubber-rail-filled"
                                 style={{
-                                    height: `${effectiveVolumePercent}%`,
-                                    top: `${100 - effectiveVolumePercent}%`,
+                                    height: `${effectivePercent}%`,
+                                    top: `${topOffset}%`,
                                 }}
-                            ></div>
+                            />
                             <div
                                 className="scrubber-knob"
                                 style={{
-                                    top: `calc(${100 - effectiveVolumePercent}% - 11.25px)`,
+                                    top: `calc(${topOffset}% - 11.25px)`,
                                 }}
-                            ></div>
+                            />
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-    )
-}
+    );
+};
 
-export default VolumePopover
-
+export default VolumePopover;
