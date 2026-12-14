@@ -4,11 +4,14 @@ import { selectTargetProgram, selectCardAnchor } from "../../../features/ui/medi
 import "../../../../assets/stylesheets/overlays.scss"
 import muteVolumeIcon from '../../../../assets/images/browse_icons/mute_volume_icon.svg'
 import volumeIcon from '../../../../assets/images/browse_icons/volume_icon.svg'
+import { usePlayProgram } from "../../../hooks/usePlayProgram";
 
 
 const PlayerContainer = () => {
     const program = useSelector(selectTargetProgram)
     const cardAnchor = useSelector(selectCardAnchor)
+
+    const { playProgram } = usePlayProgram()
 
     const [isClipReadyToPlay, setIsClipReadyToPlay] = useState(false)
     const [isMuted, setIsMuted] = useState(true)
@@ -61,12 +64,15 @@ const PlayerContainer = () => {
         />
     )
 
-    const toggleSound = () => {
-        if (isMuted) {
-            setIsMuted(false)
-        } else if (!isMuted) {
-            setIsMuted(true)
-        }
+    const toggleSound = (e) => {
+        e.stopPropagation();
+        setIsMuted((prev) => {
+            const nextMuted = !prev;
+            if (videoRef.current) {
+                videoRef.current.muted = nextMuted;
+            }
+            return nextMuted;
+        });
     }
 
     const renderTitleTreatment = (
@@ -85,13 +91,14 @@ const PlayerContainer = () => {
             />
 
             <div 
-                className="title-treatment-volume-toggle-container">
+                className="title-treatment-volume-toggle-container"
+                style={{ pointerEvents: 'auto' }}
+            >
                 <button 
+                    type="button"
                     className="controls-button-base volume-toggle"
                     onClick={toggleSound}
-                    on
                 >
-
                     <img 
                         src={isMuted ? muteVolumeIcon : volumeIcon} 
                         alt="toggle volume" 
@@ -131,9 +138,15 @@ const PlayerContainer = () => {
         }, 3500)
     }
 
+    const handlePlayerContainerClick = (e) => {
+        if (e.target.closest('button, a')) return;
+        playProgram(program.id, e);
+    };
+
     return (
         <div 
             className="preview-modal-player-container"
+            onClick={handlePlayerContainerClick}
             onMouseMove={handleMouseMove}
         >
             {renderThumbnail}

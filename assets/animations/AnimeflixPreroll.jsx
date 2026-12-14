@@ -116,20 +116,8 @@ const AnimeflixPreroll = ({ isReady, onComplete }) => {
     const onCompleteRef = useRef(onComplete);
     onCompleteRef.current = onComplete;
 
-    // Render warped canvas logo on mount and once web fonts finish loading
     useEffect(() => {
-        let isMounted = true;
         drawWarpedLogo(canvasRef.current);
-
-        if (document.fonts?.ready) {
-            document.fonts.ready.then(() => {
-                if (isMounted) drawWarpedLogo(canvasRef.current);
-            });
-        }
-
-        return () => {
-            isMounted = false;
-        };
     }, []);
 
     // Step 1: Transition from stage animation to brief loading circle

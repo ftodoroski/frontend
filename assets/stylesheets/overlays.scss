@@ -175,21 +175,18 @@
                 margin: .25em;
             }
 
-            .program-play-button {
-                
-                .controls-button-base.play {
-                    background-color: #ffffff;
-                    border: 1px solid rgba(255, 255, 255, 0.7);
+            .controls-button-base.play {
+                background-color: #ffffff;
+                border: 1px solid rgba(255, 255, 255, 0.7);
 
-                    &:hover {
-                        background-color: #e6e6e6;
-                        border-color: #fff;
-                        border: 1px solid rgb(230, 230, 230);
-                    }
+                &:hover {
+                    background-color: #e6e6e6;
+                    border-color: #fff;
+                    border: 1px solid rgb(230, 230, 230);
+                }
 
-                    &:focus::before {
-                        padding: 2.5px;
-                    }
+                &:focus::before {
+                    padding: 2.5px;
                 }
             }
 

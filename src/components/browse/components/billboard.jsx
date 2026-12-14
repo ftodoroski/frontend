@@ -1,6 +1,6 @@
-import React, { useState, useEffect, useReducer, useRef } from 'react'
-import { useDispatch, useSelector } from 'react-redux';
-import { useLocation, useNavigate, Link, useSearchParams } from 'react-router-dom';
+import React, { useState, useEffect, useRef } from 'react'
+import { useSelector } from 'react-redux';
+import { useSearchParams } from 'react-router-dom';
 import '../../../../assets/stylesheets/browse.scss'
 import playIcon from '../../../../assets/images/browse_icons/play_icon.svg'
 import infoIcon from '../../../../assets/images/browse_icons/info_icon.svg'
@@ -12,10 +12,13 @@ import { selectAllPrograms } from '../../../features/entities/programs_slice';
 import { selectCurrentProfile, selectShowcaseId } from '../../../features/auth/auth_slice';
 import { usePixelScrollTrigger } from '../../../util/dom/hooks/usePixelScrollTrigger';
 import { selectIsMediaOverlayOpen } from '../../../features/ui/media_overlay_slice';
+import { usePlayProgram } from '../../../hooks/usePlayProgram';
 
 
 const Billboard = () => {
     const [searchParams, setSearchParams] = useSearchParams()
+
+    const { playProgram } = usePlayProgram()
 
     const [_, isPastBoundary ] = usePixelScrollTrigger(450)
 
@@ -250,16 +253,12 @@ const Billboard = () => {
                         <div className='motion-background-component'>
                             <div className='hero-image-wrapper'>
 
-
-                                
                                 {showcaseProgram?.background && <img
                                     className='static-hero-image'
                                     src={showcaseProgram.background}
                                     alt={showcaseProgram.title}
                                     style={{ opacity: isPlaying ? 0 : 1 }}
                                 />}
-
-
 
                                 <div className='side-vignette-layer'></div>
                                 <div className='bottom-vignette-layer'></div>
@@ -312,7 +311,7 @@ const Billboard = () => {
                                 </div>
 
                                 <div className='billboard-buttons'>
-                                    <button className='playlink'>
+                                    <button className='playlink' onClick={(e) => playProgram(showcaseId, e)}>
                                         <img
                                             className='billboard-button-icon'
                                             src={playIcon} alt="Play"

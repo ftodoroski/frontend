@@ -1,12 +1,13 @@
 import React, { useState } from "react";
 import TitleCardPlayIcon from '../../../../assets/images/browse_icons/title_card_play_icon.svg'
 import { formatProgramLength } from "../../../util/ui/format_media_time";
-import PlusIcon from '../../../../assets/images/browse_icons/plus_icon.svg'
-import CheckmarkIcon from '../../../../assets/images/browse_icons/checkmark_icon.svg'
 import truncateByWords from "../../../util/ui/truncate_by_words";
 import WatchlistButton from "../../buttons/watchlist_button";
+import { usePlayProgram } from "../../../hooks/usePlayProgram";
 
 const SimilarCard = ( { program } ) => {
+    const { playProgram } = usePlayProgram()
+
     const MAX_WORDS_SYNOPSIS = 25
 
     const [isCardHovered, setIsCardHovered] = useState(false);
@@ -24,7 +25,11 @@ const SimilarCard = ( { program } ) => {
         >
             <div className="title-card-image-wrapper">
                 <img className="title-card-image" src={program.thumbnail} alt={program.title} />
-                <div className="title-card-play-icon" style={playIconStyle}>
+                <div 
+                    className="title-card-play-icon" 
+                    style={playIconStyle}
+                    onClick={(e) => playProgram(program.id, e)}
+                >
                     <img className="title-card-play-svg" src={TitleCardPlayIcon} alt="Play" />
                 </div>
                 <span className="title-card-duration">{formatProgramLength(program.runtime, program.program_type, program.seasons)}</span>
