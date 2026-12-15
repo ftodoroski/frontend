@@ -1,0 +1,37 @@
+html.watch-transition-active {
+    overflow-x: clip;
+    background-color: #000;
+
+    body {
+        overflow-y: hidden !important;
+        background-color: #000;
+    }
+}
+
+#root.watch-transition-stage {
+    background-color: #000;
+    overflow: visible !important;
+}
+
+// .app-layout-group.watch-transition-zoom,
+// .media-overlay-container.watch-transition-zoom {
+//     will-change: transform, opacity;
+//     transition-property: transform, opacity;
+//     transition-duration: 750ms;
+//     transition-timing-function: ease-in;
+//     transform: scale(1.04);
+//     opacity: 0;
+// }
+
+.app-layout-group.watch-transition-zoom,
+.media-overlay-container.watch-transition-zoom {
+    width: 100%;
+    min-height: 100%;
+    will-change: scale, opacity;
+    transition-property: scale, opacity;
+    transition-duration: 750ms;
+    transition-timing-function: ease-in;
+    scale: 1.04;
+    opacity: 0;
+}
+

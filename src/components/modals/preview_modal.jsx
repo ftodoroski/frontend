@@ -52,7 +52,11 @@ const PreviewModal = () => {
         overflow: 'hidden',
     }
     
-    const handleMouseLeave = () => {        
+    const handleMouseLeave = () => { 
+        if (document.documentElement.classList.contains('watch-transition-active')) {
+            return;
+        }
+        
         setIsClosing(true)
         setShowState(false)
     }
