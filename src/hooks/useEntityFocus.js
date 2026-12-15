@@ -56,35 +56,38 @@ export function useEntityFocus() {
     }
 
     const loadDetailsOnPageMount = (programId, scrollY) => {
-        const targetProgram = findProgram(Number(programId), programs)
-        const suggestedPrograms = generateSuggestedPrograms(targetProgram, programs)
+        const targetProgram = findProgram(Number(programId), programs);
+        const suggestedPrograms = generateSuggestedPrograms(targetProgram, programs);
 
-        // Yield the thread for one micro-tick to reduce lag
-        setTimeout(() => {
-            // Fallback for older browsers
-            if (!document.startViewTransition) {
-                lockScreenView(scrollY)
-                triggerDetailsDirectly({ targetProgram, suggestedPrograms })
-                return 
-            }
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                if (!document.startViewTransition) {
+                    lockScreenView(scrollY);
+                    triggerDetailsDirectly({ targetProgram, suggestedPrograms });
+                    dispatch(detailsTransitionCompleted());
+                    return;
+                }
 
-            const transition = document.startViewTransition(() => {
-                flushSync(() => {
-                    lockScreenView(scrollY)
-                    triggerDetailsDirectly({ targetProgram, suggestedPrograms })
+                const transition = document.startViewTransition(() => {
+                    flushSync(() => {
+                        lockScreenView(scrollY);
+                        triggerDetailsDirectly({ targetProgram, suggestedPrograms });
+                    });
+                });
+
+                transition.finished.finally(() => {
+                    dispatch(detailsTransitionCompleted());
                 });
             });
-
-            transition.finished.then(() => {
-                dispatch(detailsTransitionCompleted());
-            }).catch((err) => {
-                console.log("Transition was skipped or interrupted", err);
-                dispatch(detailsTransitionCompleted()); // Defensive backup
-            });
-        }, 0);        
-    }
+        });
+    };
     
+    const isTransitioningRef = React.useRef(false);
+
     const closeDetailsView = ({ targetPath = '/browse', scrollY = 0, isDeepLink = false } = {}) => {
+        if (isTransitioningRef.current) return;
+        isTransitioningRef.current = true;
+
         const finalScrollY = isDeepLink ? 0 : scrollY;
 
         const performClose = () => {
@@ -95,19 +98,19 @@ export function useEntityFocus() {
                 !new URLSearchParams(window.location.search).has('jbv');
 
             if (!isAlreadyAtTarget) {
-                navigate(targetPath);
+                navigate(targetPath, { replace: true });
             }
 
             unlockScreenView(finalScrollY);
             dispatch(scrollReset());
-        }
+        };
 
-        // Fallback for older browsers
         if (!document.startViewTransition) {
-            performClose()
+            performClose();
+            isTransitioningRef.current = false;
             return;
         }
-    
+
         const transition = document.startViewTransition(() => {
             if (cardTargetElement) {
                 cardTargetElement.classList.add('view-transition-exit-target');
@@ -115,16 +118,16 @@ export function useEntityFocus() {
 
             flushSync(() => {
                 performClose();
-            })
+            });
         });
 
-        transition.finished.then(() => {
+        transition.finished.finally(() => {
             if (cardTargetElement) {
                 cardTargetElement.classList.remove('view-transition-exit-target');
             }
+            isTransitioningRef.current = false;
         });
-    }
-
+    };
 
     return {
         transitionPreviewToDetails, 

@@ -54,16 +54,19 @@ const Browse = () => {
         }
 
         if (isBrowseRoute) {
-            hasInitializedRef.current = false
+            if (!location.search.includes('jbv')) {
+                hasInitializedRef.current = false
 
-            if (!location.search.includes('jbv') && isDetailsOpen) {
-                closeDetailsView({ scrollY })
+                if (isDetailsOpen) {
+                    closeDetailsView({ scrollY })
+                }
                 return
             }
 
-            if (location.search.includes('jbv') && !anchorCard) {
-                const currentScrollY = window.scrollY                    
+            if (location.search.includes('jbv') && !anchorCard && !isDetailsOpen && !hasInitializedRef.current) {
+                const currentScrollY = window.scrollY
 
+                hasInitializedRef.current = true
                 dispatch(scrollUpdated({ x: 0, y: currentScrollY }));
                 loadDetailsOnPageMount(jbvId, currentScrollY)
             }
@@ -71,8 +74,8 @@ const Browse = () => {
     }, [
         location.pathname,
         location.search,
-        programs, 
-        routeTitleId, 
+        programs,
+        routeTitleId,
     ])
 
     const browseRenderer = () => {

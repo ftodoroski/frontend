@@ -5,11 +5,19 @@ import AppDataOrchestrator from "../browse/components/app_data_orchestrator";
 import { useNavigate, useParams } from "react-router-dom";
 import findProgram from "../../util/search/find_program";
 import AnimeflixPreroll from "../../../assets/animations/AnimeflixPreroll";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { selectAllPrograms } from "../../features/entities/programs_slice";
+import { selectIsMediaOverlayOpen } from "../../features/ui/media_overlay_slice";
+import { useMediaOverlay } from "../../features/ui/useMediaOverlay";
+import { unlockScreenView } from "../../util/dom/screen_lock";
+import { scrollReset } from "../../features/ui/scroll_slice";
 
 
 const WatchPage = () => {
+    const isMediaOverlayOpen = useSelector(selectIsMediaOverlayOpen)
+    const { closeOverlay } = useMediaOverlay()
+    const dispatch = useDispatch()    
+
     const { programId } = useParams();
     const navigate = useNavigate();
     const programs = useSelector(selectAllPrograms);
@@ -19,6 +27,14 @@ const WatchPage = () => {
     );
     const [isVideoReady, setIsVideoReady] = useState(false);
     const [showPreroll, setShowPreroll] = useState(true);
+
+    useEffect(() => {
+        if (isMediaOverlayOpen) {
+            closeOverlay()
+            unlockScreenView()
+            dispatch(scrollReset())
+        }
+    }, [])
 
     useLayoutEffect(() => {
         const prevHtmlOverflow = document.documentElement.style.overflow;
