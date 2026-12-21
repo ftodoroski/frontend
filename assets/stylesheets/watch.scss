@@ -955,3 +955,378 @@
         }
     }
 }
+
+// Post Play View
+.post-play-view {
+    transition: opacity .5s ease-in-out;
+    align-content: flex-end;
+    align-items: flex-end;
+    background-color: #000;
+    bottom: 0;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+
+    height: 100%;
+    width: 100%;
+
+    .back-to-browse-button {
+        background-color: transparent;
+        cursor: pointer;
+        font-weight: 400;
+        left: 27.5px;
+        opacity: 1;
+        position: absolute;
+        text-decoration: none;
+        text-shadow: 1px 1px 1px #000;
+        top: 27.5px;
+        transition: color .15s ease-in, opacity .4s ease-out;
+        user-select: none;
+        z-index: 2;
+        border: 0px;
+        padding: 0px;
+
+        img {
+            transition: fill .15s ease-in;
+            fill: #dadada;
+            height: 67.5px;
+            padding: 7.5px;
+            width: 67.5px;
+            border: 1px solid transparent;
+            margin: 0 -1px;
+            overflow: visible;
+            transform: scale(1);
+        }
+
+        > div {
+            align-content: center;
+            align-items: center;
+            background: none;
+            border: none;
+            border-radius: 5px;
+            box-shadow: none;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            font-size: 22px;
+            font-weight: 400;
+            justify-content: center;
+            left: 93.5px;
+            margin: 0;
+            opacity: .75;
+            padding: 0;
+            pointer-events: none;
+            position: absolute;
+            top: 28.5px;
+            transition: opacity .15s ease-in;
+            white-space: nowrap;
+            letter-spacing: .5px;
+        }
+    }
+
+    .background-video-container {
+        .background-video {
+            // Maybe needs to be inline
+            opacity: 1;
+
+            bottom: 0;
+            left: 0;
+            position: absolute;
+            right: 0;
+            top: 0;
+
+            .bv-layer-1 {
+                position: absolute;
+                width: 100%;
+                height: 100%;
+                overflow: hidden;
+
+                .bv-layer-2 {
+                    position: relative;
+                    width: 100%;
+                    height: 100%;
+                    overflow: hidden;
+
+                    video {
+                        position: absolute;
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
+                        object-position: center center;
+                        display: inline-block;
+                        vertical-align: baseline;
+                    }
+                }
+            }
+
+        }
+
+        .background-video-cover-image {
+            // Maybe needs to be inline
+            opacity: 1;
+
+            bottom: 0;
+            left: 0;
+            position: absolute;
+            right: 0;
+            top: 0;
+
+            background-position: 50% 0;
+            background-repeat: no-repeat;
+            background-size: cover;
+            transition: opacity .5s ease-in-out;
+        }
+    }
+
+    .post-play-background-gradient-left {
+        background-color: transparent;
+        background-image: radial-gradient(circle at top left, rgba(0, 0, 0, .7) 0, transparent 33%);
+        background-repeat: no-repeat;
+        bottom: 0;
+        left: 0;
+        position: absolute;
+        top: 0;
+        width: 100%;
+    }
+
+    .post-play-background-gradient-right {
+        background-color: transparent;
+        background-image: radial-gradient(circle at bottom right, rgba(0, 0, 0, .7) 0, transparent 100%);
+        background-repeat: no-repeat;
+        bottom: 0;
+        left: 0;
+        position: absolute;
+        top: 0;
+        transition: background-image .5s ease-in-out;
+        width: 100%;
+    }
+
+    .post-play-title-metadata {
+        margin: 0 40px 40px 0;
+        transition: width .75s ease-in-out .2s;
+        width: 45%;
+        z-index: 1;
+
+        .promoted-video-container {
+            max-width: 100%;
+            
+            align-content: flex-end;
+            align-items: flex-start;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+
+            .promoted-video-logo {
+                border: 0;
+                min-height: 0;
+                width: 100%; 
+
+                img {
+                    max-width: 100%;
+                    border: 0;
+                }
+            }
+
+            .promoted-video-synopsis {
+                // Maybe needs to be inline
+                opacity: 1;
+
+                font-size: 20px;
+                max-height: 72px;
+                overflow: hidden;
+                transition: opacity .2s ease-in-out, max-height .75s ease-in-out .2s, margin .75s ease-in-out .2s;
+                color: #fff;
+                font-weight: 400;
+                margin: 10px 0;
+                width: 100%;
+                letter-spacing: .5px;
+            }
+
+            .promoted-video-actions {
+                color: #ccc;
+                display: flex;
+                font-size: 24px;
+                margin: 12px 0;
+
+                button {
+                    margin-right: 10px;
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    background-image: none;
+                    font-size: 14.5px;
+                    font-weight: 500;
+                    line-height: 1;
+                    padding: 10px 33px;
+                    border-radius: 3px;
+                    box-shadow: none;
+                    position: relative;
+                    cursor: pointer;
+                    transition:
+                        font-size 0.75s ease-in-out 0.2s,
+                        padding 0.75s ease-in-out 0.2s,
+                        color 0.3s ease-in-out,
+                        background-color 0.3s ease-in-out;
+
+                    span {
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 8px;
+                        line-height: 1;
+
+                        &::before {
+                            content: "\25B6\FE0E";
+                            font-size: 20px;
+                            line-height: 1;
+                        }
+                    }
+                }
+
+                .pv-play-button {
+                    background-color: #e6e6e6;
+                    color: #000;
+                    border: 1px solid hsla(0deg, 0%, 100%, 0.4);
+
+                    &:hover {
+                        background-color: #fff;
+                    }
+                }
+
+                .pv-trailer-countdown-button {
+                    background-color: rgba(51, 51, 51, 0.6);
+                    color: #fff;
+                    border: none;
+                    font-variant-numeric: tabular-nums; // Prevents button width jitter as numbers count down
+
+                    &:hover {
+                        background-color: rgba(51, 51, 51, 0.85);
+                    }
+                }
+            }
+        }
+    }
+
+    .credits-pip-card {
+        align-items: center;
+        background-color: transparent;
+        box-sizing: border-box;
+        display: flex;
+        height: 256px;
+        left: 40px;
+        min-height: 160px;
+        position: absolute;
+        top: 140px;
+        opacity: 1;  
+        
+        .post-play-rating-wrapper {
+            height: 100%;
+            width: 405px;
+
+            .post-play-rating-container {
+                align-items: center;
+                background-color: rgb(0, 0, 0);
+                box-shadow: none;
+                cursor: default;
+                display: flex;
+                height: 100%;
+                position: relative;
+                width: 100%;
+                left: 0px !important;
+                top: 0px !important;
+
+                .post-play-rating {
+                    display: flex;
+                    place-content: center space-between;
+                    
+                    align-items: center;
+                    background: rgba(0, 0, 0, 0.4);
+                    border-radius: 0px 0px 4px 4px;
+                    border-bottom: 1px solid rgb(0, 0, 0);
+                    border-left: 1px solid rgb(0, 0, 0);
+                    border-right: 1px solid rgb(0, 0, 0);
+                    border-top: none;
+                    left: 0px;
+                    bottom: -90px;
+                    box-sizing: border-box;
+                    flex-direction: row;
+                    width: 100%;
+                    height: 88px;
+                    
+                    padding: 0px 10px;
+                    position: absolute;
+                    text-align: left;
+                    transition: bottom 400ms cubic-bezier(0.215, 0.61, 0.355, 1);
+                    z-index: 2;
+
+                    .post-play-title {
+                        font-size: 25px;
+                        font-weight: 500;
+                        text-shadow: rgb(0, 0, 0) 1px 1px;
+                        flex: initial;
+                        margin-right: 14px;
+                        text-overflow: ellipsis;
+                        white-space: nowrap;
+                        overflow: hidden;
+                    }
+
+                    .post-play-thumbs-wrapper {
+                        display: flex;
+                        justify-content: flex-end;
+
+                        .post-play-thumbs-container {
+                            position: relative;
+                            z-index: 1;
+
+                            .post-play-thumbs-button {
+                                background-color: transparent;
+                                border: 1px solid rgba(255, 255, 255, 0.7);
+                                color: white;
+
+                                padding-left: 8px;
+                                padding-right: 8px;
+
+                                align-items: center;
+                                appearance: none;
+                                cursor: pointer;
+                                display: flex;
+                                
+                                justify-content: center;
+                                opacity: 1;
+                                padding: 8px;
+                                position: relative;
+                                user-select: none;
+                                will-change: background-color, color;
+                                word-break: break-word;
+                                white-space: nowrap;
+                                border-radius: 50%;
+
+                                img {
+                                    height: 24px;
+                                    width: 24px;
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+// video-player-view for when the movie is finished or near the end
+    // border: 3px solid transparent;
+    // cursor: default;
+    // height: 250px;
+    // left: 40px;
+    // min-height: 160px;
+    // top: 140px;
+    // width: 400px;
+    // z-index: 2;

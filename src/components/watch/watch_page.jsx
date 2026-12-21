@@ -11,6 +11,7 @@ import { selectIsMediaOverlayOpen } from "../../features/ui/media_overlay_slice"
 import { useMediaOverlay } from "../../features/ui/useMediaOverlay";
 import { unlockScreenView } from "../../util/dom/screen_lock";
 import { scrollReset } from "../../features/ui/scroll_slice";
+import PostPlayView from "./PostPlayView";
 
 
 const WatchPage = () => {
@@ -70,18 +71,28 @@ const WatchPage = () => {
         <>
             <AppDataOrchestrator onProgramsLoaded={() => setHasFinishedFetch(true)}/>
 
-            {showPreroll && (
+            {/* {showPreroll && (
                 <AnimeflixPreroll
                     isReady={Boolean(program) && isVideoReady}
                     onComplete={() => setShowPreroll(false)}
                 />
-            )}
+            )} */}
 
             <div className="watch-page">
+                {/* Post Play View */}
+                <PostPlayView programId={programId} programs={programs}/>
+
+                {/* testing */}
                 <VideoPlayer
-                    canPlay={!showPreroll}
+                    canPlay={true}
                     onVideoReady={() => setIsVideoReady(true)}
                 />
+
+                {/* original working */}
+                {/* <VideoPlayer
+                    canPlay={!showPreroll}
+                    onVideoReady={() => setIsVideoReady(true)}
+                /> */}
             </div>
         </>
     );
