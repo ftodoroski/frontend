@@ -5,7 +5,7 @@ import { useBezel } from './useBezel';
 import { useTimeline } from './useTimeline';
 import { useVolume } from './useVolume';
 
-export function useVideoPlayer({ canPlay = true } = {}) {
+export function useVideoPlayer({ canPlay = true, isPostPlayActive = false } = {}) {
     const navigate = useNavigate();
     const videoRef = useRef(null);
     const playerViewRef = useRef(null);
@@ -21,7 +21,8 @@ export function useVideoPlayer({ canPlay = true } = {}) {
 
     const { isCursorIdle, isPausedIdle, handleStageClick } = useVideoPlayerIdle({
         isPlaying,
-        isScrubbing: timeline.isScrubbing || volume.isPopoverOpen || !canPlay,
+        isScrubbing: timeline.isScrubbing || volume.isPopoverOpen,
+        isDisabled: !canPlay || isPostPlayActive,
     });
 
     const canPlayRef = useRef(canPlay);
@@ -101,6 +102,7 @@ export function useVideoPlayer({ canPlay = true } = {}) {
     const keyHandlersRef = useRef({});
     keyHandlersRef.current = {
         canPlay,
+        isPostPlayActive,
         togglePlay,
         skipBy: timeline.skipBy,
         toggleFullscreen,
@@ -111,7 +113,7 @@ export function useVideoPlayer({ canPlay = true } = {}) {
     useEffect(() => {
         const handleKeyDown = (e) => {
             const handlers = keyHandlersRef.current;
-            if (!handlers.canPlay) return;
+            if (!handlers.canPlay || handlers.isPostPlayActive) return;
 
             const tag = e.target?.tagName;
             if (
@@ -166,7 +168,7 @@ export function useVideoPlayer({ canPlay = true } = {}) {
         window.addEventListener('keydown', handleKeyDown);
         return () => window.removeEventListener('keydown', handleKeyDown);
     }, []);
-    
+
     return {
         refs: { videoRef, playerViewRef },
         videoEvents: timeline.videoEvents,
@@ -177,7 +179,10 @@ export function useVideoPlayer({ canPlay = true } = {}) {
             startPlayback,
         },
         timeline: timeline.props,
-        audio: volume.props,
+        audio: {
+            ...volume.props,
+            muteVideo: volume.muteVideo,
+        },
         stage: {
             isFullscreen,
             toggleFullscreen,
@@ -190,7 +195,7 @@ export function useVideoPlayer({ canPlay = true } = {}) {
             isPausedIdle,
             bezelData,
             isVolumePopoverOpen: volume.isPopoverOpen,
-            onStageClick: () => handleStageClick(togglePlay),
+            onStageClick: isPostPlayActive ? undefined : () => handleStageClick(togglePlay),
         },
     };
 }

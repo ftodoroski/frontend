@@ -54,6 +54,17 @@ export function useVolume({ videoRef, playerViewRef, isFullscreen, triggerBezel 
         }
     }, [videoRef, triggerBezel]);
 
+    const muteVideo = useCallback(() => {
+        const video = videoRef.current;
+        if (!video) return;
+
+        if (!video.muted && video.volume > 0) {
+            lastVolumeRef.current = video.volume;
+        }
+        video.muted = true;
+        setIsMuted(true);
+    }, [videoRef]);
+
     const scrubToClientY = useCallback((clientY) => {
         const slider = sliderRef.current;
         if (!slider) return;
@@ -126,6 +137,7 @@ export function useVolume({ videoRef, playerViewRef, isFullscreen, triggerBezel 
         isPopoverOpen,
         updateVolume,
         toggleMute,
+        muteVideo,
         props: {
             sliderRef,
             buttonRef,
