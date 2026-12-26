@@ -1,7 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit'
 import { fetchSearchedPrograms } from '../../util/programs_api_util'
 
-
 const initialState = []
 
 const searchSlice = createSlice({
@@ -10,8 +9,10 @@ const searchSlice = createSlice({
     reducers: {},
     extraReducers: (builder) => {
         builder.addCase(fetchSearchedPrograms.fulfilled, (_, action) => {
-                return action.payload.searchlist
-            })
+            const payload = action.payload;
+            if (Array.isArray(payload)) return payload;
+            return payload?.searchlist || payload?.programs || [];
+        })
     }
 })
 

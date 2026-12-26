@@ -1,7 +1,20 @@
 import React, { useState } from "react";
 import '../../../../assets/stylesheets/overlays.scss'
 import { useSelector } from "react-redux";
-import { selectSuggestedPrograms, selectTargetProgramDescription, selectTargetProgramDirector, selectTargetProgramGenreIds, selectTargetProgramProductionCompany, selectTargetProgramRating, selectTargetProgramReleaseYear, selectTargetProgramRuntime, selectTargetProgramScore, selectTargetProgramSeasons, selectTargetProgramTitle, selectTargetProgramType } from "../../../features/ui/media_overlay_slice";
+import { 
+    selectSuggestedPrograms, 
+    selectTargetProgramDescription, 
+    selectTargetProgramDirector, 
+    selectTargetProgramGenreIds, 
+    selectTargetProgramProductionCompany, 
+    selectTargetProgramRating, 
+    selectTargetProgramReleaseYear, 
+    selectTargetProgramRuntime, 
+    selectTargetProgramScore, 
+    selectTargetProgramSeasons, 
+    selectTargetProgramTitle, 
+    selectTargetProgramType 
+} from "../../../features/ui/media_overlay_slice";
 import { formatProgramLength } from '../../../util/ui/format_media_time'
 import ClosedCaptionsIcon from '../../../../assets/images/browse_icons/closed_captions_icon.svg'
 import SimilarCard from "./similar_card";

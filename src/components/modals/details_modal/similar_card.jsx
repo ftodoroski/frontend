@@ -5,28 +5,27 @@ import truncateByWords from "../../../util/ui/truncate_by_words";
 import WatchlistButton from "../../buttons/watchlist_button";
 import { usePlayProgram } from "../../../hooks/usePlayProgram";
 
-const SimilarCard = ( { program } ) => {
+const MAX_WORDS_SYNOPSIS = 25;
+
+const SimilarCard = ({ program }) => {
     const { playProgram } = usePlayProgram()
 
-    const MAX_WORDS_SYNOPSIS = 25
-
     const [isCardHovered, setIsCardHovered] = useState(false);
-    const [isAddedToMyList, setIsAddedToMyList] = useState(false)
 
     const playIconStyle = {
         opacity: !isCardHovered ? 0 : 1,
     }
 
     return (
-        <div 
+        <div
             className="title-card-container"
             onMouseEnter={() => setIsCardHovered(true)}
             onMouseLeave={() => setIsCardHovered(false)}
         >
             <div className="title-card-image-wrapper">
                 <img className="title-card-image" src={program.thumbnail} alt={program.title} />
-                <div 
-                    className="title-card-play-icon" 
+                <div
+                    className="title-card-play-icon"
                     style={playIconStyle}
                     onClick={(e) => playProgram(program.id, e)}
                 >
@@ -48,7 +47,7 @@ const SimilarCard = ( { program } ) => {
                         </div>
                     </div>
 
-                    {<WatchlistButton />}
+                    <WatchlistButton programId={program.id} />
                 </div>
                 <p className="title-card-synopsis">{truncateByWords(program.description, MAX_WORDS_SYNOPSIS)}</p>
             </div>

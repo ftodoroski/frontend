@@ -1,47 +1,54 @@
-import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
+import React, { useEffect, useLayoutEffect, useState } from 'react';
+import { Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import WatchPage from './watch/watch_page';
-import NavBar from './navbar/navbar'
-import Footer from './footer'
-import HomePage from './homepage/homepage'
-import HomePageHeader from "./homepage/homepage_header"
+import NavBar from './navbar/navbar';
+import Footer from './footer';
+import HomePage from './homepage/homepage';
+import HomePageHeader from "./homepage/homepage_header";
 import { useDispatch, useSelector } from 'react-redux';
 import PrivateRoutes from '../util/private_routes';
-import Browse from './browse/browse'
+import Browse from './browse/browse';
+import CatalogPage from './catalog/catalog_page';
+import AppDataOrchestrator from './browse/components/app_data_orchestrator';
 import SessionForm from './session_form/session_form';
-import '../../assets/stylesheets/main.scss'
+import '../../assets/stylesheets/main.scss';
 import ProfilePage from './profile/profile_page';
 import { selectDetailsModalStatus, selectIsMediaOverlayOpen, selectModalType } from '../features/ui/media_overlay_slice';
 import MediaOverlay from './modals/media_overlay';
 import { selectIsTooltipOverlayOpen } from '../features/ui/tooltip_overlay_slice';
 import TooltipOverlay from './modals/tooltip_modal';
+import WatchlistLimitNotice from './modals/alerts/watchlist_limit_notice';
 import { checkAuthStatus } from '../util/auth_api_util';
-import { selectIsAuthenticated, selectIsLoading } from '../features/auth/auth_slice';
 import BackdropBackground from './modals/details_modal/backdrop_background';
-import { selectScrollY } from '../features/ui/scroll_slice';
 import { useMediaOverlay } from '../features/ui/useMediaOverlay';
 
+const AUTHED_NAV_FOOTER_PATHS = [
+    'browse',
+    'tv-shows',
+    'movies',
+    'latest',
+    'watchlist',
+    'search',
+    'genre/:genreId',
+    'title/:id',
+];
 
-const App = (props) => {
-    const store = useSelector(state => state)
-    const dispatch = useDispatch()
-    const location = useLocation()
-    const navigate = useNavigate()
+const App = () => {
+    const dispatch = useDispatch();
+    const location = useLocation();
+    const navigate = useNavigate();
 
-    const { completeDetailsOpen } = useMediaOverlay()
+    const { completeDetailsOpen } = useMediaOverlay();
 
-    const isAuthenticated = useSelector(selectIsAuthenticated)
-    const isLoading = useSelector(selectIsLoading)
-    const modalType = useSelector(selectModalType)
-    const detailsModalStatus = useSelector(selectDetailsModalStatus)
-    const scrollY = useSelector(selectScrollY)
-    const isMediaOverlayOpen = useSelector(selectIsMediaOverlayOpen)
-    const isTooltipOverlayOpen = useSelector(selectIsTooltipOverlayOpen)
+    const modalType = useSelector(selectModalType);
+    const detailsModalStatus = useSelector(selectDetailsModalStatus);
+    const isMediaOverlayOpen = useSelector(selectIsMediaOverlayOpen);
+    const isTooltipOverlayOpen = useSelector(selectIsTooltipOverlayOpen);
 
-    const [isDetailsOpen, setIsDetailsOpen] = useState(false)
+    const [isDetailsOpen, setIsDetailsOpen] = useState(false);
 
-    const renderMultiRoutes = ({ element: Element, paths, ...rest }) => 
-        paths.map((path) => <Route path={path} {...rest} element={Element} />);
+    const renderMultiRoutes = ({ element: Element, paths, ...rest }) =>
+        paths.map((path) => <Route key={path} path={path} {...rest} element={Element} />);
 
     useEffect(() => {
         dispatch(checkAuthStatus());
@@ -51,15 +58,12 @@ const App = (props) => {
         if (detailsModalStatus !== 'preparing') return;
 
         window.scrollTo(0, 0);
-
         completeDetailsOpen();
+    }, [detailsModalStatus]);
 
-    }, [detailsModalStatus])
-
-    useEffect(() => {        
-        modalType === 'details' ? setIsDetailsOpen(true) : setIsDetailsOpen(false)
-
-    }, modalType)
+    useEffect(() => {
+        setIsDetailsOpen(modalType === 'details');
+    }, [modalType]);
 
     useEffect(() => {
         if ('scrollRestoration' in window.history) {
@@ -87,65 +91,65 @@ const App = (props) => {
     useLayoutEffect(() => {
         window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     }, [location.pathname]);
-    
+
     return (
         <>
             {isTooltipOverlayOpen && <TooltipOverlay />}
+            <WatchlistLimitNotice />
 
-            {/* Watch page for a single vid */} {/* Needs to be protected / Not Implemented */}
-            {console.log(store)}
-            <div className='app-layout-group' >
+            <div className='app-layout-group'>
                 <Routes>
                     <Route element={<PrivateRoutes />}>
                         <Route path='/watch/:programId' element={<WatchPage />} />
-                    </Route> 
+                    </Route>
                 </Routes>
 
-                {/* Navbar */}
-                <Routes> 
-                    {renderMultiRoutes({ paths: ['/', '/login', '/signup'], element: <HomePageHeader />, })}
+                {/* Navbar & Data Hydration */}
+                <Routes>
+                    {renderMultiRoutes({ paths: ['/', '/login', '/signup'], element: <HomePageHeader /> })}
                     <Route element={<PrivateRoutes />}>
-                        {renderMultiRoutes({ paths: ['browse', 'tv-shows', 'movies', 'latest', 'watchlist', 'search/:searchQuery', 'title/:id'], element: <NavBar />, })}
-                    </Route>    
+                        {renderMultiRoutes({
+                            paths: AUTHED_NAV_FOOTER_PATHS,
+                            element: (
+                                <>
+                                    <AppDataOrchestrator />
+                                    <NavBar />
+                                </>
+                            ),
+                        })}
+                    </Route>
                 </Routes>
 
                 {/* Content Area */}
                 <Routes>
-                    <Route path='/' element={<HomePage />} exact/>
-                    <Route path='login' element={<SessionForm />} exact/>
+                    <Route path='/' element={<HomePage />} exact />
+                    <Route path='login' element={<SessionForm />} exact />
                     <Route path='signup' element={<SessionForm />} exact />
 
-                    {/* Testing the browse Component */}
                     <Route element={<PrivateRoutes />}>
-                        <Route path='profiles' element={<ProfilePage />} exact />
-                        <Route path='manage-profiles' element={<ProfilePage />} exact />
-                        <Route path='browse' element={<Browse />} exact />
-                        {/* {renderMultiRoutes({ paths: ['browse', 'tv-shows', 'movies', 'latest', 'watchlist'], element: <Component />})} */}
-                        <Route path='search/:searchQuery' exact />
+                        <Route path='profiles' element={<ProfilePage />} />
+                        <Route path='manage-profiles' element={<ProfilePage />} />
+                        <Route path='browse' element={<Browse />} />
+                        <Route path='tv-shows' element={<CatalogPage key='tv-shows' pageType='tv-shows' />} />
+                        <Route path='movies' element={<CatalogPage key='movies' pageType='movies' />} />
+                        <Route path='latest' element={<CatalogPage key='latest' pageType='latest' />} />
+                        <Route path='watchlist' element={<CatalogPage key='watchlist' pageType='watchlist' />} />
+                        <Route path='search' element={<CatalogPage key='search' pageType='search' />} />
+                        <Route path='genre/:genreId' element={<CatalogPage key='genre' pageType='genre' />} />
                         <Route path='title/:id' element={<Browse />} />
                     </Route>
-                    {/* Add the proper component for this route */}
                 </Routes>
 
                 {/* Footer */}
-                <Routes> 
-                    {renderMultiRoutes({ paths: ['browse', 'search/:searchQuery', 'watchlist', 'tv', 'movie', 'title/:id'], element: <Footer />, })}
+                <Routes>
+                    {renderMultiRoutes({ paths: AUTHED_NAV_FOOTER_PATHS, element: <Footer /> })}
                 </Routes>
             </div>
 
-            {isMediaOverlayOpen && <MediaOverlay />}    
+            {isMediaOverlayOpen && <MediaOverlay />}
             {modalType === 'details' ? <BackdropBackground /> : ''}
-
-
-            {/* 
-
-                Need to make a routes for all other urls routes like a 404 section
-            
-            */}
         </>
-    )
-}
+    );
+};
 
 export default App;
-
-

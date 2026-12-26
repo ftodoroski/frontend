@@ -36,6 +36,16 @@
     list-style-type: none;
     display: flex;
     align-items: center;
+
+    .current {
+            cursor: default;
+            user-select: none;
+    }
+    
+    .nav-tab {
+        cursor: pointer;
+        user-select: none;
+    }
 }
 
 .nav-tab {
@@ -304,15 +314,3 @@
 
 
 
-
-
-
-
-
-
-// ** adding the transition to the profile modal and profile for the header also add the media screen for the profile header
-// https: //www.w3schools.com/css/css3_transitions.asp
-// 
-// 
-// 
-// 

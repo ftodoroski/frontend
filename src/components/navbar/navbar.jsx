@@ -1,8 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react'
 import { useDispatch, useSelector } from 'react-redux';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { logoutProfile, selectCurrentProfile, selectUser } from '../../features/auth/auth_slice';
-import onChangeHandlerInput from '../../util/on_change_handler_input_util'
 import '../../../assets/stylesheets/navbar.scss'
 import logo from '../../../assets/images/animeflix-logo.svg'
 import searchIcon from '../../../assets/images/search-icon.svg'
@@ -19,17 +18,20 @@ import { selectModalType } from '../../features/ui/media_overlay_slice';
 import { selectScrollY } from '../../features/ui/scroll_slice';
 
 
+const MAX_SEARCH_LENGTH = 80;
+
 const NavBar = () => {
     const dispatch = useDispatch()
     const location = useLocation()
     const navigate = useNavigate()
-
+    const [searchParams] = useSearchParams();
+    
     const profiles = useSelector(selectAllProfiles) 
     const currentProfile = useSelector(selectCurrentProfile)  
     const currentUser = useSelector(selectUser)
     const modalType = useSelector(selectModalType)
     const scrollY = useSelector(selectScrollY)
-
+    
     const placeholder = 'Titles, people, genres'
     const [searchQuery, setSearchQuery] = useState('')
     const [searchBar, setSearchBar] = useState('')
@@ -37,8 +39,24 @@ const NavBar = () => {
     const [isHovering, setIsHovering] = useState(false)
     const [scrollPosition, setScrollPosition] = useState([0, 0])
     const [isDetailsOpen, setIsDetailsOpen] = useState(false)
-
+    
     const dropdownTimerId = useRef(null)
+
+    const previousRouteRef = useRef('/browse');
+
+    useEffect(() => {
+        if (!location.pathname.startsWith('/search')) {
+            previousRouteRef.current = location.pathname;
+        }
+    }, [location.pathname]);
+
+    useEffect(() => {
+        if (location.pathname === '/search') {
+            const q = searchParams.get('q') || '';
+            setSearchQuery(q);
+            if (q) setSearchBar('searchbar-active');
+        }
+    }, [location.pathname, searchParams]);
 
     useEffect(() => {        
         modalType === 'details' ? setIsDetailsOpen(true) : setIsDetailsOpen(false)
@@ -69,11 +87,19 @@ const NavBar = () => {
         !searchBar ? setSearchBar('searchbar-active') : setSearchBar('')
     }
     
-    // onChange for the input you need to save to redux and push client to /search/:searchQuery
-    // function here
-    const handleSearch = () => {
-        // maybe func name will change, just defining it
-    }
+    const handleSearchChange = (e) => {
+        const value = e.target.value.slice(0, MAX_SEARCH_LENGTH);
+        setSearchQuery(value);
+
+        if (value.trim()) {
+            navigate(`/search?q=${encodeURIComponent(value)}`, {
+                replace: location.pathname === '/search',
+            });
+        } else {
+            navigate(previousRouteRef.current || '/browse', { replace: true });
+        }
+    };
+
 
     const handleManageProfileNav = () => {
         dispatch(logoutProfile())
@@ -103,9 +129,12 @@ const NavBar = () => {
     }
 
     const handleCloseSearchBar = () => {
-        setSearchQuery('')
-        toggleSearchBar()
-    }
+        setSearchQuery('');
+        setSearchBar('');
+        if (location.pathname === '/search') {
+            navigate(previousRouteRef.current || '/browse');
+        }
+    };
 
     const handleLogout = () => {
         dispatch({ type: 'SIGN_OUT'})
@@ -117,14 +146,14 @@ const NavBar = () => {
             <div className='searchbox secondary-nav-element'>
                     <img src={searchIcon} alt="search-icon" className='search-icon'/>
                     <input 
-                        type="text" 
+                        type="text"
                         className='search-input'
                         value={searchQuery}
                         placeholder={placeholder}
-                        onChange={onChangeHandlerInput(setSearchQuery)}
+                        maxLength={MAX_SEARCH_LENGTH}
+                        onChange={handleSearchChange}
                         onBlur={handleBlur}
                         autoFocus 
-
                     />
                     <IoCloseSharp 
                         className='close' 
@@ -292,18 +321,3 @@ const NavBar = () => {
 
 
 export default NavBar
-
-// empty strings are falsy
-// have to change the tv endpoint to tv-shows
-// have to change movie endpoint to movies
-
-// ?
-    // A check needs to be made when handleManageProfileNav
-    // if the user goes back they are going to be directed 
-    // to choose a profile
-
-// ?
-    // DRY way of handling making the state empty
-
-// ?
-    // top level way of resetting the redux store

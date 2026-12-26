@@ -1,0 +1,162 @@
+.catalog-page {
+    min-height: 100vh;
+    padding: 5.5vw 4% 4vw;
+    box-sizing: border-box;
+    color: #fff;
+}
+
+.catalog-header {
+    margin: 2vw 0;
+
+    &__bar {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+    }
+
+    &__title {
+        font-size: 2rem;
+        font-weight: 700;
+        margin: 0;
+    }
+}
+
+/* Genres dropdown */
+.catalog-genre-dropdown {
+    position: relative;
+
+    &__trigger {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        background-color: #000;
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.85);
+        padding: 0.4rem 0.9rem;
+        font-size: 0.95rem;
+        font-weight: 600;
+        cursor: pointer;
+
+        &:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+    }
+
+    &__caret {
+        border-left: 5px solid transparent;
+        border-right: 5px solid transparent;
+        border-top: 5px solid #fff;
+    }
+
+    &__menu {
+        position: absolute;
+        top: calc(100% + 4px);
+        left: 0;
+        z-index: 20;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(130px, 1fr));
+        gap: 0.35rem 1rem;
+        background-color: rgba(0, 0, 0, 0.92);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        padding: 0.75rem 1rem;
+        margin: 0;
+        list-style: none;
+    }
+
+    &__item {
+        font-size: 0.9rem;
+        color: #fff;
+        cursor: pointer;
+        white-space: nowrap;
+
+        &:hover,
+        &.is-active {
+            text-decoration: underline;
+        }
+    }
+}
+
+/* 6-column Browse-by-Languages style grid */
+.catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 3.2vw 0.4vw;
+}
+
+.catalog-grid-item {
+    position: relative;
+    width: 100%;
+    z-index: 1;
+}
+
+/* Bare-bones skeleton card placeholder */
+.catalog-skeleton-card .boxart-container {
+    background-color: #222;
+}
+
+/* Search zero-results state */
+.catalog-empty-state-container {
+    text-align: center;
+    margin-top: 5vw;
+
+    .catalog-empty-state {
+
+        p {
+            margin: 16px 0;
+        }
+
+        display: inline-block;
+        text-align: left;
+        color: #fff;
+        font-size: 1rem;
+        line-height: 1.5;
+
+        ul {
+            padding-left: 40px;
+        }
+    }
+}
+
+/* Random sequential staggered load (/latest) */
+@keyframes catalog-card-fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.catalog-stagger-card {
+    opacity: 0;
+    animation: catalog-card-fade-in 320ms ease-out forwards;
+}
+
+/* Single-row Netflix like pulsate loader while thumbnails finish loading */
+@keyframes pulsateAnimation {
+    0% {
+        background-color: #1a1a1a;
+    }
+
+    25% {
+        background-color: #333;
+    }
+
+    50% {
+        background-color: #1a1a1a;
+    }
+
+    100% {
+        background-color: #1a1a1a;
+    }
+}
+
+.catalog-placeholder-tile .boxart-container {
+    background-color: #1a1a1a;
+    animation-duration: 3.6s;
+    animation-iteration-count: infinite;
+    animation-name: pulsateAnimation;
+    animation-timing-function: ease-in-out;
+    animation-fill-mode: both;
+}

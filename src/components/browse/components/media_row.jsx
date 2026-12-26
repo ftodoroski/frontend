@@ -19,6 +19,8 @@ import {
 import { useHoverIntent } from '../../../hooks/useHoverIntent';
 
 const MediaRow = ({ genre }) => {
+    const navigate = useNavigate();
+
     const programs = useSelector(selectAllPrograms)
     const genres = useSelector(selectAllGenres)
     const watchlist = useSelector(selectWatchlist)
@@ -76,17 +78,41 @@ const MediaRow = ({ genre }) => {
         }
     })
 
-    // When i implement adding and removing items to watchlist, i may need to modify this 
+    // Initial build for all genre rows (runs once)
     useEffect(() => {
-        if (programs.length > 0 && genre.length > 0 && Object.keys(programsByGenre).length === 0) {
-            let programsByGenre = groupProgramsByGenre(genres, programs)
-            programsByGenre['Watchlist'] = matchProgramsToWatchlist(watchlist, programs)
-            programsByGenre = truncateProgramsByGenre(programsByGenre)
-            shuffleProgramsByGenre(programsByGenre)
+        if (programs.length > 0 && genres.length > 0 && Object.keys(programsByGenre).length === 0) {
+            let grouped = groupProgramsByGenre(genres, programs);
+            grouped['Watchlist'] = matchProgramsToWatchlist(watchlist, programs);
+            grouped = truncateProgramsByGenre(grouped);
+            shuffleProgramsByGenre(grouped);
 
-            setProgramsByGenre(programsByGenre)
+            setProgramsByGenre(grouped);
         }
-    }, [programs, genre, watchlist]);
+    }, [programs, genres]);
+
+    // Keep 'Watchlist' row synced immediately whenever Redux watchlist changes
+    useEffect(() => {
+        if (programs.length === 0 || Object.keys(programsByGenre).length === 0) return;
+
+        const updatedWatchlistPrograms = matchProgramsToWatchlist(watchlist, programs);
+        const updatedProgramsByGenre = {
+            ...programsByGenre,
+            Watchlist: updatedWatchlistPrograms,
+        };
+
+        setProgramsByGenre(updatedProgramsByGenre);
+
+        if (genre === 'Watchlist' && itemsInRow) {
+            dispatchGenreSlidersDetail({
+                type: 'initial_reducer_set_up',
+                payload: {
+                    itemsInRow,
+                    programsByGenre: updatedProgramsByGenre,
+                    selectInitialProgramsWindow,
+                },
+            });
+        }
+    }, [watchlist, programs, genre, itemsInRow]);
 
     const sliderItem = (program, idx) => {
         return (
@@ -1013,6 +1039,24 @@ const MediaRow = ({ genre }) => {
         return pagination
     }
 
+    const handleExploreRow = () => {
+        if (genre === 'Watchlist') {
+            window.scrollTo(0, 0);
+            navigate('/watchlist');
+            return;
+        }
+
+        const genresList = Array.isArray(genres) ? genres : Object.values(genres || {});
+        const matchedGenre = genresList.find(
+            (g) => g.name?.toLowerCase() === genre.toLowerCase()
+        );
+
+        if (matchedGenre) {
+            window.scrollTo(0, 0);
+            navigate(`/genre/${matchedGenre.id}`);
+        }
+    };
+
     return (
         <div className="slider-container">
             <h2
@@ -1022,6 +1066,7 @@ const MediaRow = ({ genre }) => {
             >
                 <div
                     className="row-content"
+                    onClick={handleExploreRow}
                     onMouseEnter={handleTitleExploreAllHoverEnter}
                     onMouseLeave={handleTitleExploreAllHoverLeave}
                 >

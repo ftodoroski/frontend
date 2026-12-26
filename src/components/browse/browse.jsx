@@ -6,7 +6,6 @@ import { selectWatchlist } from '../../features/entities/watchlist_slice';
 import { selectAreProgramsLoading } from '../../features/ui/loading_slice';
 import Billboard from './components/billboard';
 import MediaRow from './components/media_row';
-import AppDataOrchestrator from './components/app_data_orchestrator';
 import { useEntityFocus } from '../../hooks/useEntityFocus';
 import { selectAllPrograms } from '../../features/entities/programs_slice';
 import { selectCardAnchor, selectIsMediaOverlayOpen, selectModalType } from '../../features/ui/media_overlay_slice';
@@ -81,11 +80,9 @@ const Browse = () => {
     const browseRenderer = () => {
         return (
             <main className='browse'>
-                <AppDataOrchestrator />
-
                 <Billboard />
 
-                {watchlist.length && <MediaRow genre={'Watchlist'} />}
+                {watchlist.length > 0 && <MediaRow genre={'Watchlist'} />}
                 {<MediaRow genre={'Action'} />}
                 {<MediaRow genre={'Adventure'} />}
                 {<MediaRow genre={'Supernatural'} />}
