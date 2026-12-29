@@ -1,53 +1,61 @@
-import React, { useState, useEffect, useRef } from 'react'
+import React, { useState, useEffect, useRef } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { logoutProfile, selectCurrentProfile, selectUser } from '../../features/auth/auth_slice';
-import '../../../assets/stylesheets/navbar.scss'
-import logo from '../../../assets/images/animeflix-logo.svg'
-import searchIcon from '../../../assets/images/search-icon.svg'
-import bellIcon from '../../../assets/images/bell-icon.svg'
-import BACKGROUNDS from '../../../assets/images/profile_icons/profile_icons'
-import { IoCloseSharp } from 'react-icons/io5'
-import pencilIcon from '../../../assets/images/dropdown_menu_icons/pencil_icon.svg'
-import transferProfileIcon from '../../../assets/images/dropdown_menu_icons/transfer_profile_icon.svg'
-import accountIcon from '../../../assets/images/dropdown_menu_icons/account_icon.svg'
-import helpIcon from '../../../assets/images/dropdown_menu_icons/help_icon.svg'
+import '../../../assets/stylesheets/navbar.scss';
+import logo from '../../../assets/images/animeflix-logo.svg';
+import searchIcon from '../../../assets/images/search-icon.svg';
+import bellIcon from '../../../assets/images/bell-icon.svg';
+import BACKGROUNDS from '../../../assets/images/profile_icons/profile_icons';
+import { IoCloseSharp } from 'react-icons/io5';
+import pencilIcon from '../../../assets/images/dropdown_menu_icons/pencil_icon.svg';
+import transferProfileIcon from '../../../assets/images/dropdown_menu_icons/transfer_profile_icon.svg';
+import accountIcon from '../../../assets/images/dropdown_menu_icons/account_icon.svg';
+import helpIcon from '../../../assets/images/dropdown_menu_icons/help_icon.svg';
 import { selectAllProfiles } from '../../features/entities/profiles_slice';
 import { fetchAllProfiles } from '../../util/profiles_api_util';
 import { selectModalType } from '../../features/ui/media_overlay_slice';
-import { selectScrollY } from '../../features/ui/scroll_slice';
-
 
 const MAX_SEARCH_LENGTH = 80;
 
-const NavBar = () => {
-    const dispatch = useDispatch()
-    const location = useLocation()
-    const navigate = useNavigate()
-    const [searchParams] = useSearchParams();
-    
-    const profiles = useSelector(selectAllProfiles) 
-    const currentProfile = useSelector(selectCurrentProfile)  
-    const currentUser = useSelector(selectUser)
-    const modalType = useSelector(selectModalType)
-    const scrollY = useSelector(selectScrollY)
-    
-    const placeholder = 'Titles, people, genres'
-    const [searchQuery, setSearchQuery] = useState('')
-    const [searchBar, setSearchBar] = useState('')
-    const [menuDropdown, setMenuDropdown] = useState('none')
-    const [isHovering, setIsHovering] = useState(false)
-    const [scrollPosition, setScrollPosition] = useState([0, 0])
-    const [isDetailsOpen, setIsDetailsOpen] = useState(false)
-    
-    const dropdownTimerId = useRef(null)
+const NAV_TABS = [
+    { endpoint: 'browse', label: 'Home' },
+    { endpoint: 'tv-shows', label: 'TV Shows' },
+    { endpoint: 'movies', label: 'Movies' },
+    { endpoint: 'latest', label: 'New & Popular' },
+    { endpoint: 'watchlist', label: 'My List' },
+];
 
+const NavBar = () => {
+    const dispatch = useDispatch();
+    const location = useLocation();
+    const navigate = useNavigate();
+    const [searchParams] = useSearchParams();
+
+    const profiles = useSelector(selectAllProfiles);
+    const currentProfile = useSelector(selectCurrentProfile);
+    const currentUser = useSelector(selectUser);
+    const modalType = useSelector(selectModalType);
+
+    const placeholder = 'Titles, people, genres';
+    const [searchQuery, setSearchQuery] = useState('');
+    const [searchBar, setSearchBar] = useState('');
+    const [menuDropdown, setMenuDropdown] = useState('none');
+    const [isHovering, setIsHovering] = useState(false);
+    const [isBrowseMenuOpen, setIsBrowseMenuOpen] = useState(false);
+    const [scrollPosition, setScrollPosition] = useState([0, 0]);
+    const [isDetailsOpen, setIsDetailsOpen] = useState(false);
+
+    const dropdownTimerId = useRef(null);
+    const browseTimerId = useRef(null);
+    const browseContainerRef = useRef(null);
     const previousRouteRef = useRef('/browse');
 
     useEffect(() => {
         if (!location.pathname.startsWith('/search')) {
             previousRouteRef.current = location.pathname;
         }
+        setIsBrowseMenuOpen(false);
     }, [location.pathname]);
 
     useEffect(() => {
@@ -58,35 +66,41 @@ const NavBar = () => {
         }
     }, [location.pathname, searchParams]);
 
-    useEffect(() => {        
-        modalType === 'details' ? setIsDetailsOpen(true) : setIsDetailsOpen(false)
-
-    }, [modalType])
+    useEffect(() => {
+        setIsDetailsOpen(modalType === 'details');
+    }, [modalType]);
 
     useEffect(() => {
         if (currentUser.userId) {
-            dispatch(fetchAllProfiles())
+            dispatch(fetchAllProfiles());
         }
-    }, [dispatch, currentUser.userId])
+    }, [dispatch, currentUser.userId]);
 
     useEffect(() => {
-        if (modalType === 'details') return
+        if (modalType === 'details') return;
 
         const handleScroll = () => {
             setScrollPosition([window.scrollX, window.scrollY]);
         };
 
-        document.addEventListener('scroll', handleScroll)
+        document.addEventListener('scroll', handleScroll);
+        return () => document.removeEventListener('scroll', handleScroll);
+    }, [modalType]);
 
-        return () => {
-            document.removeEventListener('scroll', handleScroll);
+    useEffect(() => {
+        const handleClickOutside = (e) => {
+            if (browseContainerRef.current && !browseContainerRef.current.contains(e.target)) {
+                setIsBrowseMenuOpen(false);
+            }
         };
-    }, [modalType])
+        document.addEventListener('mousedown', handleClickOutside);
+        return () => document.removeEventListener('mousedown', handleClickOutside);
+    }, []);
 
     const toggleSearchBar = () => {
-        !searchBar ? setSearchBar('searchbar-active') : setSearchBar('')
-    }
-    
+        setSearchBar((prev) => (!prev ? 'searchbar-active' : ''));
+    };
+
     const handleSearchChange = (e) => {
         const value = e.target.value.slice(0, MAX_SEARCH_LENGTH);
         setSearchQuery(value);
@@ -100,33 +114,44 @@ const NavBar = () => {
         }
     };
 
-
     const handleManageProfileNav = () => {
-        dispatch(logoutProfile())
-        navigate('/manage-profiles')
-    }
+        dispatch(logoutProfile());
+        navigate('/manage-profiles');
+    };
 
     const showDropdownMenu = () => {
-        setMenuDropdown('block')
-        setIsHovering(true)
+        clearTimeout(dropdownTimerId.current);
+        setMenuDropdown('block');
+        setIsHovering(true);
         dropdownTimerId.current = setTimeout(() => {
-            setMenuDropdown('none')
-            setIsHovering(true)
-        }, 3000)
-    }
+            setMenuDropdown('none');
+            setIsHovering(false);
+        }, 3000);
+    };
 
     const hideDropdown = () => {
         setTimeout(() => {
-            setMenuDropdown('none')
-            setIsHovering(false)
-        }, 200)
-    }
+            setMenuDropdown('none');
+            setIsHovering(false);
+        }, 200);
+    };
+
+    const openBrowseMenu = () => {
+        clearTimeout(browseTimerId.current);
+        setIsBrowseMenuOpen(true);
+    };
+
+    const closeBrowseMenuDelayed = () => {
+        browseTimerId.current = setTimeout(() => {
+            setIsBrowseMenuOpen(false);
+        }, 200);
+    };
 
     const handleBlur = () => {
         if (!searchQuery) {
-            toggleSearchBar()
+            toggleSearchBar();
         }
-    }
+    };
 
     const handleCloseSearchBar = () => {
         setSearchQuery('');
@@ -137,101 +162,140 @@ const NavBar = () => {
     };
 
     const handleLogout = () => {
-        dispatch({ type: 'SIGN_OUT'})
-        navigate('/')
-    }
+        dispatch({ type: 'SIGN_OUT' });
+        navigate('/');
+    };
 
-    const renderSearchBox = () => {
-        return (
-            <div className='searchbox secondary-nav-element'>
-                    <img src={searchIcon} alt="search-icon" className='search-icon'/>
-                    <input 
-                        type="text"
-                        className='search-input'
-                        value={searchQuery}
-                        placeholder={placeholder}
-                        maxLength={MAX_SEARCH_LENGTH}
-                        onChange={handleSearchChange}
-                        onBlur={handleBlur}
-                        autoFocus 
-                    />
-                    <IoCloseSharp 
-                        className='close' 
-                        onClick={handleCloseSearchBar} 
-                        style={{visibility: searchQuery ? 'visible' : 'hidden'}}
-                    />
-                </div>
-        )
-    }
-    
-    const renderTabListItem = (endpoint, tabName) => {
-        return (
-            location.pathname.includes(endpoint) ? 
-            (
-                <li className='current'>{tabName}</li>
-            ) : 
-            (
-                <li 
-                    className='nav-tab' 
-                    onClick={() => navigate(`/${endpoint}`)} 
-                >
-                    {tabName}
-                </li>
-            )
-        )
+    const renderSearchBox = () => (
+        <div className='searchbox secondary-nav-element'>
+            <img src={searchIcon} alt="search-icon" className='search-icon' />
+            <input
+                type="text"
+                className='search-input'
+                value={searchQuery}
+                placeholder={placeholder}
+                maxLength={MAX_SEARCH_LENGTH}
+                onChange={handleSearchChange}
+                onBlur={handleBlur}
+                autoFocus
+            />
+            <IoCloseSharp
+                className='close'
+                onClick={handleCloseSearchBar}
+                style={{ visibility: searchQuery ? 'visible' : 'hidden' }}
+            />
+        </div>
+    );
 
-        // maybe the handleNavigation is not even needed just from there you can navigate
-    }
-
-    const renderListProfile = (profile, idx) => {
-        
-        return (
-            <li key={profile.id} className='dropdown-profile' onClick={() => console.log(profile.name)}>
-                <img src={BACKGROUNDS[idx]} alt="profile icon" />
-                <p>{profile.name}</p>
+    const renderTabListItem = ({ endpoint, label }) => {
+        const isCurrent = location.pathname.includes(endpoint);
+        return isCurrent ? (
+            <li key={endpoint} className='current'>{label}</li>
+        ) : (
+            <li
+                key={endpoint}
+                className='nav-tab'
+                onClick={() => navigate(`/${endpoint}`)}
+            >
+                {label}
             </li>
-        )
-    }
+        );
+    };
+
+    const renderBrowseDropdownItem = ({ endpoint, label }) => {
+        const isCurrent = location.pathname.includes(endpoint);
+        return (
+            <li
+                key={endpoint}
+                className={`browse-dropdown-item ${isCurrent ? 'current' : ''}`}
+                onClick={() => {
+                    setIsBrowseMenuOpen(false);
+                    if (!isCurrent) navigate(`/${endpoint}`);
+                }}
+            >
+                {label}
+            </li>
+        );
+    };
+
+    const renderListProfile = (profile, idx) => (
+        <li key={profile.id} className='dropdown-profile' onClick={() => console.log(profile.name)}>
+            <img src={BACKGROUNDS[idx]} alt="profile icon" />
+            <p>{profile.name}</p>
+        </li>
+    );
 
     const defaultBackgroundStyle = {
-        background: 'transparent', 
-        'background-image': 'linear-gradient(180deg, rgba(0, 0, 0, .7) 10%, transparent)', 
-        transition: 'background 1s, height 2s, font-size 2s',
-    }
+        backgroundColor: 'transparent',
+        backgroundImage: 'linear-gradient(180deg, rgba(0, 0, 0, .7) 10%, transparent)',
+        transition: 'background-color 0.4s ease, height 0.3s ease',
+    };
 
     const backgroundStyle = {
-        'background-color': 'rgb(20, 20, 20)', 
-        transition: 'background-color 1s, height 2s, font-size 2s',
+        backgroundColor: 'rgb(20, 20, 20)',
+        transition: 'background-color 0.4s ease, height 0.3s ease',
         position: 'fixed',
-        top: '0px',
-        right: 0, 
+        top: 0,
+        right: 0,
         left: 0,
-    }
+    };
 
-    const lockScrollStyles = isDetailsOpen ? {
-        position: 'fixed', 
-        top: '0px',
-    } : {}
+    const lockScrollStyles = isDetailsOpen
+        ? {
+            position: 'fixed',
+            top: 0,
+        }
+        : {};
 
     return (
         <header className='nav' style={lockScrollStyles}>
-            {/* nav content for background */}
-            {/* <nav className='nav-content' style={scrollPosition[1] > 1 || scrollY > 1 ? backgroundStyle : defaultBackgroundStyle}> */}
-            <nav className='nav-content' style={scrollPosition[1] > 1 ? backgroundStyle : defaultBackgroundStyle}>
-                <img src={logo} alt="logo" className="nav-logo" />
+            <nav
+                className='nav-content'
+                style={scrollPosition[1] > 1 ? backgroundStyle : defaultBackgroundStyle}
+            >
+                <img
+                    src={logo}
+                    alt="logo"
+                    className="nav-logo"
+                    onClick={() => navigate('/browse')}
+                />
 
+                {/* Full Desktop Navigation (> 950px) */}
                 <ul className='primary-nav'>
-                    {/* I may need one more for when the screen gets smaller */}
-                    {renderTabListItem('browse', 'Home')}
-                    {renderTabListItem('tv-shows', 'TV Shows')}
-                    {renderTabListItem('movies', 'Movies')}
-                    {renderTabListItem('latest', 'New & Popular')}
-                    {renderTabListItem('watchlist', 'My List')}
+                    {NAV_TABS.map(renderTabListItem)}
                 </ul>
 
-                <div className='secondary-nav '>
-                    {searchBar ? renderSearchBox() : 
-                    (
+                {/* Compact Netflix "Browse ▾" Dropdown (<= 950px) */}
+                <div
+                    className='browse-menu-container'
+                    ref={browseContainerRef}
+                    onMouseEnter={openBrowseMenu}
+                    onMouseLeave={closeBrowseMenuDelayed}
+                >
+                    <button
+                        type="button"
+                        className='browse-trigger'
+                        onClick={() => setIsBrowseMenuOpen((prev) => !prev)}
+                        aria-expanded={isBrowseMenuOpen}
+                    >
+                        <span>Browse</span>
+                        <span
+                            className='caret'
+                            style={isBrowseMenuOpen ? { transform: 'rotate(0.5turn)' } : {}}
+                        />
+                    </button>
+
+                    {isBrowseMenuOpen && (
+                        <ul className='browse-dropdown-menu'>
+                            {NAV_TABS.map(renderBrowseDropdownItem)}
+                        </ul>
+                    )}
+                </div>
+
+                <div className='secondary-nav'>
+                    {searchBar ? (
+                        renderSearchBox()
+                    ) : (
                         <button className='search-icon-focus secondary-nav-element'>
                             <img
                                 src={searchIcon}
@@ -241,56 +305,49 @@ const NavBar = () => {
                             />
                         </button>
                     )}
-        
-                    <img 
+
+                    <img
                         src={bellIcon}
-                        alt="notifiction-icon" 
+                        alt="notification-icon"
                         className='bell-icon secondary-nav-element nav-element-hover'
                     />
-                    
-                    {/* Dropdown menu */}
+
+                    {/* Account Dropdown Menu */}
                     <div className='account-menu-container secondary-nav-element'>
-                        <div 
-                            className='account-dropdown-buttons nav-element-hover' 
+                        <div
+                            className='account-dropdown-buttons nav-element-hover'
                             onMouseEnter={showDropdownMenu}
                         >
-                            {/* The background profile icon has to be dynamic */}
-                            <div 
-                                className='profile-menu-icon' 
+                            <div
+                                className='profile-menu-icon'
                                 style={{ backgroundImage: `url('${BACKGROUNDS[1]}')` }}
-                            >
-                            </div>
-
-                            <div 
-                                className='caret' 
-                                style={isHovering ? { transform: 'rotate(0.5turn)'} : {}}
-                            >
-                            </div>
+                            />
+                            <div
+                                className='caret'
+                                style={isHovering ? { transform: 'rotate(0.5turn)' } : {}}
+                            />
                         </div>
 
-                        {/* Menu Dropdown */}
-                        <div 
-                            className='menu' 
-                            style={{ display: menuDropdown }} 
+                        <div
+                            className='menu'
+                            style={{ display: menuDropdown }}
                             onMouseEnter={() => clearTimeout(dropdownTimerId.current)}
                             onMouseLeave={hideDropdown}
                         >
                             <ul className='dropdown-menu-profiles'>
-                                {
-                                    profiles
-                                    .filter(prof => prof.id !== currentProfile.id)
-                                    .map((prof, idx) => renderListProfile(prof, idx))
-                                }
+                                {profiles
+                                    .filter((prof) => prof.id !== currentProfile.id)
+                                    .map((prof, idx) => renderListProfile(prof, idx))}
                             </ul>
 
                             <ul className='sub-menu-list'>
                                 <li className='sub-menu-item' onClick={handleManageProfileNav}>
-                                    <img src={pencilIcon} alt='pencil icon'/>
+                                    <img src={pencilIcon} alt='pencil icon' />
                                     <p>Manage Profiles</p>
                                 </li>
 
                                 <li className='sub-menu-item'>
-                                    <img src={transferProfileIcon} alt='transfer icon'/>
+                                    <img src={transferProfileIcon} alt='transfer icon' />
                                     <p>Transfer Profile</p>
                                 </li>
 
@@ -305,10 +362,7 @@ const NavBar = () => {
                                 </li>
                             </ul>
 
-                            <div 
-                                className='signout-container' 
-                                onClick={handleLogout}
-                            >
+                            <div className='signout-container' onClick={handleLogout}>
                                 <p>Sign out of Animeflix</p>
                             </div>
                         </div>
@@ -316,8 +370,7 @@ const NavBar = () => {
                 </div>
             </nav>
         </header>
-    )
-}
+    );
+};
 
-
-export default NavBar
+export default NavBar;

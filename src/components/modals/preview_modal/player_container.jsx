@@ -137,15 +137,14 @@ const PlayerContainer = () => {
         <video
             ref={videoRef}
             src={`${program.thumbclip}`}
-            width={(cardAnchor.width * 1.45)}
-            height="220"
             preload="auto"
             muted={isMuted}
             playsInline
             onCanPlay={handleVideoCanPlay}
             onEnded={handleThumbclipEnded}
         ></video>
-    )
+    );
+
 
     const handleMouseMove = () => {
         if (!isClipReadyToPlay) return;

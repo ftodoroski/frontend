@@ -1,3 +1,5 @@
+@import './breakpoints';
+
 .watch-page {
     box-sizing: border-box;
     height: 100%;
@@ -21,12 +23,11 @@
     top: 0;
     width: 100%;
     will-change: opacity;
-
     transition:
-            top 0.5s cubic-bezier(0.215, 0.61, 0.355, 1),
-            left 0.5s cubic-bezier(0.215, 0.61, 0.355, 1),
-            width 0.5s cubic-bezier(0.215, 0.61, 0.355, 1),
-            height 0.5s cubic-bezier(0.215, 0.61, 0.355, 1);
+        top 0.5s cubic-bezier(0.215, 0.61, 0.355, 1),
+        left 0.5s cubic-bezier(0.215, 0.61, 0.355, 1),
+        width 0.5s cubic-bezier(0.215, 0.61, 0.355, 1),
+        height 0.5s cubic-bezier(0.215, 0.61, 0.355, 1);
 
     &.is-cursor-idle {
         cursor: none !important;
@@ -37,10 +38,7 @@
     }
 
     .video-player-container {
-        top: 0px;
-        right: 0px;
-        bottom: 0px;
-        left: 0px;
+        inset: 0;
         overflow: hidden;
         pointer-events: auto;
         position: absolute;
@@ -49,11 +47,11 @@
             background-color: rgb(0, 0, 0);
             box-sizing: border-box;
             height: 100%;
-            left: 0px;
+            left: 0;
             opacity: 1;
             overflow: hidden;
             position: absolute;
-            top: 0px;
+            top: 0;
             transition: opacity 500ms linear;
             pointer-events: auto;
             width: 100%;
@@ -67,15 +65,14 @@
 
                 video {
                     left: 50%;
-                    margin: 0px;
+                    margin: 0;
                     position: absolute;
                     top: 50%;
                     transform: translate(-50%, -50%);
-
-                    height: 100vh;
+                    height: 100%;
                     width: 100%;
-
-                    display: inline-block;  
+                    object-fit: contain;
+                    display: inline-block;
                     vertical-align: baseline;
                 }
             }
@@ -84,14 +81,12 @@
         .interactive-stage {
             align-items: normal;
             justify-content: flex-end;
-
             box-sizing: border-box;
             display: flex;
             flex-direction: column;
             height: 100%;
             position: relative;
             width: 100%;
-
             pointer-events: none;
 
             .vp-utility-bar-wrapper {
@@ -100,94 +95,71 @@
                 justify-content: flex-start;
                 box-sizing: border-box;
                 display: flex;
-                min-height: 0px;
-                min-width: 0px;
+                min-height: 0;
+                min-width: 0;
                 position: relative;
-
                 pointer-events: none;
 
                 .vp-utility-bar-container {
                     align-items: normal;
                     justify-content: normal;
-
                     box-sizing: border-box;
                     display: flex;
                     height: 100%;
                     position: relative;
                     width: 100%;
-
                     pointer-events: none;
-
-                    .watch-video-back-container {
-                        align-items: normal;
-                        flex-grow: 1;
-                        justify-content: flex-start;
-
-                        box-sizing: border-box;
-                        display: flex;
-                        min-height: 0px;
-                        min-width: 0px;
-                        position: relative;
-
-                        background-image: linear-gradient(180deg, rgba(0, 0, 0, .3) 0, transparent 20%);
-                        padding-left: 30px;
-                        padding-right: 30px;
-                        padding-top: 30px;
-
-                        pointer-events: none;
-                    }
-
-                    .watch-video-flag-container {
-                        align-items: normal;
-                        flex-grow: 1;
-                        justify-content: flex-end;
-                    
-                        box-sizing: border-box;
-                        display: flex;
-                        min-height: 0px;
-                        min-width: 0px;
-                        position: relative;
-                    
-                        background-image: linear-gradient(180deg, rgba(0, 0, 0, .3) 0, transparent 20%);
-                        padding-left: 30px;
-                        padding-right: 30px;
-                        padding-top: 30px;
-
-                        pointer-events: none;
-                    }
 
                     .watch-video-back-container,
                     .watch-video-flag-container {
+                        align-items: normal;
+                        flex-grow: 1;
+                        box-sizing: border-box;
+                        display: flex;
+                        min-height: 0;
+                        min-width: 0;
+                        position: relative;
+                        background-image: linear-gradient(180deg, rgba(0, 0, 0, 0.3) 0, transparent 20%);
+                        padding: clamp(1.25rem, 2vw, 1.875rem) clamp(1.25rem, 2vw, 1.875rem) 0;
+                        pointer-events: none;
+
                         .wv-inner {
-                            height: 52px;
-                            width: 52px;
+                            height: 3.25rem;
+                            width: 3.25rem;
                             position: relative;
                             will-change: opacity;
 
                             .vp-util-button {
                                 background-color: transparent;
-                                border-radius: 2px;
+                                border-radius: 0.125rem;
                                 border: none;
                                 box-sizing: border-box;
                                 color: rgb(255, 255, 255);
                                 cursor: pointer;
-                                margin: 0px;
-                                padding: 0px;
+                                margin: 0;
+                                padding: 0;
                                 position: relative;
                                 transition: transform 150ms;
                                 will-change: height, width;
                                 pointer-events: auto;
 
                                 img {
-                                    height: 44px;
-                                    width: 44px;
-
+                                    height: clamp(2.125rem, 2.75vw, 2.75rem);
+                                    width: clamp(2.125rem, 2.75vw, 2.75rem);
                                     display: flex;
                                     align-items: center;
                                     justify-content: center;
                                 }
                             }
                         }
+                    }
+
+                    .watch-video-back-container {
+                        justify-content: flex-start;
+                    }
+
+                    .watch-video-flag-container {
+                        justify-content: flex-end;
                     }
                 }
             }
@@ -197,19 +169,16 @@
                 justify-content: center;
                 box-sizing: border-box;
                 display: flex;
-                min-height: 0px;
-                min-width: 0px;
+                min-height: 0;
+                min-width: 0;
                 position: relative;
-
-                background-image: linear-gradient(0deg, rgba(0, 0, 0, .3) 0, transparent);
-
+                background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.3) 0, transparent);
                 margin: 0;
                 padding: 0;
 
                 .layer-1 {
                     align-items: normal;
                     justify-content: flex-end;
-
                     box-sizing: border-box;
                     display: flex;
                     flex-direction: column;
@@ -220,19 +189,18 @@
                     .layer-2 {
                         align-items: flex-end;
                         justify-content: center;
-
                         box-sizing: border-box;
                         display: flex;
-                        min-height: 0px;
-                        min-width: 0px;
+                        min-height: 0;
+                        min-width: 0;
                         position: relative;
-                        
+
                         .layer-3 {
                             box-sizing: border-box;
                             direction: ltr;
                             height: 100%;
-                            margin: 0px;
-                            padding: 0px 20px;
+                            margin: 0;
+                            padding: 0 1.25rem;
                             pointer-events: auto;
                             position: relative;
                             width: 100%;
@@ -244,7 +212,6 @@
                                 .progress-bar-container {
                                     align-items: normal;
                                     justify-content: normal;
-                                    
                                     box-sizing: border-box;
                                     display: flex;
                                     height: 100%;
@@ -255,15 +222,14 @@
                                         align-items: center;
                                         flex-grow: 1;
                                         justify-content: normal;
-
                                         box-sizing: border-box;
                                         display: flex;
-                                        min-height: 0px;
-                                        min-width: 0px;
+                                        min-height: 0;
+                                        min-width: 0;
                                         position: relative;
 
                                         .progress-bar-tracker-container {
-                                            height: 22.5px;
+                                            height: 1.4rem;
                                             box-sizing: border-box;
                                             cursor: pointer;
                                             display: flex;
@@ -279,60 +245,53 @@
                                                 box-sizing: border-box;
                                                 width: 100%;
                                                 display: flex;
-                                                -webkit-box-align: center;
                                                 align-items: center;
                                                 transition: height 0.2s;
                                                 will-change: height;
 
                                                 &:hover {
-                                                    height: 7.5px;
+                                                    height: 0.46875rem;
                                                 }
 
                                                 .timeline {
                                                     position: absolute;
-                                                    top: 0px;
-                                                    left: 0px;
+                                                    top: 0;
+                                                    left: 0;
                                                     width: 100%;
                                                     height: 100%;
                                                     background-color: gray;
 
                                                     .progress-bar {
-                                                        // this should be inline
-                                                        // width: 6.54875px;
-                                                        width: 30px;
-
+                                                        width: 1.875rem;
                                                         background-color: red;
                                                         box-sizing: border-box;
                                                         height: 100%;
-                                                        left: 0px;
+                                                        left: 0;
                                                         position: absolute;
-                                                        top: 0px;
+                                                        top: 0;
                                                         will-change: transition, width;
                                                     }
 
                                                     .hover-progress-bar-indicator {
-                                                        width: 1.8px;
+                                                        width: 2px;
                                                         background-color: white;
                                                         box-sizing: border-box;
                                                         height: 100%;
-                                                        left: 0px;
+                                                        left: 0;
                                                         position: absolute;
-                                                        top: 0px;
+                                                        top: 0;
                                                         will-change: left;
                                                     }
                                                 }
 
                                                 .playhead {
-                                                    // this should be inline
-                                                    left: calc(6.54875px - 7.5px);
-
-                                                    height: 15px;
-                                                    width: 15px;
-
+                                                    left: 0;
+                                                    height: 0.9375rem;
+                                                    width: 0.9375rem;
                                                     background-color: red;
                                                     border-radius: 100%;
                                                     border: none;
-                                                    padding: 0px;
+                                                    padding: 0;
                                                     box-sizing: border-box;
                                                     position: absolute;
                                                     top: 50%;
@@ -352,10 +311,10 @@
                                                     transform: translateX(-50%) translateY(-75%);
 
                                                     @starting-style {
-            
                                                         opacity: 0;
                                                         visibility: hidden;
                                                     }
+
                                                     .timeline-hover-preview-wrapper {
                                                         position: relative;
                                                         overflow: hidden;
@@ -367,20 +326,18 @@
                                                             pointer-events: none;
 
                                                             .trick-play-time {
-                                                                gap: 8px;
-                                                                font-size: 14px;
-                                                                line-height: 21px;
-                                                                padding: 4px 14px;
-                                                                margin-bottom: 7.5px;
+                                                                gap: 0.5rem;
+                                                                font-size: 0.875rem;
+                                                                line-height: 1.3125rem;
+                                                                padding: 0.25rem 0.875rem;
+                                                                margin-bottom: 0.46875rem;
                                                                 display: flex;
-                                                                
                                                                 align-items: center;
-                                                                
                                                                 justify-content: center;
                                                                 white-space: nowrap;
                                                                 text-align: center;
-                                                                border-radius: 16px;
-                                                                background:#232323;
+                                                                border-radius: 1rem;
+                                                                background: #232323;
                                                                 color: rgb(255, 255, 255);
                                                                 font-weight: 500;
                                                                 pointer-events: none;
@@ -395,20 +352,19 @@
                                     .controls-time-remaining-container {
                                         align-items: center;
                                         justify-content: center;
-                                    
                                         box-sizing: border-box;
                                         display: flex;
-                                        min-height: 0px;
-                                        min-width: 0px;
+                                        min-height: 0;
+                                        min-width: 0;
                                         position: relative;
-                                        padding-left: 10px;
-                                        width: 70px;
+                                        padding-left: 0.625rem;
+                                        width: 4.375rem;
 
                                         .time-remaining {
                                             font-weight: 400;
                                             color: rgb(255, 255, 255);
-                                            font-size: 16px;
-                                            line-height: 20px;
+                                            font-size: 1rem;
+                                            line-height: 1.25rem;
                                         }
                                     }
                                 }
@@ -420,7 +376,6 @@
                                     .vp-control-buttons-container {
                                         align-items: normal;
                                         justify-content: normal;
-
                                         box-sizing: border-box;
                                         display: flex;
                                         height: 100%;
@@ -430,72 +385,66 @@
                                         .control-bar {
                                             align-items: normal;
                                             justify-content: normal;
-
                                             box-sizing: border-box;
                                             display: flex;
-                                            min-height: 0px;
-                                            min-width: 0px;
+                                            min-height: 0;
+                                            min-width: 0;
                                             position: relative;
-
                                         }
 
                                         .media-title-slot {
                                             align-items: normal;
                                             flex-grow: 1;
                                             justify-content: normal;
-
                                             box-sizing: border-box;
                                             display: flex;
-                                            min-height: 0px;
-                                            min-width: 0px;
+                                            min-height: 0;
+                                            min-width: 0;
                                             position: relative;
-                                            flex-basis: 140px;
-                                            margin-left: 5px;
-                                            margin-right: 5px;
-                                            padding-top: 5px;
+                                            flex-basis: 8.75rem;
+                                            margin-left: 0.3125rem;
+                                            margin-right: 0.3125rem;
+                                            padding-top: 0.3125rem;
 
                                             .title-slot {
                                                 align-items: normal;
                                                 flex-grow: 1;
                                                 justify-content: normal;
-
                                                 box-sizing: border-box;
                                                 display: flex;
-                                                min-height: 0px;
-                                                min-width: 0px;
+                                                min-height: 0;
+                                                min-width: 0;
                                                 position: relative;
                                                 flex-direction: column;
 
-                                               .title-area {
-                                                    font-size: 20px;
+                                                .title-area {
+                                                    font-size: clamp(1rem, 1.5vw, 1.25rem);
                                                     overflow: hidden;
                                                     text-align: center;
                                                     text-overflow: ellipsis;
                                                     white-space: nowrap;
                                                     width: 100%;
-                                               }
+                                                }
                                             }
                                         }
 
                                         .utility-controls-bar {
                                             align-items: normal;
                                             justify-content: flex-end;
-
                                             box-sizing: border-box;
                                             display: flex;
-                                            min-height: 0px;
-                                            min-width: 0px;
+                                            min-height: 0;
+                                            min-width: 0;
                                             position: relative;
                                         }
                                     }
                                 }
 
                                 .vp-controls-spacer {
-                                    height: 30px;
-                                    min-height: 30px;
+                                    height: clamp(1rem, 2vw, 1.875rem);
+                                    min-height: 1rem;
                                     min-width: 100%;
                                     width: 100%;
-
                                     box-sizing: border-box;
                                     display: flex;
                                     position: relative;
@@ -506,22 +455,19 @@
                 }
             }
         }
-
-        // .rating-advisory-container {
-
-        // }
     }
 
     &.is-minimized {
         border: 3px solid transparent;
         box-sizing: border-box;
         cursor: default;
-        height: 250px;
-        left: 40px;
-        min-height: 160px;
+        width: clamp(16rem, 26vw, 25rem);
+        height: auto;
+        aspect-ratio: 16 / 9;
+        left: clamp(1.5rem, 2.5vw, 2.5rem);
+        min-height: 9rem;
         pointer-events: none;
-        top: 140px;
-        width: 400px;
+        top: clamp(6.5rem, 12vh, 8.75rem);
         z-index: 2;
 
         .video-player-container,
@@ -544,8 +490,8 @@
 }
 
 .vp-controls-spacer {
-    height: 30px;
-    min-height: 30px;
+    height: clamp(1rem, 2vw, 1.875rem);
+    min-height: 1rem;
     min-width: 100%;
     width: 100%;
     position: relative;
@@ -554,77 +500,40 @@
 }
 
 .control-spacer {
-    min-width: 30px;
-    width: 30px;
-
+    min-width: clamp(0.75rem, 1.8vw, 1.875rem);
+    width: clamp(0.75rem, 1.8vw, 1.875rem);
     box-sizing: border-box;
     display: flex;
     height: 100%;
     position: relative;
 }
 
-.control-item {
-    height: 52px;
-    width: 52px;
-
-    position: relative;
-    will-change: opacity;
-
-    .control-button {
-        background-color: transparent;
-        border-radius: 2px;
-        border: none;
-        box-sizing: border-box;
-        color: rgb(255, 255, 255);
-        cursor: pointer;
-        margin: 0px;
-        padding: 0px;
-        position: relative;
-        transition: transform 150ms;
-        will-change: height, width;
-        pointer-events: auto;
-
-        .control-icon {
-            height: 44px;
-            width: 44px;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            img {
-                height: 100%;
-                width: 100%;
-            }
-        }
-    }
-}
-
+.control-item,
 .utility-item {
-    height: 52px;
-    width: 52px;
-
+    height: clamp(2.5rem, 3.25vw, 3.25rem);
+    width: clamp(2.5rem, 3.25vw, 3.25rem);
     position: relative;
     will-change: opacity;
 
+    .control-button,
     .utility-button {
         background-color: transparent;
-        border-radius: 2px;
+        border-radius: 0.125rem;
         border: none;
         box-sizing: border-box;
         color: rgb(255, 255, 255);
         cursor: pointer;
-        margin: 0px;
-        padding: 0px;
+        margin: 0;
+        padding: 0;
         position: relative;
         transition: transform 150ms;
         will-change: height, width;
         pointer-events: auto;
 
+        .control-icon,
         .utility-icon {
-            height: 44px;
-            width: 44px;
-
+            height: clamp(2.125rem, 2.75vw, 2.75rem);
+            width: clamp(2.125rem, 2.75vw, 2.75rem);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -637,16 +546,16 @@
     }
 }
 
-.control-button, .utility-button {
+.control-button,
+.utility-button {
     &:hover {
-        transform: scale(1.3)
+        transform: scale(1.25);
     }
 }
 
-
-// overlays
+// Paused Idle Overlay
 .paused-idle-overlay-container {
-    background-color: rgba(0, 0, 0, .5);
+    background-color: rgba(0, 0, 0, 0.5);
     height: 100%;
     position: relative;
     width: 100%;
@@ -655,7 +564,6 @@
         box-sizing: border-box;
         display: flex;
         flex-direction: column;
-        -webkit-box-pack: center;
         justify-content: center;
         color: rgb(255, 255, 255);
         height: 100%;
@@ -665,41 +573,41 @@
         user-select: none;
 
         .paused-overlay-eyebrow {
-            font-size: 18px;
-            margin: 0px 0px 0px 4px;
+            font-size: clamp(0.95rem, 1.25vw, 1.125rem);
+            margin: 0 0 0 0.25rem;
             font-weight: 400;
             color: rgb(204, 204, 204);
         }
 
         .paused-overlay-title {
-            font-size: 54px;
+            font-size: clamp(2rem, 3.8vw, 3.375rem);
             color: rgb(255, 255, 255);
             font-weight: 500;
-            margin-bottom: 0px;
-            margin-top: 0px;
+            margin: 0;
         }
 
         .paused-overlay-metadata {
-            font-size: 24px;
-            margin: 6px 0px 12px;
+            font-size: clamp(1.125rem, 1.6vw, 1.5rem);
+            margin: 0.375rem 0 0.75rem;
             color: rgb(255, 255, 255);
             font-weight: 500;
 
-            span + span {
-                margin-left: 24px;
+            span+span {
+                margin-left: 1.5rem;
             }
         }
 
         .paused-overlay-description {
-            font-size: 18px;
+            font-size: clamp(0.95rem, 1.25vw, 1.125rem);
+            line-height: 1.45;
             font-weight: 400;
             color: rgb(204, 204, 204);
-            width: 60%;
-            margin: 0px;
+            width: min(75%, 42rem);
+            margin: 0;
         }
 
         .paused-overlay-indicator {
-            font-size: 18px;
+            font-size: clamp(0.95rem, 1.25vw, 1.125rem);
             font-weight: 400;
             color: rgb(204, 204, 204);
             position: absolute;
@@ -709,17 +617,17 @@
     }
 }
 
-.paused-overlay-title, .paused-overlay-metadata {
-    letter-spacing: 1px;
+.paused-overlay-title,
+.paused-overlay-metadata {
+    letter-spacing: 0.0625rem;
 }
 
-// rating advisory
+// Rating Advisory
 .vp-rating-advisory-container {
-    left: 0px;
     top: 1px;
     bottom: 0;
     box-sizing: border-box;
-    font-size: 22px; // needs to be in responsive units
+    font-size: clamp(1rem, 1.5vw, 1.375rem);
     left: 0;
     margin: 0;
     padding: 0;
@@ -761,20 +669,16 @@
                 z-index: 1;
 
                 .advisory-background {
-                    background: radial-gradient(100% 100% at top left, rgba(0, 0, 0, .25) 0, transparent 100%)
-                            /*!rtl:radial-gradient(100% 100% at top right, rgba(0,0,0,.25) 0%, rgba(0,0,0,0) 100%)*/
-                        ;
-                        bottom: -50px;
-                        left: 0;
-                        opacity: 1;
-                        position: absolute;
-                        top: 0;
-                        width: 50vw;
+                    background: radial-gradient(100% 100% at top left, rgba(0, 0, 0, 0.25) 0, transparent 100%);
+                    bottom: -3.125rem;
+                    left: 0;
+                    opacity: 1;
+                    position: absolute;
+                    top: 0;
+                    width: 50vw;
 
                     &::before {
-                        background: radial-gradient(100% 100% at bottom left, rgba(0, 0, 0, .25) 0, transparent 100%)
-                                /*!rtl:radial-gradient(100% 100% at bottom right, rgba(0,0,0,.25) 0%, rgba(0,0,0,0) 100%)*/
-                        ;
+                        background: radial-gradient(100% 100% at bottom left, rgba(0, 0, 0, 0.25) 0, transparent 100%);
                         bottom: 100%;
                         content: "";
                         left: 0;
@@ -787,19 +691,17 @@
 
                 .advisory {
                     color: #fff;
-                    left: 43px;
-                    margin: 21px;
+                    left: clamp(1.5rem, 3vw, 2.6875rem);
+                    margin: clamp(0.75rem, 1.5vw, 1.3125rem);
                     opacity: 1;
-                    padding: 4px 13px;
+                    padding: 0.25rem 0.8125rem;
                     position: absolute;
-                    top: 43px;
-
+                    top: clamp(2rem, 3vw, 2.6875rem);
                     transform: translateY(0);
-                    transition: all .75s ease;
+                    transition: all 0.75s ease;
 
                     @starting-style {
-                        
-                        transform: translateY(22px);
+                        transform: translateY(1.375rem);
                     }
 
                     .advisory-bar {
@@ -810,10 +712,9 @@
                         right: 100%;
                         top: 5%;
                         width: 3px;
-                        
                         transform: scaleY(1);
                         transform-origin: bottom left;
-                        transition: all .75s ease;
+                        transition: all 0.75s ease;
 
                         @starting-style {
                             transform: scaleY(0);
@@ -823,35 +724,31 @@
 
                     .advisory-content {
                         .advisory-header {
-                            font-size: 21px;
-                            margin: 6px 0;
+                            font-size: clamp(1rem, 1.45vw, 1.3125rem);
+                            margin: 0.375rem 0;
                             padding: 0;
-
-                            transition: all .6s ease .2s;
-
+                            transition: all 0.6s ease 0.2s;
                             opacity: 1;
                             transform: translateY(0);
 
                             @starting-style {
                                 opacity: 0;
-                                transform: translateY(22px);
+                                transform: translateY(1.375rem);
                             }
                         }
 
                         .advisory-body {
-                            font-size: 21px;
+                            font-size: clamp(0.95rem, 1.45vw, 1.3125rem);
                             margin: 0;
                             max-width: 50vw;
                             padding: 0;
-                            
-                            transition: all .6s ease .3s;
-
+                            transition: all 0.6s ease 0.3s;
                             opacity: 1;
                             transform: translateY(0);
 
                             @starting-style {
                                 opacity: 0;
-                                transform: translateY(22px);
+                                transform: translateY(1.375rem);
                             }
                         }
                     }
@@ -865,19 +762,19 @@
 .bezel-indicator {
     align-content: center;
     align-items: center;
-    animation: buttonFader .65s ease-out normal forwards;
+    animation: buttonFader 0.65s ease-out normal forwards;
     box-sizing: border-box;
-    height: 100px;
+    height: 6.25rem;
     left: 50%;
     pointer-events: none;
     position: absolute;
     top: 50%;
     transform: translateY(-50%) translateX(-50%);
     user-select: none;
-    width: 100px;
+    width: 6.25rem;
 
     &.left {
-        left: 160px;
+        left: 15%;
         right: auto;
     }
 
@@ -887,20 +784,19 @@
 
     &.right {
         left: auto;
-        right: 40px;
+        right: 10%;
     }
 
     .bezel-indicator-background {
-        background: rgba(0, 0, 0, .4);
+        background: rgba(0, 0, 0, 0.4);
         border-radius: 50%;
         height: 100%;
         width: 100%;
     }
 
     .bezel-indicator-icon-container {
-        height: 38px;
-        width: 38px;
-
+        height: 2.375rem;
+        width: 2.375rem;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -931,11 +827,10 @@
     pointer-events: auto;
     transition: opacity 200ms;
     visibility: visible;
-
     background-color: rgb(38, 38, 38);
-    border-radius: 3px;
-    font-size: 8px;
-    padding: 0px;
+    border-radius: 0.1875rem;
+    font-size: 0.5rem;
+    padding: 0;
     position: absolute;
     will-change: opacity;
 
@@ -946,40 +841,37 @@
         .volume-popover-layer-2 {
             box-sizing: border-box;
             height: 20vh;
-            max-height: 200px;
-            min-height: 100px;
-            padding-bottom: 10px;
-            padding-top: 10px;
+            max-height: 12.5rem;
+            min-height: 6.25rem;
+            padding: 0.625rem 0;
 
             .volume-popover-container {
                 height: 100%;
                 width: auto;
-                padding: 13.5px 11.25px;
+                padding: 0.84375rem 0.703125rem;
                 box-sizing: border-box;
                 cursor: pointer;
 
                 .volume-popover {
                     height: 100%;
-                    width: 11.25px;
+                    width: 0.703125rem;
                     position: relative;
-                    display: flex;        
+                    display: flex;
                     align-items: center;
                     background-color: gray;
 
                     .scrubber-rail-filled {
                         width: 100%;
                         position: absolute;
-                        left: 0px;
+                        left: 0;
                         background-color: red;
                     }
 
                     .scrubber-knob {
                         left: 50%;
                         transform: translateX(-50%) scale(1);
-
-                        height: 22.5px;
-                        width: 22.5px;
-
+                        height: 1.40625rem;
+                        width: 1.40625rem;
                         position: absolute;
                         border-radius: 100%;
                         background-color: red;
@@ -993,20 +885,16 @@
 
 // Post Play View
 .post-play-view {
-    transition: opacity .5s ease-in-out;
+    transition: opacity 0.5s ease-in-out;
     align-content: flex-end;
     align-items: flex-end;
     background-color: #000;
-    bottom: 0;
+    inset: 0;
     display: flex;
     flex-direction: row;
     flex-wrap: nowrap;
     justify-content: flex-end;
-    left: 0;
     position: absolute;
-    right: 0;
-    top: 0;
-
     height: 100%;
     width: 100%;
 
@@ -1029,8 +917,8 @@
 
     &.has-trailer-started {
         .post-play-title-metadata {
-            width: 32%;
-            transform: scale(0.90);
+            width: clamp(18rem, 34%, 30rem);
+            transform: scale(0.9);
 
             .promoted-video-container {
                 .promoted-video-synopsis {
@@ -1047,25 +935,25 @@
         background-color: transparent;
         cursor: pointer;
         font-weight: 400;
-        left: 27.5px;
+        left: clamp(1.25rem, 2vw, 1.75rem);
         opacity: 1;
         position: absolute;
         text-decoration: none;
         text-shadow: 1px 1px 1px #000;
-        top: 27.5px;
-        transition: color .15s ease-in, opacity .4s ease-out;
+        top: clamp(1.25rem, 2vw, 1.75rem);
+        transition: color 0.15s ease-in, opacity 0.4s ease-out;
         user-select: none;
         z-index: 2;
-        border: 0px;
-        padding: 0px;
+        border: 0;
+        padding: 0;
 
         img {
-            opacity: .75;
-            transition: fill .15s ease-in, opacity .15s ease-in;
+            opacity: 0.75;
+            transition: fill 0.15s ease-in, opacity 0.15s ease-in;
             fill: #dadada;
-            height: 67.5px;
-            padding: 7.5px;
-            width: 67.5px;
+            height: clamp(3.25rem, 4.5vw, 4.25rem);
+            padding: 0.46875rem;
+            width: clamp(3.25rem, 4.5vw, 4.25rem);
             border: 1px solid transparent;
             margin: 0 -1px;
             overflow: visible;
@@ -1077,24 +965,25 @@
             align-items: center;
             background: none;
             border: none;
-            border-radius: 5px;
+            border-radius: 0.3125rem;
             box-shadow: none;
             color: #fff;
             display: flex;
             flex-direction: column;
-            font-size: 22px;
+            font-size: clamp(1.05rem, 1.5vw, 1.375rem);
             font-weight: 400;
             justify-content: center;
-            left: 93.5px;
+            left: clamp(4.25rem, 6vw, 5.85rem);
             margin: 0;
-            opacity: .75;
+            opacity: 0.75;
             padding: 0;
             pointer-events: none;
             position: absolute;
-            top: 28.5px;
-            transition: opacity .15s ease-in;
+            top: 50%;
+            transform: translateY(-50%);
+            transition: opacity 0.15s ease-in;
             white-space: nowrap;
-            letter-spacing: .5px;
+            letter-spacing: 0.03125rem;
         }
 
         &:hover {
@@ -1109,12 +998,8 @@
     .background-video-container {
         .background-video {
             opacity: 1;
-
-            bottom: 0;
-            left: 0;
+            inset: 0;
             position: absolute;
-            right: 0;
-            top: 0;
 
             .bv-layer-1 {
                 position: absolute;
@@ -1143,23 +1028,18 @@
 
         .background-video-cover-image {
             opacity: 1;
-
-            bottom: 0;
-            left: 0;
+            inset: 0;
             position: absolute;
-            right: 0;
-            top: 0;
-
             background-position: 50% 0;
             background-repeat: no-repeat;
             background-size: cover;
-            transition: opacity .5s ease-in-out;
+            transition: opacity 0.5s ease-in-out;
         }
     }
 
     .post-play-background-gradient-left {
         background-color: transparent;
-        background-image: radial-gradient(circle at top left, rgba(0, 0, 0, .7) 0, transparent 33%);
+        background-image: radial-gradient(circle at top left, rgba(0, 0, 0, 0.7) 0, transparent 33%);
         background-repeat: no-repeat;
         bottom: 0;
         left: 0;
@@ -1170,29 +1050,28 @@
 
     .post-play-background-gradient-right {
         background-color: transparent;
-        background-image: radial-gradient(circle at bottom right, rgba(0, 0, 0, .7) 0, transparent 100%);
+        background-image: radial-gradient(circle at bottom right, rgba(0, 0, 0, 0.7) 0, transparent 100%);
         background-repeat: no-repeat;
         bottom: 0;
         left: 0;
         position: absolute;
         top: 0;
-        transition: background-image .5s ease-in-out;
+        transition: background-image 0.5s ease-in-out;
         width: 100%;
     }
 
     .post-play-title-metadata {
-        margin: 0 40px 40px 0;
+        margin: 0 clamp(1.5rem, 2.5vw, 2.5rem) clamp(1.5rem, 2.5vw, 2.5rem) 0;
         transform: scale(1);
         transform-origin: bottom right;
         transition:
-            width .75s ease-in-out .2s,
-            transform .75s ease-in-out .2s;
-        width: 45%;
+            width 0.75s ease-in-out 0.2s,
+            transform 0.75s ease-in-out 0.2s;
+        width: clamp(22rem, 45%, 42rem);
         z-index: 1;
 
         .promoted-video-container {
             max-width: 100%;
-
             align-content: flex-end;
             align-items: flex-start;
             display: flex;
@@ -1206,41 +1085,43 @@
 
                 img {
                     max-width: 100%;
+                    max-height: clamp(8rem, 15vw, 14rem);
+                    object-fit: contain;
                     border: 0;
                 }
             }
 
             .promoted-video-synopsis {
                 opacity: 1;
-
-                font-size: 20px;
-                max-height: 72px;
+                font-size: clamp(0.95rem, 1.35vw, 1.25rem);
+                max-height: 4.5rem;
                 overflow: hidden;
-                transition: opacity .2s ease-in-out, max-height .75s ease-in-out .2s, margin .75s ease-in-out .2s;
+                transition: opacity 0.2s ease-in-out, max-height 0.75s ease-in-out 0.2s, margin 0.75s ease-in-out 0.2s;
                 color: #fff;
                 font-weight: 400;
-                margin: 10px 0;
+                margin: 0.625rem 0;
                 width: 100%;
-                letter-spacing: .5px;
+                letter-spacing: 0.03125rem;
             }
 
             .promoted-video-actions {
                 color: #ccc;
                 display: flex;
-                font-size: 24px;
-                margin: 12px 0;
+                flex-wrap: wrap;
+                gap: 0.625rem;
+                font-size: 1.5rem;
+                margin: 0.75rem 0;
 
                 button {
-                    margin-right: 10px;
                     display: inline-flex;
                     align-items: center;
                     justify-content: center;
                     background-image: none;
-                    font-size: 14.5px;
+                    font-size: 0.90625rem;
                     font-weight: 500;
                     line-height: 1;
-                    padding: 10px 33px;
-                    border-radius: 3px;
+                    padding: 0.625rem clamp(1.25rem, 2.2vw, 2.0625rem);
+                    border-radius: 0.1875rem;
                     box-shadow: none;
                     position: relative;
                     cursor: pointer;
@@ -1253,12 +1134,12 @@
                     span {
                         display: inline-flex;
                         align-items: center;
-                        gap: 8px;
+                        gap: 0.5rem;
                         line-height: 1;
 
                         &::before {
                             content: "\25B6\FE0E";
-                            font-size: 20px;
+                            font-size: 1.25rem;
                             line-height: 1;
                         }
                     }
@@ -1268,7 +1149,7 @@
                     &.is-primary {
                         background-color: #e6e6e6;
                         color: #000;
-                        transition: background-color .3s ease-in-out;
+                        transition: background-color 0.3s ease-in-out;
 
                         &:hover {
                             background-color: #fff;
@@ -1278,21 +1159,21 @@
 
                 .pv-trailer-countdown-button {
                     font-variant-numeric: tabular-nums;
-                    min-width: 167px;
+                    min-width: 10.4375rem;
 
                     &:hover {
                         background-color: rgba(51, 51, 51, 0.85);
                     }
 
                     span {
-                        min-width: 102px;
+                        min-width: 6.375rem;
                     }
                 }
 
                 .pv-more-info-button {
                     span::before {
                         content: "\24D8";
-                        font-size: 18px;
+                        font-size: 1.125rem;
                     }
                 }
 
@@ -1302,11 +1183,11 @@
                     background-color: rgba(51, 51, 51, 0.4);
                     color: #fff;
                     border: none;
-                    transition: background-color .3s ease-in-out;
+                    transition: background-color 0.3s ease-in-out;
 
                     &:hover {
                         background-color: #e6e6e6;
-                        box-shadow: 0 .6vw 1vw -.4vw rgba(0, 0, 0, .35);
+                        box-shadow: 0 0.6vw 1vw -0.4vw rgba(0, 0, 0, 0.35);
                         color: #000;
                         transform: scale(1.05);
                     }
@@ -1320,16 +1201,18 @@
         background-color: transparent;
         box-sizing: border-box;
         display: flex;
-        height: 256px;
-        left: 40px;
-        min-height: 160px;
+        width: clamp(16rem, 26vw, 25.3125rem);
+        height: auto;
+        aspect-ratio: 16 / 9;
+        left: clamp(1.5rem, 2.5vw, 2.5rem);
+        min-height: 9rem;
         position: absolute;
-        top: 140px;
+        top: clamp(6.5rem, 12vh, 8.75rem);
         opacity: 1;
 
         .post-play-rating-wrapper {
             height: 100%;
-            width: 405px;
+            width: 100%;
 
             .post-play-rating-container {
                 align-items: center;
@@ -1340,39 +1223,37 @@
                 height: 100%;
                 position: relative;
                 width: 100%;
-                left: 0px !important;
-                top: 0px !important;
+                left: 0 !important;
+                top: 0 !important;
 
                 .post-play-rating {
                     display: flex;
                     place-content: center space-between;
-
                     align-items: center;
                     background: rgba(0, 0, 0, 0.4);
-                    border-radius: 0px 0px 4px 4px;
+                    border-radius: 0 0 0.25rem 0.25rem;
                     border-bottom: 1px solid rgb(0, 0, 0);
                     border-left: 1px solid rgb(0, 0, 0);
                     border-right: 1px solid rgb(0, 0, 0);
                     border-top: none;
-                    left: 0px;
-                    bottom: -90px;
+                    left: 0;
+                    bottom: -5.5rem;
                     box-sizing: border-box;
                     flex-direction: row;
                     width: 100%;
-                    height: 88px;
-
-                    padding: 0px 10px;
+                    height: 5.5rem;
+                    padding: 0 0.625rem;
                     position: absolute;
                     text-align: left;
                     transition: bottom 400ms cubic-bezier(0.215, 0.61, 0.355, 1);
                     z-index: 2;
 
                     .post-play-title {
-                        font-size: 25px;
+                        font-size: clamp(1.1rem, 1.5vw, 1.5625rem);
                         font-weight: 500;
                         text-shadow: rgb(0, 0, 0) 1px 1px;
                         flex: initial;
-                        margin-right: 14px;
+                        margin-right: 0.875rem;
                         text-overflow: ellipsis;
                         white-space: nowrap;
                         overflow: hidden;
@@ -1390,18 +1271,13 @@
                                 background-color: transparent;
                                 border: 1px solid rgba(255, 255, 255, 0.7);
                                 color: white;
-
-                                padding-left: 8px;
-                                padding-right: 8px;
-
                                 align-items: center;
                                 appearance: none;
                                 cursor: pointer;
                                 display: flex;
-
                                 justify-content: center;
                                 opacity: 1;
-                                padding: 8px;
+                                padding: 0.5rem;
                                 position: relative;
                                 user-select: none;
                                 will-change: background-color, color;
@@ -1410,8 +1286,8 @@
                                 border-radius: 50%;
 
                                 img {
-                                    height: 24px;
-                                    width: 24px;
+                                    height: 1.5rem;
+                                    width: 1.5rem;
                                     display: flex;
                                     align-items: center;
                                     justify-content: center;

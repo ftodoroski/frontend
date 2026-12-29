@@ -1,0 +1,19 @@
+// Breakpoint thresholds (Desktop Web App: 768px minimum)
+
+$bp-mobile-cutoff: 767px; // Below 768px triggers Desktop-Only Fallback
+$bp-tablet: 1024px; // Split-screen windows / small landscape tablets
+$bp-laptop: 1280px; // 13-inch laptops (MacBook Air, 1366px screens)
+$bp-desktop: 1440px; // Baseline
+$bp-ultrawide: 1920px; // 27"+ external monitors & 4K displays
+
+@mixin respond-max($breakpoint) {
+    @media (max-width: $breakpoint) {
+        @content;
+    }
+}
+
+@mixin respond-min($breakpoint) {
+    @media (min-width: $breakpoint) {
+        @content;
+    }
+}

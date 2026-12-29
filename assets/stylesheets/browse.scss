@@ -1,19 +1,12 @@
-// Refactor this to be higher up
-img {
-    border: 0;
-}
+@import './breakpoints';
 
 .browse {
     background-color: #141414;
     position: relative;
     top: 0;
     z-index: 0;
-
-    // height: 1000px;
-    height: 100%;
-
-    // For hiding the overflow of slider
-    overflow-x: hidden;
+    min-height: 100vh;
+    overflow-x: clip;
 }
 
 .volatile-billboard-animations-container {
@@ -26,38 +19,44 @@ img {
     left: 0;
     top: 0;
     right: 0;
-
-    padding-bottom: 40%;  
-    
+    padding-bottom: clamp(24rem, 40%, 44rem);
     background-color: #000;
-
     user-select: none;
+
+    @include respond-max($bp-tablet) {
+        padding-bottom: clamp(22rem, 44%, 30rem);
+    }
 }
 
 .billboard {
     background-color: #000;
-    height: 56.25vw;
+    height: clamp(32rem, 56.25vw, 62rem);
     position: absolute;
     width: 100%;
     z-index: 0;
+
+    @include respond-max($bp-tablet) {
+        height: clamp(26rem, 56.25vw, 36rem);
+    }
 }
 
-.billboard-motion, .fill-container, .billboard-video-player-container {
-        bottom: 0;
-        left: 0;
-        position: absolute;
-        right: 0;
-        top: 0;
+.billboard-motion,
+.fill-container,
+.billboard-video-player-container {
+    bottom: 0;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
 }
 
 .billboard-video-player-container {
     background: #000;
     overflow: hidden;
     z-index: 1;
-
     width: 100%;
     height: 100%;
-    transition: width .3s, height .3s, top .3s, left .3s, opacity .3s;
+    transition: width 0.3s, height 0.3s, top 0.3s, left 0.3s, opacity 0.3s;
 }
 
 .billboard-video-player-section {
@@ -69,6 +68,7 @@ img {
     video {
         width: 100%;
         height: 100%;
+        object-fit: cover;
     }
 }
 
@@ -78,7 +78,6 @@ img {
     position: absolute;
     right: 0;
     top: 0;
-
     z-index: 2;
 }
 
@@ -93,36 +92,44 @@ img {
 .static-hero-image {
     background-position: 50%;
     background-size: cover;
+    object-fit: cover;
     bottom: 0;
     left: 0;
     position: absolute;
     right: 0;
     top: 0;
-    transition: opacity .4s cubic-bezier(.665, .235, .265, .8) 0s;
+    height: 100%;
+    transition: opacity 0.4s cubic-bezier(0.665, 0.235, 0.265, 0.8) 0s;
     width: 100%;
     z-index: 5;
 }
 
 .side-vignette-layer {
-    background: linear-gradient(77deg, rgba(0, 0, 0, .6), transparent 85%);
+    background: linear-gradient(77deg, rgba(0, 0, 0, 0.6), transparent 85%);
     bottom: 0;
     left: 0;
-    opacity: .71;
+    opacity: 0.71;
     position: absolute;
     right: 26.09%;
     top: 0;
-    transition: opacity .5s;
+    transition: opacity 0.5s;
     z-index: 8;
 }
 
 .bottom-vignette-layer {
     background-color: transparent;
-    background-image: linear-gradient(180deg, hsla(0, 0%, 8%, 0) 0, hsla(0, 0%, 8%, .15) 15%, hsla(0, 0%, 8%, .35) 29%, hsla(0, 0%, 8%, .58) 44%, #141414 68%, #141414);
+    background-image: linear-gradient(180deg,
+            hsla(0, 0%, 8%, 0) 0,
+            hsla(0, 0%, 8%, 0.15) 15%,
+            hsla(0, 0%, 8%, 0.35) 29%,
+            hsla(0, 0%, 8%, 0.58) 44%,
+            #141414 68%,
+            #141414);
     background-position: 0 top;
     background-repeat: repeat-x;
     background-size: 100% 100%;
     bottom: -1px;
-    height: 14.7vw;
+    height: clamp(7rem, 14.7vw, 15rem);
     opacity: 1;
     top: auto;
     width: 100%;
@@ -141,16 +148,20 @@ img {
     position: absolute;
     right: 0;
     z-index: 10;
+
+    @include respond-max($bp-tablet) {
+        bottom: 28%;
+    }
 }
 
 .action-button {
-    height: 2.4vw;
-    margin: 0 1.1vw 0 0;
+    height: clamp(2rem, 2.4vw, 2.75rem);
+    width: clamp(2rem, 2.4vw, 2.75rem);
+    margin: 0 clamp(0.65rem, 1.1vw, 1.25rem) 0 0;
     position: relative;
-    width: 2.4vw;
-    align-items: flex-end;
+    align-items: center;
+    justify-content: center;
     display: flex;
-    flex-direction: column;
     font-size: 1.35rem;
 }
 
@@ -158,18 +169,15 @@ img {
     background-color: transparent;
     border: 1px solid rgba(255, 255, 255, 0.7);
     color: white;
-
     align-items: center;
     appearance: none;
     cursor: pointer;
     display: flex;
     justify-content: center;
     opacity: 1;
-    padding: 9px;
+    padding: 0.5rem;
     position: relative;
     user-select: none;
-    word-break: break-word;
-    white-space: nowrap;
     border-radius: 50%;
 
     &:hover {
@@ -178,25 +186,24 @@ img {
 
     &:focus {
         outline: #ffffff solid 2px;
-        outline-offset: 2px
+        outline-offset: 2px;
     }
 }
 
 .volume {
-    height: 19.8px; 
-    width: 19.8px;
+    height: clamp(1rem, 1.3vw, 1.35rem);
+    width: clamp(1rem, 1.3vw, 1.35rem);
 }
 
 .maturity-rating {
     align-items: center;
-    background-color: rgba(51, 51, 51, .6);
-    border: 3px #dcdcdc;
-    border-left-style: solid;
+    background-color: rgba(51, 51, 51, 0.6);
+    border-left: 3px solid #dcdcdc;
     box-sizing: border-box;
     display: flex;
-    font-size: 1.1vw;
-    height: 2.4vw;
-    padding: 0.5vw 3.5vw 0.5vw 0.8vw;
+    font-size: clamp(0.8125rem, 1.1vw, 1.125rem);
+    height: clamp(2rem, 2.4vw, 2.75rem);
+    padding: 0.35rem clamp(1.75rem, 3.5vw, 3.5rem) 0.35rem 0.75rem;
 }
 
 .maturity-number {
@@ -220,60 +227,88 @@ img {
     left: 4%;
     position: absolute;
     top: 0;
-    width: 36%;
+    width: 38%;
+    max-width: 38rem;
     z-index: 10;
+
+    @include respond-max($bp-laptop) {
+        width: 44%;
+    }
+
+    @include respond-max($bp-tablet) {
+        bottom: 26%;
+        width: 52%;
+    }
 }
 
 .logo-text-container {
-    transition: transform 1.5s cubic-bezier(.165, .84, .44, 1);
+    transition: transform 1.5s cubic-bezier(0.165, 0.84, 0.44, 1);
     width: 100%;
 }
 
 .billboard-title {
-    margin-bottom: 1.2vw;
-    min-height: 13.2vw;
+    margin-bottom: clamp(0.75rem, 1.2vw, 1.5rem);
+    min-height: clamp(7rem, 13.2vw, 14rem);
+    display: flex;
+    align-items: flex-end;
     position: relative;
 }
 
-.title-logo{
+.title-logo {
     transform-origin: bottom left;
     width: 100%;
+    max-height: clamp(9rem, 16vw, 18rem);
+    object-fit: contain;
+    object-position: left bottom;
 }
 
 .synopsis {
     color: #fff;
-    font-size: 1.2vw;
+    font-size: clamp(0.875rem, 1.2vw, 1.25rem);
     font-weight: 400;
-    line-height: normal;
-    margin-top: 0.1vw;
+    line-height: 1.4;
+    margin-top: 0.125rem;
     text-shadow: 2px 2px 4px rgb(0 0 0 / 45%);
     width: 100%;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+
+    @include respond-max($bp-tablet) {
+        -webkit-line-clamp: 2;
+        font-size: 0.85rem;
+    }
 }
 
 .billboard-buttons {
     display: flex;
     line-height: 88%;
-    margin-top: 1.5vw;
+    margin-top: clamp(0.875rem, 1.5vw, 1.5rem);
     white-space: nowrap;
     position: relative;
     z-index: 10;
 }
 
-.playlink, .more-info{
-    padding: 9px 27px 9px 21.6px;
-
+.playlink,
+.more-info {
+    padding: 0.5625rem 1.5rem 0.5625rem 1.25rem;
     margin-bottom: 1rem;
-    margin-right: 1rem;
-
+    margin-right: 0.875rem;
     align-items: center;
     border: 0;
-    border-radius: 4px;
+    border-radius: 0.25rem;
     cursor: pointer;
     display: flex;
     justify-content: center;
     opacity: 1;
     position: relative;
     white-space: nowrap;
+
+    @include respond-max($bp-tablet) {
+        padding: 0.45rem 1.1rem 0.45rem 0.95rem;
+        margin-right: 0.65rem;
+    }
 }
 
 .playlink {
@@ -287,12 +322,17 @@ img {
 
 .billboard-button-icon {
     display: block;
-    height: 26.1px;
-    width: 26.1px;
+    height: 1.5rem;
+    width: 1.5rem;
+
+    @include respond-max($bp-tablet) {
+        height: 1.25rem;
+        width: 1.25rem;
+    }
 }
 
 .billboard-button-space {
-    width: 12.6px;
+    width: 0.75rem;
     display: flex;
     height: 100%;
     position: relative;
@@ -300,7 +340,11 @@ img {
 }
 
 .billboard-button-text {
-    font-size: 17.1px;
+    font-size: 1.0625rem;
+
+    @include respond-max($bp-tablet) {
+        font-size: 0.9375rem;
+    }
 }
 
 .more-info {
@@ -313,18 +357,16 @@ img {
 }
 
 .browse .slider-container:nth-child(2) {
-    margin: 1vw 0;
+    margin: 1rem 0 2.5rem;
 }
 
 .slider-container {
     position: relative;
     z-index: 1;
     box-sizing: border-box;
-    margin: 3vw 0;
+    margin: clamp(1.75rem, 3vw, 3rem) 0;
     padding: 0;
-
-    // Look this over
-    transition: transform .54s cubic-bezier(.5, 0, .1, 1) 0s;
+    transition: transform 0.54s cubic-bezier(0.5, 0, 0.1, 1) 0s;
 }
 
 .row-header {
@@ -335,7 +377,7 @@ img {
 .row-content {
     color: #e5e5e5;
     display: inline-block;
-    font-size: 1.4vw;
+    font-size: clamp(1.125rem, 1.4vw, 1.45rem);
     font-weight: 500;
     margin: 0 4% 0.5em;
     min-width: 6em;
@@ -345,7 +387,7 @@ img {
 
 .row-content-title {
     display: table-cell;
-    font-size: 1.4vw;
+    font-size: clamp(1.125rem, 1.4vw, 1.45rem);
     line-height: 1.25vw;
     vertical-align: bottom;
 }
@@ -353,8 +395,6 @@ img {
 .row-container {
     position: relative;
     z-index: 0;
-
-    // There is also a transition prop
 }
 
 .slider {
@@ -365,13 +405,10 @@ img {
 }
 
 .previous-caret-container {
-    // 
-    background: hsla(0, 0%, 8%, .5);
-
-    border-bottom-right-radius: 4px;
-    border-top-right-radius: 4px;
+    background: hsla(0, 0%, 8%, 0.5);
+    border-bottom-right-radius: 0.25rem;
+    border-top-right-radius: 0.25rem;
     left: -2px;
-
     bottom: 0;
     color: #fff;
     display: flex;
@@ -381,17 +418,16 @@ img {
     top: 0;
     width: 4%;
     z-index: 20;
-
-    cursor: pointer
+    cursor: pointer;
 }
 
 .previous-caret-container svg {
     align-self: center;
     display: none;
     height: auto;
-    transition: transform .1s ease-out 0s;
+    transition: transform 0.1s ease-out 0s;
     transform-origin: 45% 50%;
-    width: 37.8px;
+    width: clamp(1.5rem, 2.2vw, 2.375rem);
 
     polyline {
         stroke: white;
@@ -399,22 +435,21 @@ img {
 }
 
 .pagination-indicator {
-
     list-style-type: none;
-    margin: -21.6px 0 10.8px;
+    margin: -1.35rem 0 0.675rem;
     padding: 0;
     position: absolute;
     right: 4%;
     top: 0;
-    font-size: .75vw;
+    font-size: 0.75rem;
     display: none;
 
     li {
         background-color: #4d4d4d;
         display: inline-block;
         height: 2px;
-        margin-left: 1px;
-        width: 10.8px;
+        margin-left: 2px;
+        width: 0.75rem;
     }
 
     li.active {
@@ -429,23 +464,15 @@ img {
 
 .slider-content {
     white-space: nowrap;
-
-    // Testing this one out
-    // transition: transform .75s, ease 0s;
 }
 
 .slider-content.animating {
-    // Pointer events thing is not applying
     pointer-events: none;
-    transition: transform .75s ease 0s;
+    transition: transform 0.75s ease 0s;
 }
 
-
 .slider-item {
-    // min-width 1400px
-    // maybe this needs to be seperate @media
     width: 16.66666667%;
-
     box-sizing: border-box;
     display: inline-block;
     padding: 0 0.2vw;
@@ -471,27 +498,25 @@ img {
     overflow: hidden;
     position: relative;
     width: 100%;
-
     padding: 28.125% 0;
-
-    border-radius: 0.2vw;
+    border-radius: 0.25rem;
 }
 
 .boxart-img {
     cursor: pointer;
-
     bottom: 0;
     left: 0;
     position: absolute;
     right: 0;
     top: 0;
     width: 100%;
-
+    height: 100%;
+    object-fit: cover;
     border: 0;
 }
 
 .fallback-text-container {
-    border-radius: 4px;
+    border-radius: 0.25rem;
     background-color: #222;
     background-image: linear-gradient(transparent, #000);
     bottom: 0;
@@ -504,7 +529,7 @@ img {
     .fallback-text {
         bottom: 0;
         box-sizing: border-box;
-        font-size: 15.3px;
+        font-size: clamp(0.75rem, 1vw, 0.95rem);
         font-weight: 500;
         left: 8%;
         margin: 0;
@@ -515,19 +540,14 @@ img {
         text-align: center;
         text-overflow: ellipsis;
         white-space: nowrap;
-
-        // font-size needs to properly scale based
-        // on screen size
     }
 }
 
 .next-caret-container {
-    background: hsla(0, 0%, 8%, .5);
-
-    border-bottom-left-radius: 4px;
-    border-top-left-radius: 4px;
+    background: hsla(0, 0%, 8%, 0.5);
+    border-bottom-left-radius: 0.25rem;
+    border-top-left-radius: 0.25rem;
     right: 0;
-
     bottom: 0;
     color: #fff;
     display: flex;
@@ -537,23 +557,21 @@ img {
     top: 0;
     width: 4%;
     z-index: 20;
-
-    cursor: pointer
+    cursor: pointer;
 }
 
 .next-caret-container svg {
     align-self: center;
     display: none;
     height: auto;
-    transition: transform .1s ease-out 0s;
+    transition: transform 0.1s ease-out 0s;
     transform-origin: 45% 50%;
-    width: 37.8px;
+    width: clamp(1.5rem, 2.2vw, 2.375rem);
 
     polyline {
         stroke: white;
     }
 }
-
 
 .arrow-row-header {
     display: table-cell;
@@ -563,25 +581,24 @@ img {
         color: #54b9c5;
         cursor: pointer;
         display: inline-block;
-        font-size: .9vw;
-        line-height: .8vw;
-        margin-right: 4px;
-        // margin-right needs to be added conditionally
+        font-size: clamp(0.75rem, 0.9vw, 0.95rem);
+        line-height: 1;
+        margin-right: 0.25rem;
         max-width: 0;
         opacity: 0;
-        transition: max-width 1s, opacity 1s, transform .75s;
+        transition: max-width 1s, opacity 1s, transform 0.75s;
         vertical-align: bottom;
         white-space: nowrap;
     }
 
     .arrow-chevron-container {
         display: none;
-        transition: transform .75s;
-        
+        transition: transform 0.75s;
+
         svg {
             vertical-align: bottom;
             display: inline-block;
-            
+
             polyline {
                 stroke: #54b9c5;
             }
@@ -589,16 +606,7 @@ img {
     }
 }
 
-// Needs to be outside like this when refactoring
-// (No change needed)
 .minimizedChevron {
-    height: 15px;
-    width: 15px;
+    height: 0.9375rem;
+    width: 0.9375rem;
 }
-
-
-
-
-// Better organization needs to done for css 
-// cuz right not the code is all over the place
-// not really following the principles of SCSS

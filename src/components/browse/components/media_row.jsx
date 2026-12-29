@@ -18,6 +18,13 @@ import {
 } from '../utils/program_data_utils'
 import { useHoverIntent } from '../../../hooks/useHoverIntent';
 
+const getItemsInRowForWidth = (width) => {
+    if (width >= 1400) return 6;
+    if (width >= 1100) return 5;
+    if (width >= 850) return 4;
+    return 3;
+};
+
 const MediaRow = ({ genre }) => {
     const navigate = useNavigate();
 
@@ -28,57 +35,51 @@ const MediaRow = ({ genre }) => {
     const [programsByGenre, setProgramsByGenre] = useState({})
     const [sliderHoverStyles, setSliderHoverStyles] = useState({})
 
-    const [reducerSetupDispatchHasRun, setReducerSetupDispatchHasRun] = useState(false)
     const [genreSlidersDetailState, dispatchGenreSlidersDetail] = useReducer(mediaRowReducer, {})
 
     const { handleMouseEnter, handleMouseLeave } = useHoverIntent()
 
     const timerRef = useRef(null);
 
-    const [windowSize, setWindowSize] = useState([
-        window.innerWidth,
-        window.innerHeight,
-    ])
-    const [itemsInRow, setItemsInRow] = useState(null)
+    const [windowWidth, setWindowWidth] = useState(() => window.innerWidth);
+    const itemsInRow = getItemsInRowForWidth(windowWidth);
+    const initializedItemsInRowRef = useRef(null);
+    const prevWatchlistRef = useRef(watchlist);
 
+    // Initialize slider state once programs load, and re-sync only when itemsInRow crosses a breakpoint
     useEffect(() => {
-        if (itemsInRow && !_.isEmpty(programsByGenre) && !reducerSetupDispatchHasRun) {
-            setReducerSetupDispatchHasRun(true)
+        if (
+            itemsInRow &&
+            !_.isEmpty(programsByGenre) &&
+            initializedItemsInRowRef.current !== itemsInRow
+        ) {
+            initializedItemsInRowRef.current = itemsInRow;
 
             dispatchGenreSlidersDetail({
-                type: 'initial_reducer_set_up', 
-                payload: {itemsInRow, programsByGenre, selectInitialProgramsWindow}
-            })
+                type: 'initial_reducer_set_up',
+                payload: { itemsInRow, programsByGenre, selectInitialProgramsWindow },
+            });
         }
-    })
+    }, [itemsInRow, programsByGenre]);
 
+    // Clear any pending carousel slide-animation timers on unmount to prevent memory leaks
     useEffect(() => {
-        // This is where you might want to do that dispatch update
         return () => clearTimeout(timerRef.current);
-    }, [])
+    }, []);
 
-    useEffect(() => {
-        if (windowSize[0] >= 1400) {
-            // And this is when you change the itemsInRow, i guess a good thing would be to
-            // make the initial value null. Will need a component that handles the loading
-            setItemsInRow(6)
-        }
-        // You want to make a conditional for the other widths
-    }, [windowSize])
-
+    // Track viewport width changes to dynamically adjust cards per row
     useEffect(() => {
         const handleWindowResize = () => {
-            setWindowSize([window.innerWidth, window.innerHeight]);
-        }
+            setWindowWidth(window.innerWidth);
+        };
 
         window.addEventListener('resize', handleWindowResize);
-
         return () => {
             window.removeEventListener('resize', handleWindowResize);
-        }
-    })
+        };
+    }, []);
 
-    // Initial build for all genre rows (runs once)
+    // Group, truncate, and shuffle programs by genre once on initial data load
     useEffect(() => {
         if (programs.length > 0 && genres.length > 0 && Object.keys(programsByGenre).length === 0) {
             let grouped = groupProgramsByGenre(genres, programs);
@@ -90,9 +91,14 @@ const MediaRow = ({ genre }) => {
         }
     }, [programs, genres]);
 
-    // Keep 'Watchlist' row synced immediately whenever Redux watchlist changes
+    // Sync the 'Watchlist' row immediately whenever Redux watchlist changes after initial mount
     useEffect(() => {
-        if (programs.length === 0 || Object.keys(programsByGenre).length === 0) return;
+        if (prevWatchlistRef.current === watchlist) return;
+        prevWatchlistRef.current = watchlist;
+
+        if (genre !== 'Watchlist' || !itemsInRow || programs.length === 0 || Object.keys(programsByGenre).length === 0) {
+            return;
+        }
 
         const updatedWatchlistPrograms = matchProgramsToWatchlist(watchlist, programs);
         const updatedProgramsByGenre = {
@@ -102,29 +108,28 @@ const MediaRow = ({ genre }) => {
 
         setProgramsByGenre(updatedProgramsByGenre);
 
-        if (genre === 'Watchlist' && itemsInRow) {
-            dispatchGenreSlidersDetail({
-                type: 'initial_reducer_set_up',
-                payload: {
-                    itemsInRow,
-                    programsByGenre: updatedProgramsByGenre,
-                    selectInitialProgramsWindow,
-                },
-            });
-        }
-    }, [watchlist, programs, genre, itemsInRow]);
+        dispatchGenreSlidersDetail({
+            type: 'initial_reducer_set_up',
+            payload: {
+                itemsInRow,
+                programsByGenre: updatedProgramsByGenre,
+                selectInitialProgramsWindow,
+            },
+        });
+    }, [watchlist, programs, genre, itemsInRow, programsByGenre]);
 
     const sliderItem = (program, idx) => {
         return (
-            <div 
-                key={idx} 
-                className='slider-item' 
+            <div
+                key={idx}
+                className='slider-item'
+                style={{ width: `${100 / itemsInRow}%` }}
                 onMouseEnter={(e) => handleMouseEnter(e, program)}
                 onMouseLeave={() => handleMouseLeave()}
             >
                 <Link to='' className='slider-link'>
                     <div className='boxart-container'>
-                        <img src={program.thumbnail} alt={program.title} className='boxart-img'/>
+                        <img src={program.thumbnail} alt={program.title} className='boxart-img' />
                         <div className='fallback-text-container'>
                             <p className='fallback-text'>{program.title}</p>
                         </div>
@@ -1011,32 +1016,24 @@ const MediaRow = ({ genre }) => {
     }
 
     const handlePagination = () => {
-        const totalItems = genreSlidersDetailState[genre]['totalItems']
-        const itemsInRow = genreSlidersDetailState[genre]['itemsInRow']
-        const lowestVisibleItemIndex = genreSlidersDetailState[genre]['lowestVisibleItemIndex']
+        const rowState = genreSlidersDetailState[genre];
+        if (!rowState) return null;
 
-        const paginationAmount = Math.ceil(totalItems / itemsInRow)
+        const { totalItems, itemsInRow: rowCount, lowestVisibleItemIndex } = rowState;
+        const paginationAmount = Math.ceil(totalItems / rowCount);
 
-        const pagination = (
-            <ul className='pagination-indicator' style={sliderHoverStyles[genre]['displayPagination']}>
+        return (
+            <ul className='pagination-indicator' style={sliderHoverStyles[genre]?.displayPagination}>
                 {Array(paginationAmount).fill(0).map((_, idx) => {
-                    const currentPageNumber = Math.ceil(lowestVisibleItemIndex / itemsInRow)
-                    const isLowestEqualToPageNumber = (currentPageNumber === idx)
-
-                    if (isLowestEqualToPageNumber) {
-                        return (
-                            <li key={idx} className='active'></li>
-                        )
-                    }
+                    const currentPageNumber = Math.ceil(lowestVisibleItemIndex / rowCount);
+                    const isLowestEqualToPageNumber = currentPageNumber === idx;
 
                     return (
-                        <li key={idx}></li>
-                    )
+                        <li key={idx} className={isLowestEqualToPageNumber ? 'active' : ''}></li>
+                    );
                 })}
             </ul>
-        )
-
-        return pagination
+        );
     }
 
     const handleExploreRow = () => {

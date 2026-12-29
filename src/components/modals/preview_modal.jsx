@@ -38,19 +38,20 @@ const PreviewModal = () => {
         top: top,
         left: left,
         opacity: !showState ? 0 : 1,
-        borderRadius: '6px',
+        borderRadius: '0.375rem',
         backgroundColor: 'transparent',
-        boxShadow: 'rgba(0, 0, 0, 0.75) 0px 3px 10px',
-        width: (cardAnchor.width * 1.45),
-        // height: 334,
-        fontSize: '16px',
+        boxShadow: 'rgba(0, 0, 0, 0.75) 0 0.1875rem 0.625rem',
+        width: cardAnchor.width * 1.45,
         color: '#fff',
-        transform: !showState ? `scale(${(cardAnchor.width / ((cardAnchor.width * 1.45)))})` : 'scale(1)',
+        transform: !showState
+            ? `scale(${cardAnchor.width / (cardAnchor.width * 1.45)})`
+            : 'scale(1)',
         transition: 'opacity 117ms linear, transform 117ms linear',
-        transformOrigin: `${getTransformOriginX[alignment]}% 50%`,   
+        transformOrigin: `${getTransformOriginX[alignment]}% 50%`,
         willChange: 'transform',
         overflow: 'hidden',
-    }
+    };
+
     
     const handleMouseLeave = () => { 
         if (document.documentElement.classList.contains('watch-transition-active')) {

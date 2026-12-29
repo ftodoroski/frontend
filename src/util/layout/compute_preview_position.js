@@ -1,14 +1,14 @@
 const computePreviewPosition = (anchorRect) => {
-    let { pageX, pageY, width, height } = anchorRect
+    const { pageX, pageY, width, height } = anchorRect;
 
     // Viewport measurements
-    const viewportWidth = document.documentElement.clientWidth
-    const marginBoundaryFactor = .06
+    const viewportWidth = document.documentElement.clientWidth;
+    const marginBoundaryFactor = 0.06;
 
     const edgeLimits = {
-        left: (viewportWidth * marginBoundaryFactor),
-        right: (viewportWidth * (1 - marginBoundaryFactor))
-    }
+        left: viewportWidth * marginBoundaryFactor,
+        right: viewportWidth * (1 - marginBoundaryFactor),
+    };
 
     // Program geometry
     const program = {
@@ -16,37 +16,41 @@ const computePreviewPosition = (anchorRect) => {
         height,
         top: pageY,
         left: pageX,
-        right: pageX + width
-    }
+        right: pageX + width,
+    };
 
     // Modal layout constants
-    const verticalLiftFactor = .89
-    const horizontalCenteringDivisor = 4.45
-    const modalScaleFactor = 1.45
+    const verticalLiftFactor = 0.89;
+    const horizontalCenteringDivisor = 4.45;
+    const modalScaleFactor = 1.45;
+    const modalWidthEstimate = program.width * modalScaleFactor;
 
-    // Vertical positioning
-    const top = program.top - (program.height * verticalLiftFactor)
+    // Vertical positioning (keep at least 1rem below top edge)
+    const rawTop = program.top - program.height * verticalLiftFactor;
+    const top = Math.max(16, rawTop);
 
     // Horizontal positioning
     let left;
-    let alignment = 'center'
-    const isNearLeftEdge = program.left <= edgeLimits.left
-    const isNearRightEdge = program.right >= edgeLimits.right
+    let alignment = 'center';
+    const isNearLeftEdge = program.left <= edgeLimits.left;
+    const isNearRightEdge = program.right >= edgeLimits.right;
 
     if (isNearLeftEdge) {
-        left = program.left
-        alignment = 'left'
-
+        left = program.left;
+        alignment = 'left';
     } else if (isNearRightEdge) {
-        const modalWidthEstimate = program.width * modalScaleFactor
-        left = program.right - modalWidthEstimate
-        alignment = 'right'
-
+        left = program.right - modalWidthEstimate;
+        alignment = 'right';
     } else {
-        left = program.left - (program.width / horizontalCenteringDivisor)
+        left = program.left - program.width / horizontalCenteringDivisor;
     }
 
-    return { top, left, alignment }
-}
+    // Final safety clamp so modal never clips past viewport edges
+    const minLeft = 16;
+    const maxLeft = Math.max(minLeft, viewportWidth - modalWidthEstimate - 16);
+    left = Math.min(Math.max(left, minLeft), maxLeft);
 
-export default computePreviewPosition
+    return { top, left, alignment };
+};
+
+export default computePreviewPosition;

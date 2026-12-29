@@ -1,3 +1,5 @@
+@import './breakpoints';
+
 @keyframes zoom-fade {
     from {
         transform: scale(1.2);
@@ -10,128 +12,94 @@
     }
 }
 
-@-webkit-keyframes zoom-fade {
-    from {
-        transform: scale(1.2);
-        opacity: 0;
-    }
-
-    to {
-        transform: scale(1);
-        opacity: 1;
-    }
-}
-
-@-moz-keyframes zoom-fade {
-    from {
-        transform: scale(1.2);
-        opacity: 0;
-    }
-
-    to {
-        transform: scale(1);
-        opacity: 1;
-    }
-}
-
 .profile-page-header {
-    height: 63px;
+    height: 4.25rem;
     width: 100%;
-    background-image: linear-gradient(180deg, rgba(0, 0, 0, .7) 10%, transparent);
+    background-image: linear-gradient(180deg, rgba(0, 0, 0, 0.7) 10%, transparent);
     position: absolute;
     z-index: 10;
 }
 
 .profile-page {
-    height: 100vh;
+    min-height: 100vh;
     width: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
+    padding: 4.5rem 2rem 2rem;
+    box-sizing: border-box;
 }
 
 .profile-form {
-    max-width: 88%;
+    max-width: 90%;
     background-color: transparent;
-    animation-name: zoom-fade;
-    animation-duration: 350ms;
-    -webkit-animation-name: zoom-fade;
-    -webkit-animation-duration: 350ms;
-    -moz-animation-name: zoom-fade;
-    -moz-animation-duration: 350ms;
+    animation: zoom-fade 350ms ease-out;
+    text-align: center;
 }
 
 .watching {
     color: #fff;
-    font-size: 3.4vw;
-    font-weight: unset;
-    margin: 30px 0;
+    font-size: clamp(2rem, 3.4vw, 3.25rem);
+    font-weight: 400;
+    margin: 1.5rem 0 2rem;
     text-align: center;
     user-select: none;
-    letter-spacing: .9px;
+    letter-spacing: 0.03rem;
 }
 
 .profile-list {
     list-style-type: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: clamp(1rem, 2vw, 2rem);
+    padding: 0;
+    margin: 0;
 }
 
 .profile {
     display: inline-block;
     vertical-align: top;
     position: relative;
-    width: 10vw;
-    max-width: 180px;
-    min-width: 75.6px;
-}
+    width: clamp(6.5rem, 10vw, 11.25rem);
 
-.profile:hover {
-    cursor: pointer;
+    &:hover {
+        cursor: pointer;
 
-    .profile-icon::after {
-        border-color: #e5e5e5
+        .profile-icon::after {
+            border-color: #e5e5e5;
+        }
+
+        .profile-name {
+            color: #e5e5e5;
+        }
+
+        .profile-icon-add {
+            background-color: #e5e5e5;
+        }
     }
-
-    .profile-name {
-        color: #e5e5e5
-    }
-
-    .profile-icon-add {
-        background-color: #e5e5e5;
-    }
-}
-
-.profile:not(:last-child) {
-    margin: 0 2vw 0 0;
 }
 
 .profile-icon {
-    max-height: 180px;
-    height: 10vw;
-    min-height: 75.6px;
-
-    max-width: 180px;
-    width: 10vw;
-    min-width: 75.6px;
-
+    height: clamp(6.5rem, 10vw, 11.25rem);
+    width: clamp(6.5rem, 10vw, 11.25rem);
     background-color: #333;
     text-decoration: none;
     box-sizing: border-box;
-    border-radius: 4px;
+    border-radius: 0.25rem;
     background-size: cover;
+    background-position: center;
     position: relative;
-}
 
-.profile-icon::after {
-    content: "";
-    display: block;
-    left: 0;
-    position: absolute;
-    right: 0;
-    top: 0;
-    bottom: 0;
-    border: 0.2em solid transparent;
-    border-radius: 4px;
-    box-sizing: border-box;
+    &::after {
+        content: "";
+        display: block;
+        inset: 0;
+        position: absolute;
+        border: 0.2em solid transparent;
+        border-radius: 0.25rem;
+        box-sizing: border-box;
+    }
 }
 
 .profile-icon-add {
@@ -143,26 +111,23 @@
 
 .add {
     color: #808080;
-    height: 7vw;
-    width: 7vw;
+    height: clamp(3.5rem, 6.5vw, 6.5rem);
+    width: clamp(3.5rem, 6.5vw, 6.5rem);
 }
 
-// 
 .edit-mode {
     height: 100%;
     width: 100%;
-
     opacity: 0.5;
     background-color: #333;
     position: absolute;
-    border-radius: 4px;
+    border-radius: 0.25rem;
     z-index: 3;
 }
 
 .svg-icon {
-    height: 23%;
-    width: 23%;
-
+    height: 25%;
+    width: 25%;
     position: absolute;
     top: 50%;
     left: 50%;
@@ -174,10 +139,11 @@
     color: #808080;
     display: block;
     text-align: center;
-    font-size: 1.3vw;
+    font-size: clamp(0.9375rem, 1.3vw, 1.25rem);
     margin: 0.6em 0;
     text-overflow: ellipsis;
     overflow: hidden;
+    white-space: nowrap;
     min-height: 1.8em;
     user-select: none;
 }
@@ -188,58 +154,56 @@
     color: grey;
     cursor: pointer;
     display: block;
-    font-size: 1.2vw;
-    margin: 2em auto;
-    padding: 0.5em 1.5em;
-
+    font-size: clamp(0.9375rem, 1.2vw, 1.15rem);
+    letter-spacing: 0.08em;
+    margin: 2rem auto 0;
+    padding: 0.55em 1.6em;
     position: relative;
     user-select: none;
-}
 
-.manage:hover {
-    color: #e5e5e5;
-    border-color: #e5e5e5;
+    &:hover {
+        color: #e5e5e5;
+        border-color: #e5e5e5;
+    }
 }
 
 .done {
     background: #fff;
-    border: 1px solid grey;
+    border: 1px solid transparent;
     color: black;
     cursor: pointer;
     display: block;
-    font-size: 1.2vw;
-    margin: 2em auto;
-    padding: 0.5em 1.5em;
+    font-size: clamp(0.9375rem, 1.2vw, 1.15rem);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    margin: 2rem auto 0;
+    padding: 0.55em 1.6em;
+
+    &:hover {
+        background: #E50914;
+        color: white;
+    }
 }
 
-.done:hover {
-    background: #E50914;
-    color: white;
-    border: 1px solid transparent;
-}
-
-// Profile Modal
+// Profile Modal (Add / Edit Profile)
 .profile-form-modal {
     width: 100%;
-    position: absolute;
-    height: 100vh;
+    position: fixed;
+    inset: 0;
+    min-height: 100vh;
     background-color: #141414;
     display: flex;
     justify-content: center;
     align-items: center;
+    padding: 2rem;
+    box-sizing: border-box;
     z-index: 9;
 }
 
 .profile-fill-out-form {
-    max-width: 39vw;
-    animation-name: zoom-fade;
-    animation-duration: 350ms;
-    -webkit-animation-name: zoom-fade;
-    -webkit-animation-duration: 350ms;
-    -moz-animation-name: zoom-fade;
-    -moz-animation-duration: 350ms;
-
-    padding-bottom: 7vh;
+    width: min(90vw, 36rem);
+    animation: zoom-fade 350ms ease-out;
+    padding-bottom: 4vh;
 }
 
 .form-heading {
@@ -248,44 +212,39 @@
 
     h1 {
         width: 100%;
-        font-weight: normal;
-        font-size: 3.8vw;
-        letter-spacing: 0.9px;
-        
+        font-weight: 400;
+        font-size: clamp(2.25rem, 3.8vw, 3.5rem);
+        letter-spacing: 0.03rem;
     }
 
     h2 {
         color: #666;
-        font-size: 1.2vw;
-        font-weight: normal;
-        margin: 9px 0;
+        font-size: clamp(1rem, 1.25vw, 1.25rem);
+        font-weight: 400;
+        margin: 0.5rem 0 1rem;
         width: 100%;
     }
 }
 
 .profile-entry {
-    padding: 1em 0px;
+    padding: 1.25rem 0;
     border-top: 1px solid #333;
     border-bottom: 1px solid #333;
     display: flex;
     align-items: center;
+    gap: 1.5rem;
 }
 
 .profile-add-avatar {
-    max-height: 162px;
-    height: 8vw;
-    min-height: 72px;
-
-    max-width: 162px;
-    width: 8vw;
-    min-width: 72px;
-
+    height: clamp(5.5rem, 8vw, 9.5rem);
+    width: clamp(5.5rem, 8vw, 9.5rem);
+    flex-shrink: 0;
     background-color: #333;
     text-decoration: none;
     box-sizing: border-box;
-    border-radius: 4px;
+    border-radius: 0.25rem;
     background-size: cover;
-    margin-right: 1.5vw;
+    background-position: center;
 }
 
 .profile-name-input {
@@ -293,41 +252,43 @@
     border: 1px solid transparent;
     box-sizing: border-box;
     color: #fff;
-    margin: 0 0.8em 0 0;
-    text-indent: 0.1vw;
+    margin: 0;
+    text-indent: 0.25rem;
     outline: none;
-
-    height: 2.5vw;
-    width: 22vw;
-    padding: 1.3%;
+    height: 2.625rem;
+    width: 100%;
+    max-width: 22rem;
+    padding: 0.5rem 0.75rem;
+    font-size: 1rem;
 
     &::placeholder {
         color: #c5c5c5;
     }
 }
 
-.profile-name-error{
+.profile-name-error {
     color: #ea3841;
-    font-size: 1vw;
-    margin: 5.5px 0 0;
-    width: 24rem;
+    font-size: 0.875rem;
+    margin: 0.375rem 0 0;
     display: none;
 }
 
 .profile-form-buttons {
-    margin-top: 18px;
+    margin-top: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
 }
 
 .profile-button {
     background-color: transparent;
     display: inline-block;
-    margin-right: 18px;
-    padding: 0.5em 1.5em;
+    padding: 0.55em 1.6em;
     color: #808080;
     border: 1px solid grey;
     cursor: pointer;
-    font-size: 1.2vw;
-    font-weight: normal;
+    font-size: clamp(0.9375rem, 1.2vw, 1.15rem);
+    font-weight: 500;
 
     &:hover:not(.add-profile, .save-profile) {
         color: #fff;
@@ -335,7 +296,8 @@
     }
 }
 
-.add-profile, .save-profile {
+.add-profile,
+.save-profile {
     background: #fff;
     border: 1px solid #fff;
     color: black;
@@ -347,12 +309,10 @@
     }
 }
 
-// These 2 have to be tested
 p.error-active {
     color: #ea3841;
-    font-size: 1vw;
-    margin: 5.5px 0 0;
-    width: 24rem;
+    font-size: 0.875rem;
+    margin: 0.375rem 0 0;
     display: block;
 }
 
@@ -361,5 +321,5 @@ input.error-active {
 }
 
 .edit-profile-heading {
-    margin-bottom: 18px;
+    margin-bottom: 1rem;
 }

@@ -21,6 +21,7 @@ import WatchlistLimitNotice from './modals/alerts/watchlist_limit_notice';
 import { checkAuthStatus } from '../util/auth_api_util';
 import BackdropBackground from './modals/details_modal/backdrop_background';
 import { useMediaOverlay } from '../features/ui/useMediaOverlay';
+import DesktopOnlyGuard from './common/desktop_only_guard';
 
 const AUTHED_NAV_FOOTER_PATHS = [
     'browse',
@@ -93,7 +94,7 @@ const App = () => {
     }, [location.pathname]);
 
     return (
-        <>
+        <DesktopOnlyGuard>
             {isTooltipOverlayOpen && <TooltipOverlay />}
             <WatchlistLimitNotice />
 
@@ -148,7 +149,7 @@ const App = () => {
 
             {isMediaOverlayOpen && <MediaOverlay />}
             {modalType === 'details' ? <BackdropBackground /> : ''}
-        </>
+        </DesktopOnlyGuard>
     );
 };
 

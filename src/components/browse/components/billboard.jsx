@@ -110,38 +110,38 @@ const Billboard = () => {
     // Put these 3 in their own file
     const defaultWrapperStyle = {
         titleWrapper: {
-            'transform-origin': 'left bottom',
-            'transform': 'scale(1) translate3d(0px, 0px, 0px)',
-            'transition-duration': '1300ms',
-            'transition-delay': '0ms',
+            transformOrigin: 'left bottom',
+            transform: 'scale(1) translate3d(0, 0, 0)',
+            transitionDuration: '1300ms',
+            transitionDelay: '0ms',
         },
         infoWrapper: {
-            'transform': 'translate3d(0px, 0px, 0px)',
-            'transition-duration': '1300ms',
-            'transition-delay': '0ms',
-            'opacity': '1',
-        }
-    }
+            transform: 'translate3d(0, 0, 0)',
+            transitionDuration: '1300ms',
+            transitionDelay: '0ms',
+            opacity: 1,
+        },
+    };
 
     const smallScaleWrapperStyle = {
         titleWrapper: {
-            ' transform-origin': 'left bottom',
-            'transform': 'scale(0.6) translate3d(-190px, 202.5px, 0px)',
-            'transition-duration': '1300ms',
-            'transition-delay': '5000ms',
+            transformOrigin: 'left bottom',
+            transform: 'scale(0.65) translate3d(0, 4.5rem, 0)',
+            transitionDuration: '1300ms',
+            transitionDelay: '5000ms',
         },
         infoWrapper: {
-            'transform': 'translate3d(0px, 61.5px, 0px)',
-            'transition-duration': '1300ms',
-            'transition-delay': '5000ms',
-        }
-    }
+            transform: 'translate3d(0, 3.5rem, 0)',
+            transitionDuration: '1300ms',
+            transitionDelay: '5000ms',
+        },
+    };
 
     const infoSynopsisStyle = {
-        'opacity': '0',
-        'transition-duration': '500ms',
-        'transition-delay': '5000ms',
-    }
+        opacity: 0,
+        transitionDuration: '500ms',
+        transitionDelay: '5000ms',
+    };
 
     // Resize logo and text
     useEffect(() => {
