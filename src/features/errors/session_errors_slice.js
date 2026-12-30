@@ -1,5 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit'
-import { loginSuccess } from '../../util/auth_api_util'
+import { loginSuccess } from '../../utils/auth_api_util'
 
 
 const initialState = ''

@@ -2,11 +2,11 @@ import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { removeErrors, signUpIntentionalError } from '../../features/errors/session_errors_slice';
-import onChangeHandlerInput from '../../util/on_change_handler_input_util';
+import onChangeHandlerInput from '../../utils/on_change_handler_input_util';
 import '../../../assets/stylesheets/session.scss';
 import { ImCheckboxChecked } from 'react-icons/im';
-import { loginSuccess } from '../../util/auth_api_util';
-import { DEMO_CREDENTIALS } from '../../util/credentials_api_testing';
+import { loginSuccess } from '../../utils/auth_api_util';
+import { DEMO_CREDENTIALS } from '../../utils/credentials_api_testing';
 
 const SessionForm = () => {
     const location = useLocation();

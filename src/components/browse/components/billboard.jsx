@@ -7,10 +7,10 @@ import infoIcon from '../../../../assets/images/browse_icons/info_icon.svg';
 import muteVolumeIcon from '../../../../assets/images/browse_icons/mute_volume_icon.svg';
 import volumeOnIcon from '../../../../assets/images/browse_icons/volume_icon.svg';
 import replayIcon from '../../../../assets/images/browse_icons/replay_icon.svg';
-import findProgram from '../../../util/search/find_program';
+import findProgram from '../../../utils/search/find_program';
 import { selectAllPrograms } from '../../../features/entities/programs_slice';
 import { selectCurrentProfile, selectShowcaseId } from '../../../features/auth/auth_slice';
-import { usePixelScrollTrigger } from '../../../util/dom/hooks/usePixelScrollTrigger';
+import { usePixelScrollTrigger } from '../../../utils/dom/hooks/usePixelScrollTrigger';
 import { selectIsMediaOverlayOpen } from '../../../features/ui/media_overlay_slice';
 import { usePlayProgram } from '../../../hooks/usePlayProgram';
 

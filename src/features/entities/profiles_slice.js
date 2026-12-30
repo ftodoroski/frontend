@@ -1,5 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit';
-import { fetchAllProfiles, createProfile, modifyProfile, deleteProfile } from '../../util/profiles_api_util';
+import { fetchAllProfiles, createProfile, modifyProfile, deleteProfile } from '../../utils/profiles_api_util';
 
 const initialState = [];
 

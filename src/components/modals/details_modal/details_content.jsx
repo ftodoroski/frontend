@@ -15,11 +15,11 @@ import {
     selectTargetProgramTitle, 
     selectTargetProgramType 
 } from "../../../features/ui/media_overlay_slice";
-import { formatProgramLength } from '../../../util/ui/format_media_time'
+import { formatProgramLength } from '../../../utils/ui/format_media_time'
 import ClosedCaptionsIcon from '../../../../assets/images/browse_icons/closed_captions_icon.svg'
 import SimilarCard from "./similar_card";
 import DownChevron from '../../../../assets/images/browse_icons/down_chevron.svg'
-import extractGenreNames from "../../../util/mappers/extract_genre_names";
+import extractGenreNames from "../../../utils/mappers/extract_genre_names";
 import { selectAllGenres } from "../../../features/entities/genres_slice";
 import UpChevron from '../../../../assets/images/browse_icons/up_chevron.svg'
 

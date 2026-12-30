@@ -1,7 +1,7 @@
 import React from 'react'
 import { useDispatch } from 'react-redux'
 import { Link, useNavigate } from "react-router-dom"
-import { loginSuccess } from '../../util/auth_api_util'
+import { loginSuccess } from '../../utils/auth_api_util'
 
 
 const HomePage = () => {

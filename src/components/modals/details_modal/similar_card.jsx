@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import TitleCardPlayIcon from '../../../../assets/images/browse_icons/title_card_play_icon.svg'
-import { formatProgramLength } from "../../../util/ui/format_media_time";
-import truncateByWords from "../../../util/ui/truncate_by_words";
+import { formatProgramLength } from "../../../utils/ui/format_media_time";
+import truncateByWords from "../../../utils/ui/truncate_by_words";
 import WatchlistButton from "../../buttons/watchlist_button";
 import { usePlayProgram } from "../../../hooks/usePlayProgram";
 

@@ -13,7 +13,7 @@ import AudioSubtitlesIcon from '../../../assets/images/watch/vp_audio_subtitles_
 import ControlsSpeedIcon from '../../../assets/images/watch/vp_controls_speed_button_icon.svg'
 import FullscreenEnterIcon from '../../../assets/images/watch/vp_fullscreen_enter_icon.svg'
 import FullscreenExitIcon from '../../../assets/images/watch/vp_fullscreen_exit_icon.svg'
-import { formatTimeRemaining } from "../../util/ui/format_media_time.js";
+import { formatTimeRemaining } from "../../utils/ui/format_media_time.js";
 
 
 const InteractiveStage = ({ playback, timeline, audio, stage, program }) => {

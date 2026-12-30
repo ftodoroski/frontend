@@ -1,38 +1,32 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useSelector } from "react-redux";
-import { selectCardAnchor, selectIsMediaOverlayOpen, selectMediaOverlay } from "../../features/ui/media_overlay_slice";
+import { selectCardAnchor } from "../../features/ui/media_overlay_slice";
 import { useMediaOverlay } from "../../features/ui/useMediaOverlay";
-import computePreviewPosition from "../../util/layout/compute_preview_position";
-import '../../../assets/stylesheets/overlays.scss'
+import computePreviewPosition from "../../utils/layout/compute_preview_position";
+import '../../../assets/stylesheets/overlays.scss';
 import PlayerContainer from "./preview_modal/player_container";
 import InfoContainer from "./preview_modal/info_container";
 
-
 const PreviewModal = () => {
-    const cardAnchor = useSelector(selectCardAnchor)
-    const { closeOverlay } = useMediaOverlay()
-    
-    const { top, left, alignment } = computePreviewPosition(cardAnchor)
-    const [showState, setShowState] = useState(false)
-    const [isClosing, setIsClosing] = useState(false)
+    const cardAnchor = useSelector(selectCardAnchor);
+    const { closeOverlay } = useMediaOverlay();
+
+    const { top, left, alignment } = computePreviewPosition(cardAnchor);
+    const [showState, setShowState] = useState(false);
+    const [isClosing, setIsClosing] = useState(false);
 
     const containerRef = useRef(null);
+    const ignoreMouseLeaveUntilRef = useRef(0);
 
-    // Testing
-    const mediaOverlayState = useSelector(selectMediaOverlay)
-    // console.log(mediaOverlayState);
-    
-
-    const getTransformOriginX = { center: 50, left: 0, right: 100 }
+    const getTransformOriginX = { center: 50, left: 0, right: 100 };
 
     useEffect(() => {
         const rafId = requestAnimationFrame(() => {
             setShowState(true);
         });
         return () => cancelAnimationFrame(rafId);
-        
-    }, [])
-    
+    }, []);
+
     const modalStyle = {
         position: 'absolute',
         top: top,
@@ -52,51 +46,37 @@ const PreviewModal = () => {
         overflow: 'hidden',
     };
 
-    
-    const handleMouseLeave = () => { 
+    const handleMouseLeave = () => {
         if (document.documentElement.classList.contains('watch-transition-active')) {
             return;
         }
-        
-        setIsClosing(true)
-        setShowState(false)
-    }
+        if (Date.now() < ignoreMouseLeaveUntilRef.current) {
+            return;
+        }
+
+        setIsClosing(true);
+        setShowState(false);
+    };
 
     const handleTransitionEnd = () => {
-        if (isClosing) closeOverlay()
-    }
+        if (isClosing) closeOverlay();
+    };
 
     return (
-        <div 
+        <div
             ref={containerRef}
-            className="preview-modal-container" 
-            style={modalStyle} 
+            className="preview-modal-container"
+            style={modalStyle}
             onMouseLeave={handleMouseLeave}
             onTransitionEnd={handleTransitionEnd}
         >
             <PlayerContainer />
-            <InfoContainer parentRef={containerRef} />
+            <InfoContainer
+                parentRef={containerRef}
+                ignoreMouseLeaveUntilRef={ignoreMouseLeaveUntilRef}
+            />
         </div>
-    )
-}
+    );
+};
 
-export default PreviewModal
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+export default PreviewModal;

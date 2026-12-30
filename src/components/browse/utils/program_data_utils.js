@@ -1,4 +1,4 @@
-import shuffle from '../../../util/shuffle_array';
+import shuffle from '../../../utils/shuffle_array';
 
 
 const MAX_CROP_AMOUNT = 30

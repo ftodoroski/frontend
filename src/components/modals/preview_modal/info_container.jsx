@@ -1,36 +1,36 @@
 import React, { useEffect } from "react";
-import '../../../../assets/stylesheets/overlays.scss'
-import playIcon from '../../../../assets/images/browse_icons/play_icon.svg'
-import downChevronIcon from '../../../../assets/images/browse_icons/down_chevron.svg'
+import '../../../../assets/stylesheets/overlays.scss';
+import playIcon from '../../../../assets/images/browse_icons/play_icon.svg';
+import downChevronIcon from '../../../../assets/images/browse_icons/down_chevron.svg';
 import { useSelector } from "react-redux";
-import { 
-    selectTargetProgramType, 
-    selectTargetProgramRating, 
-    selectTargetProgramRuntime, 
+import {
+    selectTargetProgramType,
+    selectTargetProgramRating,
+    selectTargetProgramRuntime,
     selectTargetProgramSeasons,
     selectTargetProgramID,
 } from "../../../features/ui/media_overlay_slice";
 import { useTooltipOverlay } from "../../../features/ui/useTooltipOverlay";
 import { useEntityFocus } from "../../../hooks/useEntityFocus";
-import { formatProgramLength } from "../../../util/ui/format_media_time.js";
-import ThumbsRating from '../../buttons/thumbs_rating.jsx'
+import { formatProgramLength } from "../../../utils/ui/format_media_time.js";
+import ThumbsRating from '../../buttons/thumbs_rating.jsx';
 import WatchlistButton from "../../buttons/watchlist_button.jsx";
-import { forceFreezeFrameOverlay } from "../../../util/dom/force_freeze_frame_overlay.js";
+import { forceFreezeFrameOverlay } from "../../../utils/dom/force_freeze_frame_overlay.js";
 import { usePlayProgram } from "../../../hooks/usePlayProgram.js";
 
-const InfoContainer = ({ parentRef }) => {
-    const programID = useSelector(selectTargetProgramID)
-    const programType = useSelector(selectTargetProgramType)
-    const programRating = useSelector(selectTargetProgramRating)
-    const programRuntime = useSelector(selectTargetProgramRuntime)
-    const programSeasons = useSelector(selectTargetProgramSeasons)
+const InfoContainer = ({ parentRef, ignoreMouseLeaveUntilRef }) => {
+    const programID = useSelector(selectTargetProgramID);
+    const programType = useSelector(selectTargetProgramType);
+    const programRating = useSelector(selectTargetProgramRating);
+    const programRuntime = useSelector(selectTargetProgramRuntime);
+    const programSeasons = useSelector(selectTargetProgramSeasons);
 
-    const isMovie = programType === 'Movie' ? true : false
+    const isMovie = programType === 'Movie';
 
-    const { openTooltip, closeTooltip } = useTooltipOverlay()
-    const { transitionPreviewToDetails } = useEntityFocus()
+    const { openTooltip, closeTooltip } = useTooltipOverlay();
+    const { transitionPreviewToDetails } = useEntityFocus();
 
-    const { playProgram } = usePlayProgram()
+    const { playProgram } = usePlayProgram();
 
     useEffect(() => {
         return () => {
@@ -39,13 +39,12 @@ const InfoContainer = ({ parentRef }) => {
     }, []);
 
     const renderProgramType = () => {
-        return programType === 'TvShow' ? <span>Show</span> : <span>Movie</span>
-    }
+        return programType === 'TvShow' ? <span>Show</span> : <span>Movie</span>;
+    };
 
-    // Maybe i can put this in a hook so its reusable 
     const handleMoreInfoButton = () => {
-        const currentScrollY = window.scrollY
-        const rect = parentRef.current.getBoundingClientRect()
+        const currentScrollY = window.scrollY;
+        const rect = parentRef.current.getBoundingClientRect();
 
         forceFreezeFrameOverlay(parentRef.current);
 
@@ -58,45 +57,35 @@ const InfoContainer = ({ parentRef }) => {
 
             width: rect.width,
             height: rect.height,
-        }
-        
-        transitionPreviewToDetails(programID, currentScrollY, anchorPreview)
-    }
+        };
+
+        transitionPreviewToDetails(programID, currentScrollY, anchorPreview);
+    };
 
     return (
-        <div
-            className="preview-modal-info-container"
-        >
-            <div
-                className="preview-modal-metadata-controls-container"
-            >
+        <div className="preview-modal-info-container">
+            <div className="preview-modal-metadata-controls-container">
                 <div className="button-controls">
-                    {/* # Play button */}
-                    <button 
+                    <button
                         className="controls-button-base play"
                         onClick={(e) => playProgram(programID, e)}
                     >
                         <img src={playIcon} alt="Play program" />
                     </button>
-                    
 
-                    {/* # Watchlist button */}
-                    {<WatchlistButton />}
+                    <WatchlistButton ignoreMouseLeaveUntilRef={ignoreMouseLeaveUntilRef} />
 
-                    
-                    {/* Thumbs rating section */}
-                    {<ThumbsRating />}
+                    <ThumbsRating />
 
-                    {/* # More info / Episodes & info button */}
                     <div style={{ marginLeft: 'auto' }}>
-                        <button 
+                        <button
                             className="controls-button-base secondary-button"
                             onMouseEnter={(e) => openTooltip(e, isMovie ? 'More info' : 'Episodes & info')}
                             onMouseLeave={closeTooltip}
                             onClick={handleMoreInfoButton}
                         >
-                            <img 
-                                src={downChevronIcon} 
+                            <img
+                                src={downChevronIcon}
                                 alt="More info"
                             />
                         </button>
@@ -121,21 +110,7 @@ const InfoContainer = ({ parentRef }) => {
                 </div>
             </div>
         </div>
-    )
-}
+    );
+};
 
-export default InfoContainer
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+export default InfoContainer;

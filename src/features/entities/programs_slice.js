@@ -1,6 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit'
-import { fetchAllPrograms, fetchProgram, fetchSearchedPrograms } from '../../util/programs_api_util'
-import { fetchWatchlistPrograms } from '../../util/watchlist_api_util'
+import { fetchAllPrograms, fetchProgram, fetchSearchedPrograms } from '../../utils/programs_api_util'
+import { fetchWatchlistPrograms } from '../../utils/watchlist_api_util'
 
 
 const initialState = {}

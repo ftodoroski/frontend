@@ -5,9 +5,9 @@ import { detailsTransitionCompleted, selectMediaOverlay, selectTargetElement } f
 import { useDispatch, useSelector } from "react-redux";
 import { scrollReset, scrollUpdated } from "../features/ui/scroll_slice";
 import { selectAllPrograms } from "../features/entities/programs_slice";
-import { generateSuggestedPrograms } from "../util/recommendations/recommendation_engine";
-import findProgram from "../util/search/find_program";
-import { lockScreenView, unlockScreenView } from "../util/dom/screen_lock";
+import { generateSuggestedPrograms } from "../utils/recommendations/recommendation_engine";
+import findProgram from "../utils/search/find_program";
+import { lockScreenView, unlockScreenView } from "../utils/dom/screen_lock";
 import { flushSync } from "react-dom";
 
 export function useEntityFocus() {

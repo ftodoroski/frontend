@@ -3,9 +3,9 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { closeModal, selectProfileManagerOverlay } from '../../features/ui/profile_manager_overlay_slice';
 import '../../../assets/stylesheets/profile.scss';
-import onChangeHandlerInput from '../../util/on_change_handler_input_util';
+import onChangeHandlerInput from '../../utils/on_change_handler_input_util';
 import BACKGROUNDS from '../../../assets/images/profile_icons/profile_icons';
-import { createProfile, modifyProfile } from '../../util/profiles_api_util';
+import { createProfile, modifyProfile } from '../../utils/profiles_api_util';
 import { currentProfile, selectCurrentUserId } from '../../features/auth/auth_slice';
 import { selectAllProfiles } from '../../features/entities/profiles_slice';
 

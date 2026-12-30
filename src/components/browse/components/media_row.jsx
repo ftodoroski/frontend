@@ -4,9 +4,9 @@ import { useLocation, useNavigate, Link } from 'react-router-dom';
 import '../../../../assets/stylesheets/browse.scss'
 import { GrNext, GrFormNext, GrPrevious } from 'react-icons/gr'
 import _ from 'lodash';
-import returnRemainder from '../../../util/browse/return_remainder'
-import isDivisible from '../../../util/browse/is_divisible'
-import isUnderTransitionThreshold from '../../../util/browse/is_under_transition_threshold'
+import returnRemainder from '../../../utils/browse/return_remainder'
+import isDivisible from '../../../utils/browse/is_divisible'
+import isUnderTransitionThreshold from '../../../utils/browse/is_under_transition_threshold'
 import { selectAllPrograms } from '../../../features/entities/programs_slice';
 import { selectAllGenres } from '../../../features/entities/genres_slice';
 import { selectWatchlist } from '../../../features/entities/watchlist_slice';
@@ -121,7 +121,7 @@ const MediaRow = ({ genre }) => {
     const sliderItem = (program, idx) => {
         return (
             <div
-                key={idx}
+                key={`${program.id}-${idx}`}
                 className='slider-item'
                 style={{ width: `${100 / itemsInRow}%` }}
                 onMouseEnter={(e) => handleMouseEnter(e, program)}
@@ -1055,7 +1055,7 @@ const MediaRow = ({ genre }) => {
     };
 
     return (
-        <div className="slider-container">
+        <div className="slider-container" data-row-genre={genre}>
             <h2
                 className="row-header"
                 onMouseEnter={handleGenreHeaderHoverEnter}

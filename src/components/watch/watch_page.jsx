@@ -3,14 +3,14 @@ import VideoPlayer from "./video_player";
 import '../../../assets/stylesheets/watch.scss';
 import AppDataOrchestrator from "../browse/components/app_data_orchestrator";
 import { useNavigate, useParams } from "react-router-dom";
-import findProgram from "../../util/search/find_program";
-import getRandomProgram from "../../util/recommendations/get_random_program";
+import findProgram from "../../utils/search/find_program";
+import getRandomProgram from "../../utils/recommendations/get_random_program";
 import AnimeflixPreroll from "../../../assets/animations/AnimeflixPreroll";
 import { useDispatch, useSelector } from "react-redux";
 import { selectAllPrograms } from "../../features/entities/programs_slice";
 import { selectIsMediaOverlayOpen } from "../../features/ui/media_overlay_slice";
 import { useMediaOverlay } from "../../features/ui/useMediaOverlay";
-import { unlockScreenView } from "../../util/dom/screen_lock";
+import { unlockScreenView } from "../../utils/dom/screen_lock";
 import { scrollReset } from "../../features/ui/scroll_slice";
 import PostPlayView from "./PostPlayView";
 

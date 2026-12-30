@@ -3,7 +3,7 @@ import {
     fetchWatchlistPrograms,
     addProgramToWatchlist,
     deleteProgramFromWatchlist,
-} from '../../util/watchlist_api_util';
+} from '../../utils/watchlist_api_util';
 import { logoutProfile } from '../auth/auth_slice';
 
 const initialState = [];

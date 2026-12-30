@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { selectModalType } from '../features/ui/media_overlay_slice';
 import { useDispatch, useSelector } from 'react-redux';
 import { useMediaOverlay } from '../features/ui/useMediaOverlay';
-import { unlockScreenView } from '../util/dom/screen_lock';
+import { unlockScreenView } from '../utils/dom/screen_lock';
 import { scrollReset } from '../features/ui/scroll_slice';
 import '../../assets/stylesheets/watch_launch_transition.scss';
 

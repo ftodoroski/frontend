@@ -1,9 +1,9 @@
 import React, { useEffect, useRef } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { fetchAllPrograms } from '../../../util/programs_api_util';
-import { fetchGenres } from '../../../util/genres_api_util';
+import { fetchAllPrograms } from '../../../utils/programs_api_util';
+import { fetchGenres } from '../../../utils/genres_api_util';
 import { selectCurrentProfile } from '../../../features/auth/auth_slice';
-import { fetchWatchlistPrograms } from '../../../util/watchlist_api_util';
+import { fetchWatchlistPrograms } from '../../../utils/watchlist_api_util';
 import { selectAllPrograms } from '../../../features/entities/programs_slice';
 import { selectAllGenres } from '../../../features/entities/genres_slice';
 import { selectWatchlist } from '../../../features/entities/watchlist_slice';

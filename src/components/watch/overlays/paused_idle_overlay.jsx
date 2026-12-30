@@ -1,6 +1,6 @@
 import React from "react";
 import '../../../../assets/stylesheets/watch.scss'
-import { formatRuntime } from "../../../util/ui/format_media_time";
+import { formatRuntime } from "../../../utils/ui/format_media_time";
 
 const PausedIdleOverlay = ({ program }) => {
     return (

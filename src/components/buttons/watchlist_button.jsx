@@ -8,13 +8,13 @@ import { useMediaOverlay } from "../../features/ui/useMediaOverlay";
 import { selectWatchlist } from "../../features/entities/watchlist_slice";
 import { selectCurrentProfile } from "../../features/auth/auth_slice";
 import { selectMediaOverlay, selectModalType } from "../../features/ui/media_overlay_slice";
-import { addProgramToWatchlist, deleteProgramFromWatchlist } from "../../util/watchlist_api_util";
+import { addProgramToWatchlist, deleteProgramFromWatchlist } from "../../utils/watchlist_api_util";
 import { watchlistLimitReached } from "../../features/errors/watchlist_errors_slice";
 import '../../../assets/stylesheets/overlays.scss';
 
 const MAX_WATCHLIST_ITEMS = 20;
 
-const WatchlistButton = ({ programId: propProgramId }) => {
+const WatchlistButton = ({ programId: propProgramId, ignoreMouseLeaveUntilRef }) => {
     const dispatch = useDispatch();
     const location = useLocation();
     const { openTooltip, closeTooltip } = useTooltipOverlay();
@@ -44,10 +44,21 @@ const WatchlistButton = ({ programId: propProgramId }) => {
 
         if (!activeProgramId || !currentProfile?.id) return;
 
+        const isFromWatchlistRow = Boolean(
+            mediaOverlay?.targetElement?.closest?.('[data-row-genre="Watchlist"]')
+        );
+        const shouldClosePreviewOnRemove =
+            modalType === 'preview' &&
+            (location.pathname === '/watchlist' || isFromWatchlistRow);
+
+        if (modalType === 'preview' && !shouldClosePreviewOnRemove && ignoreMouseLeaveUntilRef) {
+            ignoreMouseLeaveUntilRef.current = Date.now() + 400;
+        }
+
         if (inWatchlist) {
             dispatch(deleteProgramFromWatchlist(existingEntry.id));
 
-            if (location.pathname === '/watchlist' && modalType === 'preview') {
+            if (shouldClosePreviewOnRemove) {
                 closeOverlay();
             }
             return;

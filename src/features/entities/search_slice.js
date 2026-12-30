@@ -1,5 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit'
-import { fetchSearchedPrograms } from '../../util/programs_api_util'
+import { fetchSearchedPrograms } from '../../utils/programs_api_util'
 
 const initialState = []
 

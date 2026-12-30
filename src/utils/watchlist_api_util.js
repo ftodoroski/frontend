@@ -3,7 +3,7 @@ import api from "../api/client";
 
 
 export const fetchWatchlistPrograms = createAsyncThunk('programs/receiveWatchlistPrograms', async (profileId) => {
-    const response = await api.get(`/api/watchlist?profile_id=${profileId}`)
+    const response = await api.get(`/api/watchlist/?profile_id=${profileId}`)
     return response.data
 })
 

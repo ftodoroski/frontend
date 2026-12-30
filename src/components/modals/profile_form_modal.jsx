@@ -1,7 +1,7 @@
 import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { closeModal, selectProfileManagerOverlay } from '../../features/ui/profile_manager_overlay_slice';
-import ProfileForm from '../session_form/profile_form';
+import ProfileForm from '../session/profile_form';
 import '../../../assets/stylesheets/profile.scss';
 
 const ProfileFormModal = ({ onNotify }) => {

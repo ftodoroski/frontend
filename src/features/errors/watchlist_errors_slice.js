@@ -1,5 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit'
-import { fetchWatchlistPrograms, addProgramToWatchlist, deleteProgramFromWatchlist } from '../../util/watchlist_api_util'
+import { fetchWatchlistPrograms, addProgramToWatchlist, deleteProgramFromWatchlist } from '../../utils/watchlist_api_util'
 
 
 const initialState = ''

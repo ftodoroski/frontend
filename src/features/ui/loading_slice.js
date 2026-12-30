@@ -1,5 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit';
-import { fetchAllPrograms } from '../../util/programs_api_util';
+import { fetchAllPrograms } from '../../utils/programs_api_util';
 
 const initialState = {
     programsLoading: false,

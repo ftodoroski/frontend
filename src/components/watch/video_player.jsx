@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useMatch } from 'react-router-dom';
 import '../../../assets/stylesheets/watch.scss';
-import findProgram from "../../util/search/find_program";
+import findProgram from "../../utils/search/find_program";
 import { selectAllPrograms } from "../../features/entities/programs_slice";
 import PausedIdleOverlay from "./overlays/paused_idle_overlay.jsx";
 import RatingAdvisory from "./rating_advisory.jsx";

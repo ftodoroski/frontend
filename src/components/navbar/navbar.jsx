@@ -18,8 +18,8 @@ import transferProfileIcon from '../../../assets/images/dropdown_menu_icons/tran
 import accountIcon from '../../../assets/images/dropdown_menu_icons/account_icon.svg';
 import helpIcon from '../../../assets/images/dropdown_menu_icons/help_icon.svg';
 import { selectAllProfiles } from '../../features/entities/profiles_slice';
-import { fetchAllProfiles } from '../../util/profiles_api_util';
-import { fetchWatchlistPrograms } from '../../util/watchlist_api_util';
+import { fetchAllProfiles } from '../../utils/profiles_api_util';
+import { fetchWatchlistPrograms } from '../../utils/watchlist_api_util';
 import { selectModalType } from '../../features/ui/media_overlay_slice';
 
 const MAX_SEARCH_LENGTH = 80;

@@ -1,5 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit'
-import { fetchGenres } from '../../util/genres_api_util'
+import { fetchGenres } from '../../utils/genres_api_util'
 
 const initialState = {}
 

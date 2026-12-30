@@ -7,7 +7,7 @@ import MuteSoundIcon from '../../../../assets/images/browse_icons/mute_volume_ic
 import VolumeIcon from '../../../../assets/images/browse_icons/volume_icon.svg'
 import ThumbsRating from "../../buttons/thumbs_rating";
 import WatchlistButton from "../../buttons/watchlist_button";
-import { usePixelScrollTrigger } from "../../../util/dom/hooks/usePixelScrollTrigger";
+import { usePixelScrollTrigger } from "../../../utils/dom/hooks/usePixelScrollTrigger";
 import { usePlayProgram } from "../../../hooks/usePlayProgram";
 
 const Billboard = () => {

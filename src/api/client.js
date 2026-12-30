@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { normalizeApiError } from '../util/api_error_handler';
+import { normalizeApiError } from '../utils/api_error_handler';
 import { setAppError } from '../features/errors/app_errors_slice';
 
 const api = axios.create({

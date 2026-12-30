@@ -1,6 +1,6 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
-import { TEMP_CONFIG } from '../util/credentials_api_testing'
+import { TEMP_CONFIG } from '../utils/credentials_api_testing'
 import api from "../api/client";
 
 

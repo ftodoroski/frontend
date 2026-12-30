@@ -2,7 +2,7 @@ import { createSlice } from '@reduxjs/toolkit'
 
 
 const initialState = {
-    isOpen: false, 
+    isOpen: false,
     isMuted: true,
     status: 'idle', // 'idle' | 'preparing' | 'open'
     isTransitionFinished: false,
@@ -22,11 +22,11 @@ const mediaOverlaySlice = createSlice({
         previewOpened: (state, action) => {
             const { anchorCard, ...restOfPayload } = action.payload;
 
-            return { 
-                ...state, 
-                ...restOfPayload, 
+            return {
+                ...state,
+                ...restOfPayload,
                 layoutAnchors: {
-                    ...state.layoutAnchors, 
+                    ...state.layoutAnchors,
                     card: anchorCard
                 },
             }
@@ -41,7 +41,7 @@ const mediaOverlaySlice = createSlice({
                 status: 'preparing',
                 isTransitionFinished: false,
                 layoutAnchors: {
-                    ...state.layoutAnchors, 
+                    ...state.layoutAnchors,
                     preview: anchorPreview
                 },
             }
@@ -54,7 +54,7 @@ const mediaOverlaySlice = createSlice({
         },
         closed: () => {
             return initialState
-        }, 
+        },
     },
 })
 
@@ -94,9 +94,3 @@ export const selectSuggestedPrograms = state => state.ui.mediaOverlay.suggestedP
 export const selectTargetElement = state => state.ui.mediaOverlay.targetElement
 
 export const selectMediaOverlay = state => state.ui.mediaOverlay
-
-
-
-
-
-

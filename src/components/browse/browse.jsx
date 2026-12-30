@@ -13,7 +13,7 @@ import { selectAllGenres } from '../../features/entities/genres_slice';
 import { selectCurrentProfile } from '../../features/auth/auth_slice';
 import { selectCardAnchor, selectIsMediaOverlayOpen, selectModalType } from '../../features/ui/media_overlay_slice';
 import { scrollUpdated, selectScrollY } from '../../features/ui/scroll_slice';
-import findProgram from '../../util/search/find_program';
+import findProgram from '../../utils/search/find_program';
 
 const MAX_LOADER_WAIT_MS = 2500;
 const LOADER_FADE_MS = 300;
