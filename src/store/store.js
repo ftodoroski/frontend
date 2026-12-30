@@ -1,17 +1,21 @@
-import { combineReducers, configureStore } from '@reduxjs/toolkit'
-import { reducers } from '../features/root_reducer'
+import { combineReducers, configureStore } from '@reduxjs/toolkit';
+import { reducers } from '../features/root_reducer';
+import { attachApiInterceptors } from '../api/client';
 
-
-const appReducer = combineReducers(reducers)
+const appReducer = combineReducers(reducers);
 
 const rootReducer = (state, action) => {
     if (action.type === 'SIGN_OUT') {
-        state = undefined
+        state = undefined;
     }
 
-    return appReducer(state, action)
-}
+    return appReducer(state, action);
+};
 
-export default configureStore({
+const store = configureStore({
     reducer: rootReducer,
-})
+});
+
+attachApiInterceptors(store);
+
+export default store;

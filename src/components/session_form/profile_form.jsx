@@ -2,69 +2,87 @@ import React, { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { closeModal, selectProfileManagerOverlay } from '../../features/ui/profile_manager_overlay_slice';
-import '../../../assets/stylesheets/profile.scss'
+import '../../../assets/stylesheets/profile.scss';
 import onChangeHandlerInput from '../../util/on_change_handler_input_util';
-import BACKGROUNDS from '../../../assets/images/profile_icons/profile_icons'
-import { createProfile, modifyProfile, deleteProfile } from '../../util/profiles_api_util';
+import BACKGROUNDS from '../../../assets/images/profile_icons/profile_icons';
+import { createProfile, modifyProfile } from '../../util/profiles_api_util';
 import { currentProfile, selectCurrentUserId } from '../../features/auth/auth_slice';
 import { selectAllProfiles } from '../../features/entities/profiles_slice';
 
+const MAX_PROFILES = 3;
 
-const ProfileForm = () => {
-    const [name, setName] = useState('')
-    const [errorActive, setErrorActive] = useState('')
-    const profileOverlay = useSelector(selectProfileManagerOverlay)
-    const userId = useSelector(selectCurrentUserId)
-    const profiles = useSelector(selectAllProfiles)
-    const navigate = useNavigate()
-    const dispatch = useDispatch()
+const capitalizeFirstLetter = (str) => {
+    const trimmed = str.trim();
+    if (!trimmed) return '';
+    return trimmed.charAt(0).toUpperCase() + trimmed.slice(1);
+};
 
-    const { profile, icon} = profileOverlay
-    const formType = profileOverlay.type === 'newProfile' ? 'new' : 'edit'
+const ProfileForm = ({ onNotify }) => {
+    const [name, setName] = useState('');
+    const [errorActive, setErrorActive] = useState('');
+    const profileOverlay = useSelector(selectProfileManagerOverlay);
+    const userId = useSelector(selectCurrentUserId);
+    const profiles = useSelector(selectAllProfiles);
+    const navigate = useNavigate();
+    const dispatch = useDispatch();
+
+    const { profile, icon } = profileOverlay;
+    const formType = profileOverlay.type === 'newProfile' ? 'new' : 'edit';
 
     useEffect(() => {
-        if (formType === 'edit') {
-            setName(profile.name)
+        if (formType === 'edit' && profile?.name) {
+            setName(profile.name);
         }
-    }, [])
-
-    const handleNameValidation = () => {
-        isNameValid() ? setErrorActive('') : setErrorActive('error-active') 
-    }
+    }, [formType, profile]);
 
     const isNameValid = () => {
-        return (name !== '' && isNaN(name[0])) ? true : false
-    }
+        const trimmed = name.trim();
+        return trimmed !== '' && isNaN(trimmed[0]);
+    };
 
-    const handleSubmit = e => {
-        e.preventDefault()
-    
+    const handleNameValidation = () => {
+        isNameValid() ? setErrorActive('') : setErrorActive('error-active');
+    };
+
+    const handleSubmit = (e) => {
+        e.preventDefault();
+
         if (!isNameValid()) {
-            handleNameValidation()
-        } else if (formType === 'edit') {
-
-            dispatch(modifyProfile({name, profileId: profile.id}))
-            dispatch(closeModal())
-        } else {
-            dispatch(createProfile({name, user: userId})).then((res) => {
-                const profile = res.payload
-
-                dispatch(currentProfile(profile))
-                navigate('/browse')
-            })
-            dispatch(closeModal())
+            handleNameValidation();
+            return;
         }
-    }
 
-    const handleDelete = e => {
-        e.preventDefault()
+        const formattedName = capitalizeFirstLetter(name);
 
-        dispatch(deleteProfile(profile.id))
-        dispatch(closeModal())
-    }
+        if (formType === 'edit') {
+            dispatch(modifyProfile({ name: formattedName, profileId: profile.id }));
+            dispatch(closeModal());
+            return;
+        }
+
+        if (profiles.length >= MAX_PROFILES) {
+            onNotify?.('Maximum of 3 profiles reached. Unable to create another profile.');
+            dispatch(closeModal());
+            return;
+        }
+
+        dispatch(createProfile({ name: formattedName, user: userId })).then((res) => {
+            const created = res.payload;
+            if (created) {
+                dispatch(currentProfile(created));
+                navigate('/browse');
+            }
+        });
+        dispatch(closeModal());
+    };
+
+    const handleDelete = (e) => {
+        e.preventDefault();
+        onNotify?.('Deleting profiles is disabled on this demo account.');
+    };
 
     const renderForm = () => {
-        if (formType == 'new') {
+        if (formType === 'new') {
             return (
                 <>
                     {/* 1 */}
@@ -76,13 +94,14 @@ const ProfileForm = () => {
                     {/* 2 */}
                     <div className='form-container'>
                         <div className='profile-entry'>
-                            <div className='profile-add-avatar' style={{ backgroundImage: `url('${BACKGROUNDS[icon]}')` }}>
-                                
-                            </div>
+                            <div
+                                className='profile-add-avatar'
+                                style={{ backgroundImage: `url('${BACKGROUNDS[icon]}')` }}
+                            />
 
                             <div className='profile-add-name-container'>
-                                <input 
-                                    type="text" 
+                                <input
+                                    type="text"
                                     value={name}
                                     placeholder='Name'
                                     className={`profile-name-input ${errorActive}`}
@@ -97,14 +116,14 @@ const ProfileForm = () => {
                         </div>
 
                         <div className='profile-form-buttons'>
-                            <button 
+                            <button
                                 className='add-profile profile-button'
                                 onClick={handleSubmit}
                             >
                                 Continue
                             </button>
 
-                            <button 
+                            <button
                                 className='cancel profile-button'
                                 onClick={() => dispatch(closeModal())}
                             >
@@ -113,72 +132,70 @@ const ProfileForm = () => {
                         </div>
                     </div>
                 </>
-            )
-        } else {
-            return (
-                <>
-                    {/* 1 */}
-                    <div className='form-heading'>
-                        <h1 className='edit-profile-heading'>Edit Profile</h1>
-                    </div>
-                
-                    {/* 2 */}
-                    <div className='form-container'>
-                        <div className='profile-entry'>
-                            <div className='profile-add-avatar' style={{ backgroundImage: `url('${BACKGROUNDS[icon]}')` }}>
-                                
-                            </div>
-
-                            <div className='profile-add-name-container'>
-                                <input 
-                                    type="text"
-                                    value={name}
-                                    placeholder='Name'
-                                    className={`profile-name-input ${errorActive}`}
-                                    onBlur={handleNameValidation}
-                                    onChange={onChangeHandlerInput(setName)}
-                                />
-                                <p className={`profile-name-error ${errorActive}`}>
-                                    Please enter a name
-                                </p>
-                            </div>
-                        </div>
-
-                        <div className='profile-form-buttons'>
-                            <button
-                                className='save-profile profile-button'
-                                onClick={handleSubmit}
-                            >
-                                Save
-                            </button>
-
-                            <button
-                                className='cancel profile-button'
-                                onClick={() => dispatch(closeModal())}
-                            >
-                                Cancel
-                            </button>
-
-                            {profiles.length > 1 ? (
-                                <button
-                                    className='delete profile-button'
-                                    onClick={handleDelete}
-                                >
-                                    Delete
-                                </button>
-                            ): (
-                                ''
-                            )}
-                        </div>
-                    </div>
-                </>
-            )
+            );
         }
-    }
 
-    return (
-        renderForm()
-    )
-}
+        return (
+            <>
+                {/* 1 */}
+                <div className='form-heading'>
+                    <h1 className='edit-profile-heading'>Edit Profile</h1>
+                </div>
 
-export default ProfileForm
+                {/* 2 */}
+                <div className='form-container'>
+                    <div className='profile-entry'>
+                        <div
+                            className='profile-add-avatar'
+                            style={{ backgroundImage: `url('${BACKGROUNDS[icon]}')` }}
+                        />
+
+                        <div className='profile-add-name-container'>
+                            <input
+                                type="text"
+                                value={name}
+                                placeholder='Name'
+                                className={`profile-name-input ${errorActive}`}
+                                autoFocus
+                                onBlur={handleNameValidation}
+                                onChange={onChangeHandlerInput(setName)}
+                            />
+                            <p className={`profile-name-error ${errorActive}`}>
+                                Please enter a name
+                            </p>
+                        </div>
+                    </div>
+
+                    <div className='profile-form-buttons'>
+                        <button
+                            className='save-profile profile-button'
+                            onClick={handleSubmit}
+                        >
+                            Save
+                        </button>
+
+                        <button
+                            className='cancel profile-button'
+                            onClick={() => dispatch(closeModal())}
+                        >
+                            Cancel
+                        </button>
+
+                        {profiles.length > 1 && (
+                            <button
+                                className='delete profile-button'
+                                onClick={handleDelete}
+                            >
+                                Delete
+                            </button>
+                        )}
+                    </div>
+                </div>
+            </>
+        );
+    };
+
+    return renderForm();
+};
+
+export default ProfileForm;

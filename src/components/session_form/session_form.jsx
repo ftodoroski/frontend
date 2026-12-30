@@ -3,71 +3,66 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { removeErrors, signUpIntentionalError } from '../../features/errors/session_errors_slice';
 import onChangeHandlerInput from '../../util/on_change_handler_input_util';
-import '../../../assets/stylesheets/session.scss'
-import { ImCheckboxChecked } from 'react-icons/im'
+import '../../../assets/stylesheets/session.scss';
+import { ImCheckboxChecked } from 'react-icons/im';
 import { loginSuccess } from '../../util/auth_api_util';
-
+import { DEMO_CREDENTIALS } from '../../util/credentials_api_testing';
 
 const SessionForm = () => {
-    const location = useLocation()
-    const navigate = useNavigate()
-    const store = useSelector(state => state)
-    const dispatch = useDispatch()
+    const location = useLocation();
+    const navigate = useNavigate();
+    const store = useSelector((state) => state);
+    const dispatch = useDispatch();
 
-    const [email, setEmail] = useState('')
-    const [password, setPassword] = useState('')
-    const [emailCaption, setEmailCaption] = useState('deactivated')
-    const [passwordCaption, setPasswordCaption] = useState('deactivated')
+    const [email, setEmail] = useState('');
+    const [password, setPassword] = useState('');
+    const [emailCaption, setEmailCaption] = useState('deactivated');
+    const [passwordCaption, setPasswordCaption] = useState('deactivated');
 
-    const currentPath = location.pathname
-    const sessionErrorText = store.errors.session
-    const authActionText = currentPath === '/login' ? 'Sign In' : 'Sign Up'
+    const currentPath = location.pathname;
+    const sessionErrorText = store.errors.session;
+    const authActionText = currentPath === '/login' ? 'Sign In' : 'Sign Up';
 
-    const handleBlur = fieldName => e => {
-        e.preventDefault()
-        
+    const handleBlur = (fieldName) => (e) => {
+        e.preventDefault();
+
         if (fieldName === 'email') {
             if (email === '' || !email.includes('@')) {
-                setEmailCaption('active')
+                setEmailCaption('active');
             } else {
-                setEmailCaption('deactivated')
+                setEmailCaption('deactivated');
             }
         } else if (fieldName === 'password') {
             if (password === '' || password.length < 6) {
-                setPasswordCaption('active')
+                setPasswordCaption('active');
             } else {
-                setPasswordCaption('deactivated')
+                setPasswordCaption('deactivated');
             }
         }
-    }
+    };
 
-    const handleRedirect = e => {
-        e.preventDefault()
+    const handleRedirect = (e) => {
+        e.preventDefault();
 
-        console.log('handleRedirect Called');
-        currentPath === '/login' ? navigate('/signup') : navigate('/login')
-        dispatch(removeErrors())
-    }
+        currentPath === '/login' ? navigate('/signup') : navigate('/login');
+        dispatch(removeErrors());
+    };
 
-    const handleSubmit = e => {
-        e.preventDefault()
-        console.log('handleSubmit Called');
+    const handleSubmit = (e) => {
+        e.preventDefault();
 
         if (currentPath === '/signup') {
-            dispatch(signUpIntentionalError())
+            dispatch(signUpIntentionalError());
         } else {
-            dispatch(loginSuccess({ email, password }))
-            .then(() => navigate('/profiles'))
+            dispatch(loginSuccess({ email, password })).then(() => navigate('/profiles'));
         }
-    }
+    };
 
-    const loginAsDemoUser = e => {
-        e.preventDefault()
+    const loginAsDemoUser = (e) => {
+        e.preventDefault();
 
-        console.log('loginAsDemoUser called from SessionForm')
-        dispatch(loginSuccess({ email: 'demo102@gmail.com', password: '0000' }))
-        .then(() => navigate('/profiles'))
-    }
+        dispatch(loginSuccess(DEMO_CREDENTIALS)).then(() => navigate('/profiles'));
+    };
 
     const renderAuthRedirect = () => {
         const signupSection = (
@@ -76,20 +71,20 @@ const SessionForm = () => {
                 <div id='form-redirect' onClick={handleRedirect}>
                     {`${' '}Sign up now!`}
                 </div>
-            </section>  
-        )
+            </section>
+        );
 
         const loginSection = (
             <section className='redirect'>
-                Have an account? {' '}
+                Have an account?{' '}
                 <div id='form-redirect' onClick={handleRedirect}>
                     {`${' '}Sign in!`}
                 </div>
             </section>
-        )
+        );
 
-        return currentPath === '/login' ? signupSection : loginSection
-    }
+        return currentPath === '/login' ? signupSection : loginSection;
+    };
 
     const renderErrorMessage = () => {
         if (sessionErrorText && currentPath === '/login') {
@@ -100,25 +95,26 @@ const SessionForm = () => {
                         <u>create a new account.</u>
                     </span>
                 </section>
-            )
+            );
         } else if (sessionErrorText && currentPath == '/signup') {
             return (
                 <section className='session-error'>
                     Sorry, signing up is not available at this moment. Please check out our demo.
                 </section>
-            )
+            );
         } else {
-            return ''
+            return '';
         }
-    }
+    };
 
     const renderCaptcha = () => {
         return (
             <p className='captcha-section'>
-                This page is protected by Google reCAPTCHA to ensure you're not a bot. <span className='learn-more'>Learn more.</span>
+                This page is protected by Google reCAPTCHA to ensure you're not a bot.{' '}
+                <span className='learn-more'>Learn more.</span>
             </p>
-        )
-    }
+        );
+    };
 
     return (
         <main className='session-form-background'>
@@ -141,10 +137,10 @@ const SessionForm = () => {
                         </div>
                         <p className={emailCaption}>Please enter a valid email</p>
                     </div>
-                
+
                     <div className='form-group-container'>
                         <div className={`form-group ${passwordCaption === 'deactivated' ? '' : passwordCaption}`}>
-                            <input 
+                            <input
                                 type="password"
                                 value={password}
                                 onChange={onChangeHandlerInput(setPassword)}
@@ -163,7 +159,7 @@ const SessionForm = () => {
 
                     <div className='remember-container'>
                         <div className="remember">
-                            <ImCheckboxChecked className='remember-svg'/>
+                            <ImCheckboxChecked className='remember-svg' />
                             <label className='remember-me'>Remember Me</label>
                         </div>
                         <p className='need-help'>Need help?</p>
@@ -174,22 +170,7 @@ const SessionForm = () => {
                 {renderCaptcha()}
             </section>
         </main>
-    )
-}
+    );
+};
 
-export default SessionForm
-
-
-//  - Some front-end endpoints shoudl not be accesibel once the user has logged in
-//          /
-//          /login
-//          /signup
-
-// - when the user sign in they need to be taken to the profile page, 
-//      if they try to get to some other endpoints they will be redirected towards the profile endpoint
-//      until a profile is chosen
-
-
-
-// When the user logs in you can do a loading creen with the animelix logo in the middle with a red loading circle
-// until the image and video is fetched
+export default SessionForm;

@@ -1,9 +1,10 @@
-import React, { useEffect } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 import '../../../assets/stylesheets/profile.scss';
 import { fetchAllProfiles } from '../../util/profiles_api_util';
 import ProfileFormModal from '../modals/profile_form_modal.jsx';
+import ProfileActionNotice from '../modals/alerts/profile_action_notice.jsx';
 import { openModal } from '../../features/ui/profile_manager_overlay_slice.js';
 import { IoMdAddCircle } from 'react-icons/io';
 import PencilIcon from '../../../assets/images/pencil_icon.jsx';
@@ -16,6 +17,8 @@ import { selectAllProfiles } from '../../features/entities/profiles_slice.js';
 import { selectAllPrograms } from '../../features/entities/programs_slice.js';
 import { selectAllGenres } from '../../features/entities/genres_slice.js';
 
+const MAX_PROFILES = 3;
+
 const ProfilePage = () => {
     const location = useLocation();
     const navigate = useNavigate();
@@ -23,6 +26,12 @@ const ProfilePage = () => {
     const programs = useSelector(selectAllPrograms);
     const genres = useSelector(selectAllGenres);
     const dispatch = useDispatch();
+
+    const [actionNotice, setActionNotice] = useState(null);
+
+    const triggerNotice = useCallback((message) => {
+        setActionNotice({ message, timestamp: Date.now() });
+    }, []);
 
     useEffect(() => {
         const hasPrograms = Array.isArray(programs)
@@ -59,32 +68,40 @@ const ProfilePage = () => {
         }
     };
 
+    const handleAddProfileClick = () => {
+        if (profiles.length >= MAX_PROFILES) {
+            triggerNotice('Maximum of 3 profiles reached. Unable to create another profile.');
+            return;
+        }
+        dispatch(openModal({ type: 'newProfile', icon: profiles.length }));
+    };
+
     const createProfile = () => {
-        return profiles.length < 4 ? (
+        const isAtLimit = profiles.length >= MAX_PROFILES;
+        return (
             <li
-                key={profiles.length}
-                className='profile'
-                onClick={() => dispatch(openModal({ type: 'newProfile', icon: profiles.length }))}
+                key="add-profile"
+                className={`profile ${isAtLimit ? 'profile--disabled' : ''}`.trim()}
+                aria-disabled={isAtLimit}
+                onClick={handleAddProfileClick}
             >
                 <div className='profile-icon profile-icon-add'>
                     <IoMdAddCircle className='add' />
                 </div>
                 <span className='profile-name'>Add Profile</span>
             </li>
-        ) : (
-            ''
         );
     };
 
     const renderProfiles = (profiles, { createProfile }) => {
         return (
-            <section className='profile-form'>
+            <section key='profiles-view' className='profile-form'>
                 <div className='watching'>Who's watching?</div>
                 <ul className='profile-list'>
                     {profiles.map((profile, i) => {
                         return (
                             <li
-                                key={i}
+                                key={profile.id ?? i}
                                 className='profile'
                                 value={profile.id}
                                 onClick={(e) => selectProfile(e, profile)}
@@ -108,13 +125,13 @@ const ProfilePage = () => {
 
     const renderManageProfiles = (profiles, { createProfile }) => {
         return (
-            <section className='profile-form'>
+            <section key='manage-profiles-view' className='profile-form'>
                 <div className='watching'>Manage Profiles:</div>
                 <ul className='profile-list'>
                     {profiles.map((profile, i) => {
                         return (
                             <li
-                                key={i}
+                                key={profile.id ?? i}
                                 className='profile'
                                 value={profile.id}
                                 onClick={() => dispatch(openModal({ type: 'editProfile', profile, icon: i }))}
@@ -148,7 +165,11 @@ const ProfilePage = () => {
         <>
             <div className='profile-page-header' />
             <main className='profile-page'>
-                <ProfileFormModal />
+                <ProfileActionNotice
+                    notice={actionNotice}
+                    onDismiss={() => setActionNotice(null)}
+                />
+                <ProfileFormModal onNotify={triggerNotice} />
                 {profileView}
             </main>
         </>

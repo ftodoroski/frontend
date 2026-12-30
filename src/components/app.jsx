@@ -18,6 +18,7 @@ import MediaOverlay from './modals/media_overlay';
 import { selectIsTooltipOverlayOpen } from '../features/ui/tooltip_overlay_slice';
 import TooltipOverlay from './modals/tooltip_modal';
 import WatchlistLimitNotice from './modals/alerts/watchlist_limit_notice';
+import AppErrorNotice from './modals/alerts/app_error_notice';
 import { checkAuthStatus } from '../util/auth_api_util';
 import BackdropBackground from './modals/details_modal/backdrop_background';
 import { useMediaOverlay } from '../features/ui/useMediaOverlay';
@@ -97,6 +98,7 @@ const App = () => {
         <DesktopOnlyGuard>
             {isTooltipOverlayOpen && <TooltipOverlay />}
             <WatchlistLimitNotice />
+            <AppErrorNotice />
 
             <div className='app-layout-group'>
                 <Routes>

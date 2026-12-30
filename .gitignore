@@ -3,3 +3,8 @@ node_modules
 /src/util/credentials_api_testing.js
 
 .DS_Store
+
+# Environment variables
+.env
+.env.local
+.env.*.local

@@ -1,7 +1,12 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
-import { logoutProfile, selectCurrentProfile, selectUser } from '../../features/auth/auth_slice';
+import {
+    currentProfile as setCurrentProfile,
+    logoutProfile,
+    selectCurrentProfile,
+    selectUser,
+} from '../../features/auth/auth_slice';
 import '../../../assets/stylesheets/navbar.scss';
 import logo from '../../../assets/images/animeflix-logo.svg';
 import searchIcon from '../../../assets/images/search-icon.svg';
@@ -14,6 +19,7 @@ import accountIcon from '../../../assets/images/dropdown_menu_icons/account_icon
 import helpIcon from '../../../assets/images/dropdown_menu_icons/help_icon.svg';
 import { selectAllProfiles } from '../../features/entities/profiles_slice';
 import { fetchAllProfiles } from '../../util/profiles_api_util';
+import { fetchWatchlistPrograms } from '../../util/watchlist_api_util';
 import { selectModalType } from '../../features/ui/media_overlay_slice';
 
 const MAX_SEARCH_LENGTH = 80;
@@ -50,6 +56,13 @@ const NavBar = () => {
     const browseTimerId = useRef(null);
     const browseContainerRef = useRef(null);
     const previousRouteRef = useRef('/browse');
+
+    useEffect(() => {
+        return () => {
+            clearTimeout(dropdownTimerId.current);
+            clearTimeout(browseTimerId.current);
+        };
+    }, []);
 
     useEffect(() => {
         if (!location.pathname.startsWith('/search')) {
@@ -119,21 +132,31 @@ const NavBar = () => {
         navigate('/manage-profiles');
     };
 
-    const showDropdownMenu = () => {
+    const handleSwitchProfile = (profile) => {
+        clearTimeout(dropdownTimerId.current);
+        setMenuDropdown('none');
+        setIsHovering(false);
+
+        dispatch(setCurrentProfile(profile));
+        dispatch(fetchWatchlistPrograms(profile.id)).finally(() => {
+            if (location.pathname !== '/browse') {
+                navigate('/browse');
+            }
+        });
+    };
+
+    const openAccountMenu = () => {
         clearTimeout(dropdownTimerId.current);
         setMenuDropdown('block');
         setIsHovering(true);
+    };
+
+    const closeAccountMenuDelayed = () => {
+        clearTimeout(dropdownTimerId.current);
         dropdownTimerId.current = setTimeout(() => {
             setMenuDropdown('none');
             setIsHovering(false);
-        }, 3000);
-    };
-
-    const hideDropdown = () => {
-        setTimeout(() => {
-            setMenuDropdown('none');
-            setIsHovering(false);
-        }, 200);
+        }, 250);
     };
 
     const openBrowseMenu = () => {
@@ -218,9 +241,16 @@ const NavBar = () => {
         );
     };
 
-    const renderListProfile = (profile, idx) => (
-        <li key={profile.id} className='dropdown-profile' onClick={() => console.log(profile.name)}>
-            <img src={BACKGROUNDS[idx]} alt="profile icon" />
+    const currentProfileIndex = profiles.findIndex((prof) => prof.id === currentProfile?.id);
+    const activeAvatar = BACKGROUNDS[currentProfileIndex >= 0 ? currentProfileIndex : 0];
+
+    const renderListProfile = (profile, originalIdx) => (
+        <li
+            key={profile.id}
+            className='dropdown-profile'
+            onClick={() => handleSwitchProfile(profile)}
+        >
+            <img src={BACKGROUNDS[originalIdx]} alt="profile icon" />
             <p>{profile.name}</p>
         </li>
     );
@@ -313,14 +343,15 @@ const NavBar = () => {
                     />
 
                     {/* Account Dropdown Menu */}
-                    <div className='account-menu-container secondary-nav-element'>
-                        <div
-                            className='account-dropdown-buttons nav-element-hover'
-                            onMouseEnter={showDropdownMenu}
-                        >
+                    <div
+                        className='account-menu-container secondary-nav-element'
+                        onMouseEnter={openAccountMenu}
+                        onMouseLeave={closeAccountMenuDelayed}
+                    >
+                        <div className='account-dropdown-buttons nav-element-hover'>
                             <div
                                 className='profile-menu-icon'
-                                style={{ backgroundImage: `url('${BACKGROUNDS[1]}')` }}
+                                style={{ backgroundImage: `url('${activeAvatar}')` }}
                             />
                             <div
                                 className='caret'
@@ -331,13 +362,12 @@ const NavBar = () => {
                         <div
                             className='menu'
                             style={{ display: menuDropdown }}
-                            onMouseEnter={() => clearTimeout(dropdownTimerId.current)}
-                            onMouseLeave={hideDropdown}
                         >
                             <ul className='dropdown-menu-profiles'>
                                 {profiles
-                                    .filter((prof) => prof.id !== currentProfile.id)
-                                    .map((prof, idx) => renderListProfile(prof, idx))}
+                                    .map((prof, idx) => ({ prof, idx }))
+                                    .filter(({ prof }) => prof.id !== currentProfile?.id)
+                                    .map(({ prof, idx }) => renderListProfile(prof, idx))}
                             </ul>
 
                             <ul className='sub-menu-list'>

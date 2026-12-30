@@ -1,0 +1,5 @@
+<svg viewBox="0 0 24 24" width="24" height="24" data-icon="FullscreenExitMedium" data-icon-id="_r_52_"
+    aria-hidden="true" data-uia="control-fullscreen-exit" xmlns="http://www.w3.org/2000/svg" fill="none" role="img">
+    <path fill="#ffffff" fill-rule="evenodd"
+        d="M24 8h-5V3h-2v7h7zM0 16h5v5h2v-7H0zm7-6H0V8h5V3h2zm12 11v-5h5v-2h-7v7z" clip-rule="evenodd"></path>
+</svg>

@@ -1,24 +1,36 @@
-import { createSlice } from '@reduxjs/toolkit'
-
+import { createSlice } from '@reduxjs/toolkit';
+import { fetchAllPrograms } from '../../util/programs_api_util';
 
 const initialState = {
-    programsLoading: false
-}
+    programsLoading: false,
+};
 
 const loadingSlice = createSlice({
     name: 'loading',
     initialState,
     reducers: {
-        startLoadingPrograms: (state, _) => {
-            state.programsLoading = true
+        startLoadingPrograms: (state) => {
+            state.programsLoading = true;
         },
-        endLoadingPrograms: (state, _) => {
-            state = initialState
-        }
+        endLoadingPrograms: (state) => {
+            state.programsLoading = false;
+        },
     },
-})
+    extraReducers: (builder) => {
+        builder
+            .addCase(fetchAllPrograms.pending, (state) => {
+                state.programsLoading = true;
+            })
+            .addCase(fetchAllPrograms.fulfilled, (state) => {
+                state.programsLoading = false;
+            })
+            .addCase(fetchAllPrograms.rejected, (state) => {
+                state.programsLoading = false;
+            });
+    },
+});
 
-export const { startLoadingPrograms, endLoadingPrograms } = loadingSlice.actions
-export default loadingSlice.reducer
+export const { startLoadingPrograms, endLoadingPrograms } = loadingSlice.actions;
+export default loadingSlice.reducer;
 
-export const selectAreProgramsLoading = state => state.ui.loading.programsLoading
+export const selectAreProgramsLoading = (state) => state.ui.loading.programsLoading;

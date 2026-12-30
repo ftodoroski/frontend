@@ -13,11 +13,23 @@
 }
 
 .profile-page-header {
-    height: 4.25rem;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: clamp(3.25rem, 6vw, 4.5rem);
     width: 100%;
     background-image: linear-gradient(180deg, rgba(0, 0, 0, 0.7) 10%, transparent);
-    position: absolute;
+    pointer-events: none;
     z-index: 10;
+
+    @media (max-width: 768px) {
+        height: 3.5rem;
+    }
+
+    @media (max-width: 480px) {
+        height: 3rem;
+    }
 }
 
 .profile-page {
@@ -26,7 +38,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 4.5rem 2rem 2rem;
+    padding: clamp(3.75rem, 7vw, 4.5rem) 2rem 2rem;
     box-sizing: border-box;
 }
 
@@ -63,7 +75,7 @@
     position: relative;
     width: clamp(6.5rem, 10vw, 11.25rem);
 
-    &:hover {
+    &:hover:not(.profile--disabled) {
         cursor: pointer;
 
         .profile-icon::after {
@@ -76,6 +88,15 @@
 
         .profile-icon-add {
             background-color: #e5e5e5;
+        }
+    }
+
+    &.profile--disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+
+        .profile-icon-add {
+            background-color: transparent;
         }
     }
 }
