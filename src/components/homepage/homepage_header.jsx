@@ -29,5 +29,3 @@ const HomePageHeader = () => {
 
 export default HomePageHeader
 
-// - add a pointer for the logo
-// - If anything goes wrong with the photos rename the assets folder ad change the path(webpack)

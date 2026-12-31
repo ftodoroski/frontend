@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { removeErrors, signUpIntentionalError } from '../../features/errors/session_errors_slice';
-import onChangeHandlerInput from '../../utils/on_change_handler_input_util';
+import { removeErrors } from '../../features/errors/session_errors_slice';
 import '../../../assets/stylesheets/session.scss';
 import { ImCheckboxChecked } from 'react-icons/im';
 import { loginSuccess } from '../../utils/auth_api_util';
@@ -14,48 +13,27 @@ const SessionForm = () => {
     const store = useSelector((state) => state);
     const dispatch = useDispatch();
 
-    const [email, setEmail] = useState('');
-    const [password, setPassword] = useState('');
-    const [emailCaption, setEmailCaption] = useState('deactivated');
-    const [passwordCaption, setPasswordCaption] = useState('deactivated');
+    const [demoNotice, setDemoNotice] = useState(false);
 
     const currentPath = location.pathname;
     const sessionErrorText = store.errors.session;
     const authActionText = currentPath === '/login' ? 'Sign In' : 'Sign Up';
 
-    const handleBlur = (fieldName) => (e) => {
-        e.preventDefault();
-
-        if (fieldName === 'email') {
-            if (email === '' || !email.includes('@')) {
-                setEmailCaption('active');
-            } else {
-                setEmailCaption('deactivated');
-            }
-        } else if (fieldName === 'password') {
-            if (password === '' || password.length < 6) {
-                setPasswordCaption('active');
-            } else {
-                setPasswordCaption('deactivated');
-            }
-        }
+    const handleDisabledInput = () => {
+        setDemoNotice(true);
     };
 
     const handleRedirect = (e) => {
         e.preventDefault();
 
         currentPath === '/login' ? navigate('/signup') : navigate('/login');
+        setDemoNotice(false);
         dispatch(removeErrors());
     };
 
     const handleSubmit = (e) => {
         e.preventDefault();
-
-        if (currentPath === '/signup') {
-            dispatch(signUpIntentionalError());
-        } else {
-            dispatch(loginSuccess({ email, password })).then(() => navigate('/profiles'));
-        }
+        setDemoNotice(true);
     };
 
     const loginAsDemoUser = (e) => {
@@ -87,24 +65,14 @@ const SessionForm = () => {
     };
 
     const renderErrorMessage = () => {
-        if (sessionErrorText && currentPath === '/login') {
+        if (demoNotice || sessionErrorText) {
             return (
                 <section className='session-error'>
-                    Sorry, the email or password you entered was not recognized. Please try again or
-                    <span id='form-redirect' onClick={handleRedirect}>
-                        <u>create a new account.</u>
-                    </span>
+                    Manual {currentPath === '/login' ? 'sign in' : 'sign up'} is disabled for this portfolio demo. Please click the <strong>Demo</strong> button below to explore!
                 </section>
             );
-        } else if (sessionErrorText && currentPath == '/signup') {
-            return (
-                <section className='session-error'>
-                    Sorry, signing up is not available at this moment. Please check out our demo.
-                </section>
-            );
-        } else {
-            return '';
         }
+        return '';
     };
 
     const renderCaptcha = () => {
@@ -125,33 +93,29 @@ const SessionForm = () => {
                     {renderErrorMessage()}
 
                     <div className='form-group-container'>
-                        <div className={`form-group ${emailCaption === 'deactivated' ? '' : emailCaption}`}>
+                        <div className='form-group'>
                             <input
                                 type="text"
-                                value={email}
-                                onChange={onChangeHandlerInput(setEmail)}
-                                onBlur={handleBlur('email')}
-                                required
+                                value=""
+                                style={{ cursor: 'not-allowed' }}
+                                readOnly
+                                onClick={handleDisabledInput}
                             />
                             <label>Email</label>
                         </div>
-                        <p className={emailCaption}>Please enter a valid email</p>
                     </div>
 
                     <div className='form-group-container'>
-                        <div className={`form-group ${passwordCaption === 'deactivated' ? '' : passwordCaption}`}>
+                        <div className='form-group'>
                             <input
                                 type="password"
-                                value={password}
-                                onChange={onChangeHandlerInput(setPassword)}
-                                onBlur={handleBlur('password')}
-                                required
+                                value=""
+                                style={{ cursor: 'not-allowed' }}
+                                readOnly
+                                onClick={handleDisabledInput}
                             />
                             <label>Password</label>
                         </div>
-                        <p className={passwordCaption}>
-                            Your password must be at least 6 characters long
-                        </p>
                     </div>
 
                     <button type='submit' className='session-auth-button'>{authActionText}</button>

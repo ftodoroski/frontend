@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React from "react";
 import '../../../assets/stylesheets/watch.scss'
 import ArrowLeft from '../../../assets/images/watch/arrow_left.svg'
 import OutlineFlagIcon from '../../../assets/images/watch/outline_flag.svg'

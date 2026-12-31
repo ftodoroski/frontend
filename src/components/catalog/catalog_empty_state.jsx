@@ -1,4 +1,3 @@
-// src/components/catalog/catalog_empty_state.jsx
 import React from 'react';
 
 const CatalogEmptyState = ({ query }) => {

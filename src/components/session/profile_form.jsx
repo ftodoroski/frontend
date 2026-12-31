@@ -5,7 +5,7 @@ import { closeModal, selectProfileManagerOverlay } from '../../features/ui/profi
 import '../../../assets/stylesheets/profile.scss';
 import onChangeHandlerInput from '../../utils/on_change_handler_input_util';
 import BACKGROUNDS from '../../../assets/images/profile_icons/profile_icons';
-import { createProfile, modifyProfile } from '../../utils/profiles_api_util';
+import { createProfile } from '../../utils/profiles_api_util';
 import { currentProfile, selectCurrentUserId } from '../../features/auth/auth_slice';
 import { selectAllProfiles } from '../../features/entities/profiles_slice';
 
@@ -44,8 +44,17 @@ const ProfileForm = ({ onNotify }) => {
         isNameValid() ? setErrorActive('') : setErrorActive('error-active');
     };
 
+    const handleEditDisabledNotice = () => {
+        onNotify?.('Renaming profiles is disabled on this demo account.');
+    };
+
     const handleSubmit = (e) => {
         e.preventDefault();
+
+        if (formType === 'edit') {
+            handleEditDisabledNotice();
+            return;
+        }
 
         if (!isNameValid()) {
             handleNameValidation();
@@ -53,12 +62,6 @@ const ProfileForm = ({ onNotify }) => {
         }
 
         const formattedName = capitalizeFirstLetter(name);
-
-        if (formType === 'edit') {
-            dispatch(modifyProfile({ name: formattedName, profileId: profile.id }));
-            dispatch(closeModal());
-            return;
-        }
 
         if (profiles.length >= MAX_PROFILES) {
             onNotify?.('Maximum of 3 profiles reached. Unable to create another profile.');
@@ -156,13 +159,10 @@ const ProfileForm = ({ onNotify }) => {
                                 value={name}
                                 placeholder='Name'
                                 className={`profile-name-input ${errorActive}`}
-                                autoFocus
-                                onBlur={handleNameValidation}
-                                onChange={onChangeHandlerInput(setName)}
+                                style={{ cursor: 'not-allowed' }}
+                                readOnly
+                                onClick={handleEditDisabledNotice}
                             />
-                            <p className={`profile-name-error ${errorActive}`}>
-                                Please enter a name
-                            </p>
                         </div>
                     </div>
 

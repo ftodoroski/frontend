@@ -18,12 +18,13 @@ const watchlistSlice = createSlice({
                 return [];
             })
             .addCase(fetchWatchlistPrograms.fulfilled, (_, action) => {
-                return action.payload;
+                return [...action.payload].sort((a, b) => a.id - b.id);
             })
             .addCase(addProgramToWatchlist.fulfilled, (state, action) => {
                 state.push(action.payload);
+                state.sort((a, b) => a.id - b.id);
             })
-            .addCase(deleteProgramFromWatchlist.fulfilled, (state, action) => {
+            .addCase(deleteProgramFromWatchlist.pending, (state, action) => {
                 return state.filter((watchlist) => watchlist.id !== action.meta.arg);
             })
             .addCase(logoutProfile, () => {

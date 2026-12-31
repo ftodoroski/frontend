@@ -26,5 +26,3 @@ const RatingAdvisory = ({ programRating }) => {
 }
 
 export default RatingAdvisory
-
-// sequences of intense action

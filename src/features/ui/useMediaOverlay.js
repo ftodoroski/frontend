@@ -20,8 +20,6 @@ export const useMediaOverlay = () => {
         dispatch(detailsTriggered({ anchorPreview }))
     }
 
-    // Need to add default or zero preview achor coordinates
-    // Need to also add maybe another anchor point for when a user clicks on the more info button on browse billboard
     const triggerDetailsDirectly = ({ targetProgram, suggestedPrograms }) => {
         const anchorPreview = {
             x: 0,

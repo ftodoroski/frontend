@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useReducer, useRef } from 'react'
-import { useDispatch, useSelector } from 'react-redux';
-import { useLocation, useNavigate, Link } from 'react-router-dom';
+import { useSelector } from 'react-redux';
+import { useNavigate, Link } from 'react-router-dom';
 import '../../../../assets/stylesheets/browse.scss'
 import { GrNext, GrFormNext, GrPrevious } from 'react-icons/gr'
 import _ from 'lodash';
@@ -83,9 +83,9 @@ const MediaRow = ({ genre }) => {
     useEffect(() => {
         if (programs.length > 0 && genres.length > 0 && Object.keys(programsByGenre).length === 0) {
             let grouped = groupProgramsByGenre(genres, programs);
-            grouped['Watchlist'] = matchProgramsToWatchlist(watchlist, programs);
             grouped = truncateProgramsByGenre(grouped);
             shuffleProgramsByGenre(grouped);
+            grouped['Watchlist'] = matchProgramsToWatchlist(watchlist, programs);
 
             setProgramsByGenre(grouped);
         }
@@ -1201,20 +1201,3 @@ const MediaRow = ({ genre }) => {
 }
 
 export default MediaRow
-
-// (Ticket it)
-// TODO
-// - Refactor the handlePrev and handleNext functions
-// - Clean up memory leaks in useEffects
-// - Check if useless rerenders are happening and then refactor
-
-
-
-
-
-
-
-
-
-
-

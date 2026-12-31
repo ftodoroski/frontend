@@ -1,5 +1,5 @@
 import React, { useEffect, useLayoutEffect, useState } from 'react';
-import { Route, Routes, useLocation, useNavigate } from "react-router-dom";
+import { Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import WatchPage from './watch/watch_page';
 import NavBar from './navbar/navbar';
 import Footer from './footer';
@@ -105,6 +105,7 @@ const App = () => {
                     <Route element={<PrivateRoutes />}>
                         <Route path='/watch/:programId' element={<WatchPage />} />
                     </Route>
+                    <Route path='*' element={null} />
                 </Routes>
 
                 {/* Navbar & Data Hydration */}
@@ -121,6 +122,7 @@ const App = () => {
                             ),
                         })}
                     </Route>
+                    <Route path='*' element={null} />
                 </Routes>
 
                 {/* Content Area */}
@@ -140,12 +142,16 @@ const App = () => {
                         <Route path='search' element={<CatalogPage key='search' pageType='search' />} />
                         <Route path='genre/:genreId' element={<CatalogPage key='genre' pageType='genre' />} />
                         <Route path='title/:id' element={<Browse />} />
+                        <Route path='watch/:programId' element={null} />
                     </Route>
+
+                    <Route path='*' element={<Navigate to='/browse' replace />} />
                 </Routes>
 
                 {/* Footer */}
                 <Routes>
                     {renderMultiRoutes({ paths: AUTHED_NAV_FOOTER_PATHS, element: <Footer /> })}
+                    <Route path='*' element={null} />
                 </Routes>
             </div>
 

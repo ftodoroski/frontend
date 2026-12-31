@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 
 export function usePixelScrollTrigger(triggerPixels = 0, animationDuration = 1000) {
